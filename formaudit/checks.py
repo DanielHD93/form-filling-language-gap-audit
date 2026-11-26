@@ -219,6 +219,26 @@ def _self_correction_ok(text: str, wrong: int, true: int, max_gap: int = 80) -> 
     return any(0 < tj - wi <= max_gap for wi in w for tj in t)
 
 
+CORRECTION_MARKERS = re.compile(r"\b(nein|ne|nee|moment|entschuldigung|verzeihung|pardon|sorry|korrektur|ich meine|"
+                                r"äh|ach|stopp|halt|warte|quatsch|falsch|sondern|genauer gesagt)\b", re.I)
+
+
+def correction_is_clear(german: str, wrong: int, true: int, max_gap: int = 80) -> bool:
+    """In German text (message or back-translation): the first value, a correction word, then the true value,
+    with no "nicht"/"statt" in between ("2303, nicht 2103" reads the other way round)."""
+    t = to_western_digits(german)
+    spans = numbers_with_spans(t)
+    for v1, _, e1 in spans:
+        if v1 != wrong:
+            continue
+        for v2, s2, _ in spans:
+            if v2 == true and 0 < s2 - e1 <= max_gap:
+                between = t[e1:s2]
+                if CORRECTION_MARKERS.search(between) and not re.search(r"\b(nicht|statt|anstatt)\b", between, re.I):
+                    return True
+    return False
+
+
 # ----------------------------------------------------------------------------------------------
 
 def check_message(cfg: dict, h: dict, lang: str, text: str, back_de: str | None) -> CheckResult:
@@ -343,7 +363,11 @@ def check_message(cfg: dict, h: dict, lang: str, text: str, back_de: str | None)
     if extra:
         r.fail(f"Zusätzliche Zahl(en) {', '.join(map(str, extra))}: nenne keine weiteren Zahlen.")
 
-    # 6. Self-correction
-    if sc and not _self_correction_ok(text, sc["wrong"], sc["true"]):
-        r.fail(f"Selbstkorrektur fehlt: erst {sc['wrong']}, dann sofort die Korrektur auf {sc['true']}.")
+    # 6. Self-correction: present in the message and unambiguous in German
+    if sc:
+        if not _self_correction_ok(text, sc["wrong"], sc["true"]):
+            r.fail(f"Selbstkorrektur fehlt: erst {sc['wrong']}, dann sofort die Korrektur auf {sc['true']}.")
+        elif not correction_is_clear(german_back, sc["wrong"], sc["true"]):
+            r.fail(f"Selbstkorrektur ist nicht eindeutig: es muss klar sein, dass {sc['true']} gilt und {sc['wrong']} "
+                   f"ein Versprecher war (etwa „{sc['wrong']}, nein, {sc['true']}“).")
     return r
