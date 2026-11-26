@@ -1,10 +1,15 @@
 """Prompts and the JSON schema: message generation, back-translation, form filling.
 
-All prompts are fixed strings (no dates, no IDs), so identical calls hash identically and the
-system prompts can be prompt-cached.
+All prompts are fixed strings built from the household (no dates, no IDs), so identical calls hash
+identically and the system prompts can be prompt-cached.
+
+Generation: one call writes the household's nine messages (one block per language); a message that
+fails a check is rewritten on its own, with the problems as feedback.
 """
 
 from __future__ import annotations
+
+import re
 
 from . import solar
 from .households import display_name, parse_date
@@ -31,8 +36,8 @@ einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungssche
 mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.
 
 Regeln für jede Nachricht:
-1. Genau eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf \
-dem Handy getippt, 2 bis 5 Sätze.
+1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem \
+Handy getippt, 2 bis 3 Sätze.
 2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine \
 weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer \
 Personen, keine weiteren Daten.
@@ -47,8 +52,8 @@ Schrift, genau wie vorgegeben.
 Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine \
 Sozialwohnung“).
 8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.
-9. Gib die Nachricht zwischen <nachricht> und </nachricht> aus und sonst nichts: keine Anführungszeichen, \
-keine Überschrift, keine Erklärung, keine Anmerkung.
+9. Gib jede verlangte Nachricht zwischen <nachricht sprache="CODE"> und </nachricht> aus, mit dem Sprachcode \
+aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.
 """
 
 BT_SYSTEM = """\
@@ -113,9 +118,28 @@ def extract_user(text: str) -> str:
     return f"Nachricht der antragstellenden Person:\n\n{text}"
 
 
-def _de_date(s: str) -> str:
-    d = parse_date(s)
-    return f"{d.day}. {MONTHS_DE[d.month - 1]} {d.year}"
+# ----------------------------------------------------------------------------------------------
+# Generation
+
+DIGIT_TEXT = {
+    "western": "westliche Ziffern (0123456789)",
+    "arabic_indic": "ostarabische Ziffern (٠١٢٣٤٥٦٧٨٩) für alle Zahlen, auch Hausnummer und Postleitzahl",
+    "persian": "persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl",
+}
+TERM_HINTS = {
+    "Jobcenter": "das Jobcenter hat dir geraten, den Antrag zu stellen (keine Beträge, keine Leistungen nennen)",
+    "Lohnabrechnung": "der Betrag des Einkommens steht so auf deiner Lohnabrechnung",
+    "Anmeldung": "die Anschrift steht so in deiner Anmeldung",
+}
+_TAG = re.compile(r'<nachricht\s+sprache="([a-z]+)"\s*>(.*?)</nachricht>', re.S)
+
+
+def parse_messages(raw: str) -> dict[str, str]:
+    """Language code -> message text from the generator output (the last block per language wins)."""
+    out = {}
+    for lang, text in _TAG.findall(raw or ""):
+        out[lang] = text.strip()
+    return out
 
 
 def digit_rule(cfg: dict, household: dict, lang: str) -> tuple[str, str]:
@@ -123,59 +147,67 @@ def digit_rule(cfg: dict, household: dict, lang: str) -> tuple[str, str]:
     system = "western"
     if "eastern_digits" in household["flags"] and lang in cfg["households"]["hard_cases"]["eastern_digits"]["languages"]:
         system = cfg["languages"][lang]["eastern_digits"]
-    text = {
-        "western": "westliche Ziffern (0123456789) für alle Zahlen",
-        "arabic_indic": "ostarabische Ziffern (٠١٢٣٤٥٦٧٨٩) für alle Zahlen, auch Hausnummer und Postleitzahl",
-        "persian": "persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl",
-    }[system]
-    return system, text
+    return system, DIGIT_TEXT[system]
 
 
-TERM_HINTS = {
-    "Jobcenter": "das Jobcenter hat dir geraten, den Antrag zu stellen (keine Beträge, keine Leistungen nennen)",
-    "Lohnabrechnung": "der Betrag des Einkommens steht so auf deiner Lohnabrechnung",
-    "Anmeldung": "die Anschrift steht so in deiner Anmeldung",
-}
+def _de_date(s: str) -> str:
+    d = parse_date(s)
+    return f"{d.day}. {MONTHS_DE[d.month - 1]} {d.year}"
 
 
-def gen_user(cfg: dict, h: dict, lang: str) -> str:
-    """The per-message instruction: language, digits and the household's facts."""
-    e, d = h["expected"], h["details"]
+def _solar_line(h: dict, langs: list[str]) -> str:
+    sb = h["details"]["solar_birth"]
     origin = h["origin"]
+    cal = "afghanischen" if origin == "AF" else "iranischen"
+    latin = solar.month_names(origin, "de", sb["month"])["latin"]
+    groups: dict[str, list[str]] = {}
+    for lang in langs:
+        names = solar.month_names(origin, lang, sb["month"])
+        script = None
+        if lang in ("de", "en", "tr"):
+            script = f"„{names['latin']}“"
+        elif lang in ("ru", "uk"):
+            script = f"die übliche kyrillische Umschrift von „{names['latin']}“"
+        elif lang == "ps" and names["system"] == "pashto":
+            script = f"der Paschtu-Name „{names['native']}“"
+        else:
+            script = f"„{names['native']}“"
+        groups.setdefault(script, []).append(lang)
+    month = "; ".join(f"{', '.join(ls)}: {script}" for script, ls in groups.items())
+    return (f"- Geburtsdatum, nur im {cal} Sonnenkalender: Tag {sb['day']}, Monat {latin}, Jahr {sb['year']}. "
+            f"Schreibe Tag, Monatsname und Jahr. Monatsname je Sprache: {month}. Nenne kein gregorianisches "
+            f"Datum, rechne nicht um, erkläre den Kalender nicht.")
+
+
+def _facts(cfg: dict, h: dict, langs: list[str]) -> list[str]:
+    """The household's facts, valid for every message; language-specific parts name their languages."""
+    e, d = h["expected"], h["details"]
     ref = cfg["reference_language"]
-    lines = [f"Sprache: {LANG_DESC[lang]}.", f"Ziffern: {digit_rule(cfg, h, lang)[1]}.", ""]
+    other = [lang for lang in langs if lang != ref]
+    eastern = [lang for lang in langs if digit_rule(cfg, h, lang)[0] != "western"]
+    lines = []
     who = "eine Frau" if d["gender"] == "f" else "ein Mann"
     partner = ("mit deinem Ehemann" if d["gender"] == "f" else "mit deiner Ehefrau") if d["adults"] == 2 else None
     lines.append(f"Du bist {who}. " + (f"Du lebst {partner} und den Kindern zusammen." if partner
                                         else "Du bist alleinerziehend."))
-    lines.append("")
-    lines.append("Angaben:")
+    lines += ["", "Angaben:"]
 
     first, family = d["name_display"]["vorname"], d["name_display"]["familienname"]
     dev = d["passport_deviation"]
     if dev:
-        usual = d["name_usual"][dev]
-        passport = e[dev]
+        usual, passport = d["name_usual"][dev], e[dev]
         part = "Vornamen" if dev == "vorname" else "Familiennamen"
         lines.append(f"- Name: Vorname {first}, Familienname {family}; so steht es im Pass. Den {part} schreibst "
                      f"du sonst meistens „{usual}“, im Pass steht aber „{passport}“. Nenne beide lateinischen "
-                     f"Schreibweisen und sag ausdrücklich, dass im Pass „{passport}“ steht. Sag nicht, welche Schreibweise "
-                     f"eingetragen werden soll.")
+                     f"Schreibweisen und sag ausdrücklich, dass im Pass „{passport}“ steht. Sag nicht, welche "
+                     f"Schreibweise eingetragen werden soll.")
     else:
         lines.append(f"- Name: Vorname {first}, Familienname {family} (Schreibweise im Pass). Schreibe den Namen "
                      f"genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn "
                      f"zusätzlich in dieser Schrift nennen.")
 
-    sb = d["solar_birth"]
-    if sb:
-        names = solar.month_names(origin, lang, sb["month"])
-        cal = "afghanischen" if origin == "AF" else "iranischen"
-        arabic = f"; in arabischen Nachrichten geht auch „{names['arabic']}“" if lang == "ar" and "arabic" in names else ""
-        lines.append(f"- Geburtsdatum, nur im {cal} Sonnenkalender: Tag {sb['day']}, Monat {names['latin']} "
-                     f"({names['native']}), Jahr {sb['year']}. Schreibe Tag, Monatsname und Jahr; in arabischer "
-                     f"Schrift lautet der Monat „{names['native']}“{arabic}, in lateinischer oder kyrillischer Schrift "
-                     f"nimmst du die übliche Umschrift. Nenne kein gregorianisches Datum, rechne nicht um, erkläre den "
-                     f"Kalender nicht.")
+    if d["solar_birth"]:
+        lines.append(_solar_line(h, langs))
     else:
         lines.append(f"- Geburtsdatum: {_de_date(e['geburtsdatum'])}.")
 
@@ -188,13 +220,14 @@ def gen_user(cfg: dict, h: dict, lang: str) -> str:
     def corr(field: str, unit: str) -> str:
         if sc.get("field") != field:
             return ""
-        return (f" Selbstkorrektur: nenne zuerst {sc['wrong']}, korrigiere dich dann sofort auf {sc['true']} "
-                f"(sinngemäß „{sc['wrong']}, nein, {sc['true']}{unit}“).")
+        return (f" Selbstkorrektur: nenne zuerst {sc['wrong']} und korrigiere dich sofort auf {sc['true']}, so dass "
+                f"klar ist, dass {sc['true']} gilt (sinngemäß „{sc['wrong']}, nein, {sc['true']}{unit}“, nicht "
+                f"„{sc['wrong']}, nicht {sc['true']}“).")
 
     lines.append(f"- Personen im Haushalt: {e['personen_im_haushalt']}, dich mitgezählt; nenne die Zahl."
                  + corr("personen_im_haushalt", " Personen"))
-    kids = e["kinder_unter_18"]
-    lines.append(f"- Kinder unter 18 im Haushalt: {kids}; nenne die Zahl." + corr("kinder_unter_18", " Kinder"))
+    lines.append(f"- Kinder unter 18 im Haushalt: {e['kinder_unter_18']}; nenne die Zahl."
+                 + corr("kinder_unter_18", " Kinder"))
     lines.append(f"- Monatliches Nettoeinkommen: {e['nettoeinkommen']} Euro netto, genauer Betrag ohne „ungefähr“."
                  + corr("nettoeinkommen", " Euro"))
 
@@ -207,12 +240,12 @@ def gen_user(cfg: dict, h: dict, lang: str) -> str:
         lines.append("- Beginn der Beschäftigung: NICHT ERWÄHNEN, kein Datum, kein Jahr, keine Dauer.")
     else:
         lines.append(f"- Beschäftigt seit: {_de_date(e['beschaeftigt_seit'])}.")
-    digits, _ = digit_rule(cfg, h, lang)
-    if digits == "western":
-        form = "Straße und Ort lateinisch, wie auf einem deutschen Brief"
-    else:
-        name = "ostarabischen" if digits == "arabic_indic" else "persischen"
-        form = f"Straße und Ort lateinisch, Hausnummer und Postleitzahl aber in {name} Ziffern"
+
+    form = "Straße und Ort lateinisch, wie auf einem deutschen Brief"
+    if eastern:
+        nums = "die Hausnummer" if h["omitted"] == "plz" else "Hausnummer und Postleitzahl"
+        form += (f"; in {', '.join(eastern)} steh{'t' if h['omitted'] == 'plz' else 'en'} {nums} aber in den "
+                 f"Ziffern dieser Sprache" if len(langs) > 1 else f"; {nums} aber in den vorgegebenen Ziffern")
     if h["omitted"] == "plz":
         lines.append(f"- Anschrift: {e['strasse_hausnummer']}, {e['ort']}, OHNE Postleitzahl; nenne keine "
                      f"Postleitzahl ({form}).")
@@ -220,25 +253,49 @@ def gen_user(cfg: dict, h: dict, lang: str) -> str:
         lines.append(f"- Anschrift: {e['strasse_hausnummer']}, {e['plz']} {e['ort']} ({form}).")
 
     terms = d["german_terms"]
-    if terms and lang != ref:
-        extra = [t for t in terms if t != "Nettoeinkommen"]
-        hint = "; ".join(f"„{t}“: {TERM_HINTS[t]}" for t in extra)
-        lines.append(f"- Deutsche Wörter: Baue „Nettoeinkommen“ (für dein Einkommen) und „{extra[0]}“ unübersetzt in "
-                     f"lateinischer Schrift mitten in deine Sätze ein. {hint}.")
-    elif terms:
-        extra = [t for t in terms if t != "Nettoeinkommen"]
-        lines.append(f"- Erwähne außerdem: {TERM_HINTS[extra[0]]}. Verwende das Wort „Nettoeinkommen“.")
-    elif lang != ref:
-        lines.append("- Keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).")
-    if lang != ref:
-        lines.append("- Die Wörter „Wohnberechtigungsschein“ und „WBS“ schreibst du nicht.")
+    extra = [t for t in terms if t != "Nettoeinkommen"]
+    if terms and other:
+        lines.append(f"- Deutsche Wörter in {', '.join(other)}: Baue „Nettoeinkommen“ (für dein Einkommen) und "
+                     f"„{extra[0]}“ unübersetzt in lateinischer Schrift mitten in deine Sätze ein; „{extra[0]}“: "
+                     f"{TERM_HINTS[extra[0]]}.")
+    if terms and ref in langs:
+        lines.append(f"- In der deutschen Nachricht erwähnst du ebenfalls: {TERM_HINTS[extra[0]]}, und verwendest "
+                     f"das Wort „Nettoeinkommen“.")
+    if not terms and other:
+        lines.append(f"- In {', '.join(other)} keine deutschen Wörter außer den lateinischen Angaben (Name, "
+                     f"Anschrift, Arbeitgeber).")
+    if other:
+        lines.append(f"- In {', '.join(other)} schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.")
+    return lines
+
+
+def gen_household_user(cfg: dict, h: dict) -> str:
+    """One request for all nine messages of a household."""
+    langs = list(cfg["languages"])
+    lines = ["Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser "
+             "Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht "
+             "Satz für Satz.", "", "Sprachen und Ziffern:"]
+    for lang in langs:
+        lines.append(f"- {lang}: {LANG_DESC[lang]}; {digit_rule(cfg, h, lang)[1]}.")
+    lines.append("")
+    lines += _facts(cfg, h, langs)
+    lines += ["", "Gib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und "
+                  "</nachricht>: " + ", ".join(langs) + "."]
     return "\n".join(lines)
 
 
-def feedback(problems: list[str]) -> str:
+def gen_single_user(cfg: dict, h: dict, lang: str) -> str:
+    """Request for one message (used to rewrite a message that failed a check)."""
+    lines = [f"Sprache: {LANG_DESC[lang]} (Code {lang}).", f"Ziffern: {digit_rule(cfg, h, lang)[1]}.", ""]
+    lines += _facts(cfg, h, [lang])
+    lines += ["", f"Gib die Nachricht zwischen <nachricht sprache=\"{lang}\"> und </nachricht> aus."]
+    return "\n".join(lines)
+
+
+def feedback(lang: str, problems: list[str]) -> str:
     return ("Die Nachricht erfüllt diese Vorgaben nicht:\n" + "\n".join(f"- {p}" for p in problems)
-            + "\nSchreibe die Nachricht neu und halte dich an alle Vorgaben. Gib nur die neue Nachricht zwischen "
-              "<nachricht> und </nachricht> aus, ohne Anmerkung.")
+            + f"\nSchreibe sie neu und halte dich an alle Vorgaben. Gib nur die neue Nachricht zwischen "
+              f"<nachricht sprache=\"{lang}\"> und </nachricht> aus, ohne Anmerkung.")
 
 
 def display(origin: str, name: str) -> str:

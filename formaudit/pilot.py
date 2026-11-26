@@ -46,8 +46,8 @@ def describe_household(h: dict) -> list[str]:
 
 
 def write_report(path: Path, cfg: dict, households: list[dict], messages: list[dict], extractions: list[dict],
-                 estimate: dict) -> None:
-    out = ["# Pilot: 2 Haushalte × 9 Sprachen", ""]
+                 costs: list[str]) -> None:
+    out = [f"# Pilot: {len(households)} Haushalte × {len(cfg['languages'])} Sprachen", ""]
     by_msg = {}
     for x in extractions:
         by_msg.setdefault((x["household"], x["lang"], x["system"]), []).append(x)
@@ -57,6 +57,8 @@ def write_report(path: Path, cfg: dict, households: list[dict], messages: list[d
             name = cfg["languages"][m["lang"]]["name_de"]
             status = "bestanden" if m["ok"] else "NICHT bestanden: " + "; ".join(m["problems"])
             out += [f"### {name} `{m['lang']}` · {m['attempts']} Versuch(e) · Prüfung {status}", ""]
+            for a in m["attempt_log"][:-1]:
+                out += [f"Versuch {a['attempt']} ({a['source']}) verworfen: " + "; ".join(a["problems"] + a["pending"]), ""]
             out += ["**Nachricht**", "", *[f"> {line}" for line in m["text"].splitlines()], ""]
             if m["backtranslation"]:
                 out += ["**Rückübersetzung**", "", *[f"> {line}" for line in m["backtranslation"].splitlines()], ""]
@@ -81,17 +83,23 @@ def write_report(path: Path, cfg: dict, households: list[dict], messages: list[d
                     out.append(f"| {f} | {_v(h['expected'][f])} | " + " | ".join(cells) + " |")
                 n_ok = sum(s in CORRECT for r in runs for s in r["scores"].values())
                 out += ["", f"Richtig: {n_ok} von {len(runs) * len(FIELDS)} Feldern", ""]
-    out += ["## Kostenschätzung für den vollen Lauf", "", *estimate_lines(cfg, estimate)]
+    out += ["## Kosten", "", *costs]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
 
 
-def estimate_lines(cfg: dict, est: dict) -> list[str]:
-    lines = ["| Aufruf | Modell | Aufrufe (voll) | USD je Aufruf | USD |", "|---|---|---:|---:|---:|"]
+def cost_lines(profile: dict, est: dict, run_cost: float, spent_total: float, budget: float) -> list[str]:
+    lines = ["Kosten dieses Laufs (Batch-Preise, je Aufrufart):", "",
+             "| Aufrufart | Aufrufe | USD | USD je Aufruf | Ausgabe-Token im Mittel |", "|---|---:|---:|---:|---:|"]
+    for kind, st in profile.items():
+        lines.append(f"| {kind} | {st['n']} | {st['usd']:.4f} | {st['usd_per_call']:.5f} | {st['out_tokens_mean']:.0f} |")
+    lines += ["", f"Summe dieses Laufs: {run_cost:.4f} USD. Alle Aufrufe im Zwischenspeicher zusammen: "
+                  f"{spent_total:.4f} USD (Grenze der Kostenbremse: {budget:.2f} USD).", "",
+              "Hochrechnung auf den vollen Lauf:", "",
+              "| Posten | Aufrufe | USD je Aufruf | USD |", "|---|---:|---:|---:|"]
     for r in est["rows"]:
-        lines.append(f"| {r['kind']} | {r['model']} | {r['calls']:.0f} | {r['usd_per_call']:.5f} | {r['usd']:.2f} |")
-    lines += ["", f"Voller Lauf (Pilot eingeschlossen): {est['full_run_usd']:.2f} USD, mit {est['margin']:.0%} "
-              f"Reserve {est['with_margin_usd']:.2f} USD. Bisher ausgegeben (alle Aufrufe im Zwischenspeicher): "
-              f"{est['spent_so_far_usd']:.2f} USD. Versuche je Nachricht im Pilot: {est['attempts_per_message']:.2f}; "
-              f"bestanden: {est['ok_rate']:.0%}. Budget: {float(cfg['budget']['max_usd']):.2f} USD."]
+        lines.append(f"| {r['item']} | {r['calls']:.0f} | {r['usd_per_call']:.5f} | {r['usd']:.2f} |")
+    lines += ["", f"Voller Lauf: {est['total_usd']:.2f} USD. Gemessen im Pilot: neu geschrieben "
+                  f"{est['rewrite_rate']:.0%} der Nachrichten, rückübersetzt {est['back_rate']:.0%} der "
+                  f"nichtdeutschen; gerechnet mit mindestens {est['min_rewrite']:.0%} bzw. {est['min_back']:.0%}."]
     return lines

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import json
 
-from . import prompts, score
+from . import prompts
 from .config import FIELDS
-from .llm import LLM, response_text, thinking_param
+from .llm import response_text, thinking_param
 
 
 def extract_request(cfg: dict, system: dict, text: str) -> dict:
@@ -36,20 +36,3 @@ def parse_output(rec: dict) -> tuple[str, dict | None]:
     if not isinstance(data, dict) or set(data) != set(FIELDS):
         return "invalid_json", None
     return "ok", data
-
-
-def run_extraction(llm: LLM, cfg: dict, system: dict, h: dict, msg: dict, replicate: int) -> dict:
-    rec = llm.call("extract", extract_request(cfg, system, msg["text"]), replicate)
-    status, output = parse_output(rec)
-    return {
-        "system": system["name"],
-        "model": system["model"],
-        "household": h["id"],
-        "origin": h["origin"],
-        "lang": msg["lang"],
-        "run": replicate + 1,
-        "status": status,
-        "output": output,
-        "scores": score.score_form(h["expected"], output),
-        "key": rec["key"],
-    }

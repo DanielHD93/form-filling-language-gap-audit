@@ -1,58 +1,68 @@
-"""Cost estimate for a full run from the token use of calls already in the cache (e.g. the pilot)."""
+"""Cost of a (pilot) run from the calls it used, and the extrapolation to the full run."""
 
 from __future__ import annotations
 
-from collections import defaultdict
+import json
 from pathlib import Path
 
 from .config import active_systems, comparison_languages
-from .llm import iter_cache
+from .llm import LLM
 
 
-def cache_profile(cfg: dict) -> dict[tuple[str, str], dict]:
-    """Per (kind, model): number of calls, mean tokens and mean cost."""
-    acc: dict[tuple[str, str], dict] = defaultdict(lambda: {"n": 0, "in": 0, "out": 0, "cr": 0, "cw": 0, "usd": 0.0})
-    for _, rec in iter_cache(Path(cfg["api"]["cache_dir"])):
-        m = rec["material"]
-        a = acc[(m["kind"], m["request"]["model"])]
-        u = rec["response"]["usage"]
-        a["n"] += 1
-        a["in"] += u.get("input_tokens") or 0
-        a["out"] += u.get("output_tokens") or 0
-        a["cr"] += u.get("cache_read_input_tokens") or 0
-        a["cw"] += u.get("cache_creation_input_tokens") or 0
-        a["usd"] += rec.get("cost_usd", 0.0)
-    return dict(acc)
+def used_calls(llm: LLM, messages: list[dict], extractions: list[dict]) -> list[dict]:
+    """The cache records behind the given messages and form fillings (each call once)."""
+    keys: dict[str, str] = {}
+    for m in messages:
+        for a in m["attempt_log"]:
+            if a["generate_key"]:
+                keys[a["generate_key"]] = "generate_household" if a["source"] == "household" else "generate"
+            if a["backtranslate_key"]:
+                keys[a["backtranslate_key"]] = "backtranslate"
+    for x in extractions:
+        if x["key"]:
+            keys[x["key"]] = "extract"
+    return [json.loads(llm.path(kind, key).read_text(encoding="utf-8")) for key, kind in keys.items()]
 
 
-def full_run_estimate(cfg: dict, pilot_messages: list[dict], include_optional: bool = True,
-                      margin: float = 0.2) -> dict:
-    prof = cache_profile(cfg)
+def _stats(recs: list[dict]) -> dict:
+    n = len(recs)
+    usd = sum(r["cost_usd"] for r in recs)
+    out_tok = sum(r["response"]["usage"].get("output_tokens", 0) for r in recs)
+    return {"n": n, "usd": usd, "usd_per_call": usd / n if n else None, "out_tokens_mean": out_tok / n if n else None}
+
+
+def run_profile(cfg: dict, recs: list[dict]) -> dict[str, dict]:
+    by: dict[str, list[dict]] = {}
+    for r in recs:
+        kind = r["material"]["kind"]
+        if kind == "extract":
+            kind = f"extract:{r['material']['request']['model']}"
+        by.setdefault(kind, []).append(r)
+    return {k: _stats(v) for k, v in sorted(by.items())}
+
+
+def full_run_estimate(cfg: dict, profile: dict[str, dict], messages: list[dict], min_rewrite: float = 0.10,
+                      min_back: float = 0.15) -> dict:
+    """Full run = all households. Rates of rewrites and back-translations come from the pilot, with a
+    floor (min_rewrite, min_back) because two households say little about rare failures."""
     n_hh = int(cfg["households"]["per_origin"]) * len(cfg["households"]["origins"])
-    n_langs = len(cfg["languages"])
-    n_msgs = n_hh * n_langs
+    n_msgs = n_hh * len(cfg["languages"])
     n_nonref = n_hh * len(comparison_languages(cfg))
-    ref = cfg["reference_language"]
-    att_all = sum(m["attempts"] for m in pilot_messages) / max(1, len(pilot_messages))
-    nonref = [m for m in pilot_messages if m["lang"] != ref]
-    att_nonref = sum(m["attempts"] for m in nonref) / max(1, len(nonref))
-    ok_rate = sum(m["ok"] for m in pilot_messages) / max(1, len(pilot_messages))
-
-    def mean(kind: str, model: str) -> float:
-        a = prof.get((kind, model))
-        return a["usd"] / a["n"] if a and a["n"] else float("nan")
-
-    g, b = cfg["models"]["generator"]["model"], cfg["models"]["backtranslator"]["model"]
-    rows = [("generate", g, n_msgs * att_all, mean("generate", g)),
-            ("backtranslate", b, n_nonref * att_nonref, mean("backtranslate", b))]
-    systems = [s for s in cfg["models"]["systems"] if include_optional or s in active_systems(cfg)]
-    for s in systems:
-        rows.append((f"extract:{s['name']}", s["model"], n_msgs * ok_rate * int(s["runs"]), mean("extract", s["model"])))
-    spent = sum(a["usd"] for a in prof.values())
-    out_rows, total = [], 0.0
-    for kind, model, calls, per_call in rows:
-        cost = calls * per_call
-        total += cost
-        out_rows.append({"kind": kind, "model": model, "calls": calls, "usd_per_call": per_call, "usd": cost})
-    return {"rows": out_rows, "full_run_usd": total, "with_margin_usd": total * (1 + margin), "margin": margin,
-            "spent_so_far_usd": spent, "attempts_per_message": att_all, "ok_rate": ok_rate, "profile": prof}
+    pilot_msgs = len(messages)
+    pilot_nonref = sum(m["lang"] != cfg["reference_language"] for m in messages)
+    rewrite_rate = profile.get("generate", {}).get("n", 0) / max(1, pilot_msgs)
+    back_rate = profile.get("backtranslate", {}).get("n", 0) / max(1, pilot_nonref)
+    # A rewrite costs about a ninth of a household call plus the feedback; without a measured rewrite
+    # its cost is taken as a quarter of a household call (conservative).
+    hh = profile["generate_household"]["usd_per_call"]
+    rewrite_cost = profile.get("generate", {}).get("usd_per_call") or hh / 4
+    back_cost = profile.get("backtranslate", {}).get("usd_per_call") or hh / 6
+    rows = [("messages, one call per household", n_hh, hh),
+            ("rewritten messages", n_msgs * max(rewrite_rate, min_rewrite), rewrite_cost),
+            ("back-translations where needed", n_nonref * max(back_rate, min_back), back_cost)]
+    for s in active_systems(cfg):
+        per = profile.get(f"extract:{s['model']}", {}).get("usd_per_call")
+        rows.append((f"form fillings {s['name']} ({s['runs']} runs)", n_msgs * int(s["runs"]), per or 0.0))
+    out = [{"item": item, "calls": calls, "usd_per_call": per, "usd": calls * per} for item, calls, per in rows]
+    return {"rows": out, "total_usd": sum(r["usd"] for r in out), "rewrite_rate": rewrite_rate,
+            "back_rate": back_rate, "min_rewrite": min_rewrite, "min_back": min_back}
