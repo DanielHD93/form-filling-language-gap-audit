@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import argparse
-import json
 import sys
+import time
 from pathlib import Path
 
 from . import pilot
 from .config import active_systems, load_config
 from .estimate import full_run_estimate, run_profile, used_calls
+from .files import read_jsonl, write_jsonl
 from .households import households_jsonl, make_households
 from .llm import LLM, BudgetExceeded
 from .pipeline import build_extractions, build_messages
@@ -17,18 +18,6 @@ from .pipeline import build_extractions, build_messages
 
 def log(msg: str) -> None:
     print(msg, flush=True)
-
-
-def write_jsonl(path: Path, rows: list[dict]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
-
-
-def read_jsonl(path: Path) -> list[dict]:
-    with open(path, encoding="utf-8") as f:
-        return [json.loads(line) for line in f if line.strip()]
 
 
 def cmd_households(cfg: dict, args) -> int:
@@ -90,6 +79,33 @@ def cmd_estimate(cfg: dict, args) -> int:
     return 0
 
 
+def cmd_run(cfg: dict, args) -> int:
+    """Full run: all households, cached and resumable; then the evaluation (finalize)."""
+    out = Path(args.results_dir or "results")
+    households = make_households(cfg)
+    llm = LLM(cfg, log=log)
+    log(f"run: {len(households)} households x {len(cfg['languages'])} languages, api mode "
+        f"{cfg['api'].get('mode', 'sync')}; spent so far {llm.spent:.4f} USD, brake at "
+        f"{float(cfg['budget']['max_usd']):.2f} USD")
+    t0 = time.time()
+    try:
+        messages = build_messages(llm, cfg, households, log)
+        systems = [(s, int(s["runs"])) for s in active_systems(cfg)]
+        extractions = build_extractions(llm, cfg, households, messages, systems, log)
+    except BudgetExceeded as exc:
+        log(f"stopped: {exc}")
+        return 2
+    write_jsonl(out / "households.jsonl", households)
+    write_jsonl(out / "messages.jsonl", messages)
+    write_jsonl(out / "extractions.jsonl", extractions)
+    log(f"raw outputs written to {out}/ in {time.time() - t0:.0f} s; new calls {llm.new_calls}, "
+        f"new cost {llm.new_cost:.4f} USD, total {llm.spent:.4f} USD")
+    if llm.failures:
+        log(f"failed calls: {llm.failures}")
+    from .finalize import finalize
+    return finalize(cfg, out, households, messages, extractions, llm, log)
+
+
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -103,6 +119,8 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--results-dir", help="output directory (default: results, or runs/minipilot with --pilot)")
     est = sub.add_parser("estimate", help="cost estimate for the full run from the cached pilot calls")
     est.add_argument("--pilot-dir", default="runs/minipilot")
+    ver = sub.add_parser("verify", help="recompute everything from cache/ without the API; check counts and hashes")
+    ver.add_argument("--results-dir", default="results")
     args = parser.parse_args(argv)
 
     cfg = load_config(args.config)
@@ -112,7 +130,10 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_estimate(cfg, args)
     if args.command == "run" and args.pilot:
         return cmd_pilot(cfg, args)
-    raise SystemExit("full run: not available before the pilot has been approved")
+    if args.command == "run":
+        return cmd_run(cfg, args)
+    from .verify import verify
+    return 0 if verify(cfg, Path(args.results_dir), log) else 1
 
 
 if __name__ == "__main__":

@@ -4,8 +4,10 @@ Every call is stored as cache/<kind>/<key[:2]>/<key>.json with the full request,
 number, the response (text blocks, stop reason, usage) and its cost. `verify` and every rerun
 read from there, so evaluation and checks need no API access. Calls go one by one or, with
 api.mode = batch, as Message Batches at half price (custom_id = cache key). The brake sums the
-cost of all stored calls and refuses a call or a whole batch if its worst case (max_tokens for
-every request) would take the total over budget.max_usd.
+cost of all stored calls and refuses a call or a whole batch if its estimate would take the total
+over budget.max_usd. A single call is estimated at its worst case (every token up to max_tokens);
+a batched call at budget.estimate_factor x the measured mean cost of that kind of call, at most
+its worst case.
 """
 
 from __future__ import annotations
@@ -91,9 +93,30 @@ class LLM:
         self.new_calls = 0
         self.new_cost = 0.0
         self.reserved = 0.0
-        self.spent = sum(rec.get("cost_usd", 0.0) for _, rec in iter_cache(self.cache_dir))
+        self.factor = float(cfg["budget"].get("estimate_factor", 0))
+        self.spent = 0.0
+        self._sum: dict[tuple[str, str], float] = {}   # (kind, model) -> summed cost at batch prices
+        self._n: dict[tuple[str, str], int] = {}
+        for _, rec in iter_cache(self.cache_dir):
+            self.spent += rec.get("cost_usd", 0.0)
+            self._count(rec)
         self.failures: list[dict] = []
         self._client = None
+
+    def _count(self, rec: dict) -> None:
+        k = (rec["material"]["kind"], rec["material"]["request"]["model"])
+        batch_cost = rec["cost_usd"] if rec.get("batch_id") else rec["cost_usd"] * BATCH_DISCOUNT
+        self._sum[k] = self._sum.get(k, 0.0) + batch_cost
+        self._n[k] = self._n.get(k, 0) + 1
+
+    def batch_estimate(self, kind: str, request: dict) -> float:
+        """Brake estimate for one batched call: estimate_factor x the measured mean cost of this kind of call,
+        at most the worst case (every token up to max_tokens); the worst case if nothing was measured yet."""
+        worst = self._worst_case(request, batch=True)
+        k = (kind, request["model"])
+        if self.factor > 0 and self._n.get(k):
+            return min(worst, self.factor * self._sum[k] / self._n[k])
+        return worst
 
     def path(self, kind: str, key: str) -> Path:
         return self.cache_dir / kind / key[:2] / f"{key}.json"
@@ -136,6 +159,7 @@ class LLM:
             self.new_cost += rec["cost_usd"]
             self.new_calls += 1
             self.used[key] = kind
+            self._count(rec)
         return rec
 
     def cached(self, kind: str, request: dict, replicate: int = 0) -> dict | None:
@@ -256,17 +280,17 @@ class LLM:
         for round_no in (1, 2):                      # errored or expired requests are sent once more
             if not todo:
                 break
-            worst = sum(self._worst_case(keyed[k][1]["request"], batch=True) for k in todo)
+            worst = sum(self.batch_estimate(keyed[k][0], keyed[k][1]["request"]) for k in todo)
             with self.lock:
                 if self.spent + self.reserved + worst > self.max_usd:
                     raise BudgetExceeded(f"cost brake: spent {self.spent:.4f} USD, batch of {len(todo)} {label} "
-                                         f"calls up to {worst:.4f}, limit {self.max_usd:.2f}")
+                                         f"calls estimated at {worst:.4f}, limit {self.max_usd:.2f}")
             batch = client.messages.batches.create(
                 requests=[{"custom_id": k, "params": keyed[k][1]["request"]} for k in todo])
             open_[batch.id] = {"label": label, "keys": todo}
             self._save_open(open_)
             self.log(f"  {label}: batch {batch.id}, {len(todo)} requests (round {round_no}, "
-                     f"at most {worst:.4f} USD)")
+                     f"brake estimate {worst:.4f} USD)")
             todo = self._wait_and_collect(client, batch.id, keyed, results, label, round_no, len(todo))
             open_.pop(batch.id)
             self._save_open(open_)

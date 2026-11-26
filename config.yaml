@@ -76,6 +76,7 @@ api:
 
 budget:
   max_usd: 1.71           # cost brake over all calls in cache/: 0.71 USD for the first pilots + 1.00 USD
+  estimate_factor: 1.5    # a batched call counts as 1.5 x the measured mean cost of its kind (at most max_tokens)
 
 prices_usd_per_mtok:      # public price list, checked 2026-11-26 (prompts up to 100k tokens)
   claude-sonnet-5-5: {input: 2.00, cache_write_5m: 2.50,  cache_read: 0.10, output: 10.00}

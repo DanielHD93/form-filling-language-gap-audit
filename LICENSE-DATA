@@ -1,0 +1,12 @@
+The synthetic data in this repository (results/ and cache/: households, messages, back-translations,
+form fillings and all recorded model inputs and outputs) is licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+Copyright (c) 2026 Daniel Bibik
+
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+All persons, employers and street addresses in the data are invented. Any resemblance to real
+persons, businesses or addresses is coincidental.
+
+The code is licensed separately under the MIT License (see LICENSE).
