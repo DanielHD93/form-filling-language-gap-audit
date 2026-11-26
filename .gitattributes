@@ -1,0 +1,6 @@
+# LF everywhere, so the SHA-256 values recorded in results/acceptance_sheet.md hold after a
+# checkout on any platform. Results and API cache are byte-exact records.
+* text=auto eol=lf
+results/** -text
+cache/** -text
+*.png binary

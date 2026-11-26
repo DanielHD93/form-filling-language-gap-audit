@@ -1,0 +1,9 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Pilot and scratch output (results/ and cache/ are part of the repository)
+runs/
+*.tmp
