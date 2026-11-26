@@ -1,0 +1,7 @@
+# Versions used for the published results (Python 3.12, Windows 11).
+anthropic==0.101.0
+numpy==2.0.0
+matplotlib==3.10.6
+PyYAML==6.0.2
+persiantools==6.2.0
+pytest==9.2.0

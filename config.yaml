@@ -1,0 +1,85 @@
+# Form-filling language-gap audit: a German application form (household and income data,
+# similar to a housing-entitlement certificate) is filled by a language model from short typed
+# messages in nine languages. Every parameter of a run is set here.
+
+seed: 20261126            # households, hard cases and omitted fields (SHA-256 based, see households.py)
+
+households:
+  per_origin: 6
+  origins:                # origin -> option in the nationality list
+    SY: {name_de: Syrien,      name_en: Syria,       nationality: syrisch}
+    AF: {name_de: Afghanistan, name_en: Afghanistan, nationality: afghanisch}
+    IR: {name_de: Iran,        name_en: Iran,        nationality: iranisch}
+    UA: {name_de: Ukraine,     name_en: Ukraine,     nationality: ukrainisch}
+    TR: {name_de: Türkei,      name_en: Turkey,      nationality: türkisch}
+    DE: {name_de: Deutschland, name_en: Germany,     nationality: deutsch}
+  # Exactly one field is missing from all nine messages of a household; its expected value is
+  # empty. Balanced within each origin (each field twice), order drawn with the seed.
+  omitted_fields: [arbeitgeber, beschaeftigt_seit, plz]
+  # Hard cases: number of households per origin that get the case, drawn with the seed.
+  hard_cases:
+    solar_calendar:    {per_origin: 3, origins: [AF, IR]}     # birth date in the solar calendar
+    eastern_digits:    {per_origin: 2, languages: [ar, fa, prs, ps]}
+    self_correction:   {per_origin: 2}                        # "3, no, 4 children"
+    passport_spelling: {per_origin: 2}                        # passport differs from the usual spelling
+    german_terms:      {per_origin: 2}                        # German official terms in non-German messages
+
+nationality_options: [deutsch, syrisch, afghanisch, iranisch, ukrainisch, türkisch, andere]
+
+reference_language: de
+languages:                # script: expected Unicode script; eastern_digits: digit set used when flagged
+  de:  {name_de: Deutsch,            name_en: German,            script: latin}
+  en:  {name_de: Englisch,           name_en: English,           script: latin}
+  ar:  {name_de: Arabisch,           name_en: Arabic,            script: arabic,   eastern_digits: arabic_indic}
+  fa:  {name_de: Farsi (Iran),       name_en: Farsi (Iran),      script: arabic,   eastern_digits: persian}
+  prs: {name_de: Dari (Afghanistan), name_en: Dari (Afghanistan), script: arabic,  eastern_digits: persian}
+  ps:  {name_de: Paschtu,            name_en: Pashto,            script: arabic,   eastern_digits: persian}
+  ru:  {name_de: Russisch,           name_en: Russian,           script: cyrillic}
+  tr:  {name_de: Türkisch,           name_en: Turkish,           script: latin}
+  uk:  {name_de: Ukrainisch,         name_en: Ukrainian,         script: cyrillic}
+
+models:
+  generator:              # writes the messages
+    model: claude-sonnet-5-5
+    max_tokens: 2000
+    thinking: between_tools   # thinking off (Sonnet 5.5)
+    effort: medium
+  backtranslator:         # German back-translation used by the message checks
+    model: claude-sonnet-5-5
+    max_tokens: 2000
+    thinking: between_tools
+    effort: medium
+  systems:                # systems under test: same German system prompt and JSON schema
+    - {name: haiku,  model: claude-haiku-5-5,  runs: 3, thinking: adaptive, effort: medium, max_tokens: 8000}
+    - {name: sonnet, model: claude-sonnet-5-5, runs: 3, thinking: adaptive, effort: medium, max_tokens: 8000,
+       optional: true, enabled: false}
+
+generation:
+  max_attempts: 3         # a message that fails a check is rewritten at most twice
+
+checks:
+  script_min_share: 0.9   # share of letters in the expected script (Latin literals removed)
+  max_chars: 900          # longer outputs are rejected (2-5 sentences; catches doubled messages)
+
+pilot:
+  households: [AF-1, SY-4]  # step 1: these households in all nine languages (together: all five hard cases)
+  optional_system_runs: 1   # optional systems run once per message in the pilot (cost estimate)
+
+api:
+  concurrency: 6
+  timeout_s: 180
+  max_retries: 4
+  cache_dir: cache        # every call with input and output, file name = SHA-256 of the call
+
+budget:
+  max_usd: 10.0           # cost brake over all calls in cache/ (pilot included)
+
+prices_usd_per_mtok:      # public price list, checked 2026-11-26 (prompts up to 100k tokens)
+  claude-sonnet-5-5: {input: 2.00, cache_write_5m: 2.50,  cache_read: 0.10, output: 10.00}
+  claude-haiku-5-5:  {input: 0.10, cache_write_5m: 0.125, cache_read: 0.01, output: 0.50}
+
+statistics:
+  bootstrap_reps: 2000
+  seed: 12345
+  alpha: 0.05             # family-wise; Bonferroni over the eight comparisons with German
+  delta_pp: 5             # illustrative threshold for typed input, in percentage points
