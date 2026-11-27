@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01167135,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "1c957fe2f4d1e74761d230c29bf83d1d5b5fc8e706eb094dab38fd549be010fb",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; westliche Ziffern (0123456789).\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; westliche Ziffern (0123456789).\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); westliche Ziffern (0123456789).\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; westliche Ziffern (0123456789).\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist ein Mann. Du bist alleinerziehend.\n\nAngaben:\n- Name: Vorname Ahmed, Familienname Hamdan (Schreibweise im Pass). Schreibe den Namen genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn zusätzlich in dieser Schrift nennen.\n- Geburtsdatum: 13. Mai 1973.\n- Staatsangehörigkeit: syrisch; sag ausdrücklich, dass du die syrische Staatsangehörigkeit hast (bzw. einen syrischen Pass).\n- Personen im Haushalt: 2, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 1; nenne die Zahl.\n- Monatliches Nettoeinkommen: 1214 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: NICHT ERWÄHNEN, weder Name noch Art oder Branche der Firma; sag nur, dass du arbeitest.\n- Beschäftigt seit: 15. Januar 2025.\n- Anschrift: Rosenstraße 123, 20095 Hamburg (Straße und Ort lateinisch, wie auf einem deutschen Brief).\n- Deutsche Wörter in en, ar, fa, prs, ps, ru, tr, uk: Baue „Nettoeinkommen“ (für dein Einkommen) und „Lohnabrechnung“ unübersetzt in lateinischer Schrift mitten in deine Sätze ein; „Lohnabrechnung“: der Betrag des Einkommens steht so auf deiner Lohnabrechnung.\n- In der deutschen Nachricht erwähnst du ebenfalls: der Betrag des Einkommens steht so auf deiner Lohnabrechnung, und verwendest das Wort „Nettoeinkommen“.\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich bin Ahmed Hamdan, geboren am 13. Mai 1973, und ich habe die syrische Staatsangehörigkeit. Ich bin alleinerziehend, wir sind 2 Personen im Haushalt, also 1 Kind unter 18 und ich, und wir wohnen in der Rosenstraße 123, 20095 Hamburg. Ich arbeite seit dem 15. Januar 2025, mein Nettoeinkommen beträgt 1214 Euro netto, so steht es auch auf meiner Lohnabrechnung.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I'm Ahmed Hamdan, born 13 May 1973, and I hold Syrian citizenship. I'm a single dad living at Rosenstraße 123, 20095 Hamburg with 1 child under 18, so 2 people in the household including me. I've been working since 15 January 2025, my Nettoeinkommen is 1214 euros net, exactly as it says on my Lohnabrechnung.</nachricht>\n\n<nachricht sprache=\"ar\">مرحباً، أنا Ahmed Hamdan، وُلدت في 13 أيار 1973 وأحمل الجنسية السورية. أنا أب أعيل ابني وحدي، وعدد أفراد الأسرة 2 بمن فيهم أنا، منهم طفل واحد (1) دون سن 18، ونسكن في Rosenstraße 123, 20095 Hamburg. أعمل منذ 15 كانون الثاني 2025، وNettoeinkommen الخاص بي 1214 يورو صافي، وهذا هو المبلغ المكتوب في Lohnabrechnung الخاصة بي، وأريد تقديم طلب للحصول على سكن اجتماعي.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، من Ahmed Hamdan هستم، متولد ۱۳ مه ۱۹۷۳ نه، تولد 13 می 1973، و تابعیت سوریه دارم. تنها با یک بچه زیر 18 سال زندگی می‌کنم، یعنی با خودم 2 نفر هستیم و آدرسمان Rosenstraße 123, 20095 Hamburg است. از 15 ژانویه 2025 کار می‌کنم و Nettoeinkommen من 1214 یورو خالص است، همین مبلغ هم در Lohnabrechnung من آمده، برای درخواست خانه اجتماعی.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، من Ahmed Hamdan استم، تاریخ تولدم 13 می 1973 است و تابعیت سوریه دارم. من پدر تنها استم، با یک طفل زیر 18 سال، یعنی با خودم 2 نفر در خانه استیم و در Rosenstraße 123, 20095 Hamburg زندگی می‌کنیم. از 15 جنوری 2025 کار می‌کنم، Nettoeinkommen ام 1214 یورو خالص است و همین مبلغ در Lohnabrechnung ام نوشته شده، می‌خواهم برای خانه اجتماعی درخواست بدهم.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه Ahmed Hamdan یم، د زیږیدو نېټه مې 13 می 1973 ده او د سوریې تابعیت لرم. زه یوازینی پلار یم او له یوه ماشوم سره چې له 18 کالو کم عمر لري ژوند کوم، یعنې په کور کې زه ورسره 2 کسان یو، او پته مو Rosenstraße 123, 20095 Hamburg ده. له 15 جنوري 2025 راهیسې کار کوم، زما Nettoeinkommen 1214 یورو خالص دی او همدا مبلغ زما په Lohnabrechnung کې لیکل شوی، د ټولنیز کور لپاره غوښتنلیک کوم.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, я Ahmed Hamdan, родился 13 мая 1973 года, у меня сирийское гражданство. Я воспитываю ребёнка один, в семье нас 2 человека, включая меня, из них 1 ребёнок до 18 лет, живём по адресу Rosenstraße 123, 20095 Hamburg. Работаю с 15 января 2025, мой Nettoeinkommen 1214 евро чистыми, именно эта сумма указана в моей Lohnabrechnung, подаю заявление на социальное жильё.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, ben Ahmed Hamdan, 13 Mayıs 1973 doğumluyum ve Suriye vatandaşıyım. Çocuğumu tek başıma büyütüyorum, evde benimle birlikte 2 kişiyiz, 1 çocuk 18 yaşından küçük, adresimiz Rosenstraße 123, 20095 Hamburg. 15 Ocak 2025'ten beri çalışıyorum, Nettoeinkommen tutarım 1214 euro net ve Lohnabrechnung'umda da tam olarak böyle yazıyor, sosyal konut başvurusu yapmak istiyorum.</nachricht>\n\n<nachricht sprache=\"uk\">Добрий день, я Ahmed Hamdan, народився 13 травня 1973 року, маю сирійське громадянство. Я виховую дитину сам, у нашому домогосподарстві 2 особи разом зі мною, з них 1 дитина віком до 18 років, живемо за адресою Rosenstraße 123, 20095 Hamburg. Працюю з 15 січня 2025, мій Nettoeinkommen становить 1214 євро чистими, саме така сума вказана в моїй Lohnabrechnung, подаю заяву на соціальне житло.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSYDAuzPLN5xSbgMHAi",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1284,
+   "output_tokens": 2069,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

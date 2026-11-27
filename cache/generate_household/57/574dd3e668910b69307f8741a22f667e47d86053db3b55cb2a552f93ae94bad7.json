@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01403735,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "574dd3e668910b69307f8741a22f667e47d86053db3b55cb2a552f93ae94bad7",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; westliche Ziffern (0123456789).\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; westliche Ziffern (0123456789).\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); westliche Ziffern (0123456789).\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; westliche Ziffern (0123456789).\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist ein Mann. Du lebst mit deiner Ehefrau und den Kindern zusammen.\n\nAngaben:\n- Name: Vorname Hosein, Familienname Rezaee; so steht es im Pass. Den Familiennamen schreibst du sonst meistens „Rezaei“, im Pass steht aber „REZAEE“. Nenne beide lateinischen Schreibweisen und sag ausdrücklich, dass im Pass „REZAEE“ steht. Sag nicht, welche Schreibweise eingetragen werden soll.\n- Geburtsdatum, nur im iranischen Sonnenkalender: Tag 2, Monat Tir, Jahr 1370. Schreibe Tag, Monatsname und Jahr. Monatsname je Sprache: de, en, tr: „Tir“; ar, fa, prs, ps: „تیر“; ru, uk: die übliche kyrillische Umschrift von „Tir“. Nenne kein gregorianisches Datum, rechne nicht um, erkläre den Kalender nicht.\n- Staatsangehörigkeit: iranisch; sag ausdrücklich, dass du die iranische Staatsangehörigkeit hast (bzw. einen iranischen Pass).\n- Personen im Haushalt: 3, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 1; nenne die Zahl.\n- Monatliches Nettoeinkommen: 1177 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: Schreinerei Holzwurm Meyerhoff e.K. (genau so, lateinisch).\n- Beschäftigt seit: 15. November 2023.\n- Anschrift: Kastanienallee 76, Bremen, OHNE Postleitzahl; nenne keine Postleitzahl (Straße und Ort lateinisch, wie auf einem deutschen Brief).\n- Deutsche Wörter in en, ar, fa, prs, ps, ru, tr, uk: Baue „Nettoeinkommen“ (für dein Einkommen) und „Anmeldung“ unübersetzt in lateinischer Schrift mitten in deine Sätze ein; „Anmeldung“: die Anschrift steht so in deiner Anmeldung.\n- In der deutschen Nachricht erwähnst du ebenfalls: die Anschrift steht so in deiner Anmeldung, und verwendest das Wort „Nettoeinkommen“.\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich bin Hosein und brauche Hilfe beim Antrag für eine Sozialwohnung. Mein Familienname schreibe ich meistens Rezaei, im Pass steht aber REZAEE, ich bin am 2. Tir 1370 geboren und habe die iranische Staatsangehörigkeit. Wir sind zu dritt im Haushalt, dabei 1 Kind unter 18, mein Nettoeinkommen beträgt 1177 Euro netto im Monat, ich arbeite seit dem 15. November 2023 bei Schreinerei Holzwurm Meyerhoff e.K., und die Anschrift Kastanienallee 76, Bremen steht so in meiner Anmeldung.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I'm Hosein and I need help applying for a social housing flat. I usually write my last name as Rezaei, but my passport says REZAEE, and I was born on 2 Tir 1370 and I hold Iranian citizenship. There are 3 of us in the household including me, with 1 child under 18, my Nettoeinkommen is exactly 1177 euros net per month from Schreinerei Holzwurm Meyerhoff e.K., where I've worked since 15 November 2023, and the address Kastanienallee 76, Bremen is how it appears in my Anmeldung.</nachricht>\n\n<nachricht sprache=\"ar\">مرحباً، أنا Hosein وأحتاج مساعدة في تقديم طلب للحصول على شقة اجتماعية. أكتب اسم عائلتي عادةً Rezaei لكن في جواز سفري مكتوب REZAEE، وتاريخ ميلادي 2 تیر 1370 وأحمل الجنسية الإيرانية. عدد أفراد الأسرة 3 بمن فيهم أنا ولدينا طفل واحد دون 18 سنة، و Nettoeinkommen الخاص بي 1177 يورو صافي شهرياً، أعمل لدى Schreinerei Holzwurm Meyerhoff e.K. منذ 15 نوفمبر 2023، وعنواني Kastanienallee 76, Bremen مكتوب هكذا في Anmeldung الخاصة بي.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، من Hosein هستم و برای درخواست خانه اجتماعی کمک می‌خوام. فامیلیم رو معمولاً Rezaei می‌نویسم ولی توی پاسپورتم REZAEE نوشته شده، تاریخ تولدم ۲ تیر 1370 است و تابعیت ایرانی دارم. تعداد افراد خانوار 3 نفره با خودم و 1 فرزند زیر 18 سال داریم، Nettoeinkommen من ماهانه دقیقاً 1177 یورو خالص است، از 15 نوامبر 2023 توی Schreinerei Holzwurm Meyerhoff e.K. کار می‌کنم و آدرسم Kastanienallee 76, Bremen همین‌طور توی Anmeldung من ثبت شده.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، من Hosein استم و برای درخواست خانهٔ اجتماعی کمک می‌خواهم. نام فامیلی‌ام را معمولاً Rezaei می‌نویسم ولی در پاسپورتم REZAEE نوشته شده، تاریخ تولدم 2 تیر 1370 است و تابعیت ایرانی دارم. ما در خانه 3 نفر استیم با خودم، و 1 طفل زیر 18 سال داریم، Nettoeinkommen من ماهانه دقیقاً 1177 یورو خالص است، از 15 نوامبر 2023 در Schreinerei Holzwurm Meyerhoff e.K. کار می‌کنم و آدرسم Kastanienallee 76, Bremen همینطور در Anmeldung من درج است.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه Hosein یم او د ټولنیز کور د غوښتنلیک لپاره مرسته غواړم. خپل د کورنۍ نوم معمولاً Rezaei لیکم خو زما په پاسپورټ کې REZAEE لیکل شوی، زما د زېږېدو نېټه 2 تیر 1370 ده او ایراني تابعیت لرم. زموږ په کور کې 3 کسان دي زه هم پکې، او 1 ماشوم له 18 کلونو کم عمر لرو، زما Nettoeinkommen په میاشت کې دقیقاً 1177 یورو خالص دی، له 15 نومبر 2023 راهیسې په Schreinerei Holzwurm Meyerhoff e.K. کې کار کوم، او زما پته Kastanienallee 76, Bremen همداسې زما په Anmeldung کې لیکل شوې ده.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, я Hosein, мне нужна помощь с заявлением на социальную квартиру. Фамилию я обычно пишу Rezaei, но в паспорте стоит REZAEE, родился я 2 Тир 1370 и у меня иранское гражданство. В семье нас 3 человека, включая меня, и 1 ребёнок до 18 лет, мой Nettoeinkommen составляет ровно 1177 евро чистыми в месяц, работаю в Schreinerei Holzwurm Meyerhoff e.K. с 15 ноября 2023, а адрес Kastanienallee 76, Bremen указан так в моей Anmeldung.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, ben Hosein, sosyal konut başvurusu için yardıma ihtiyacım var. Soyadımı genelde Rezaei yazıyorum ama pasaportumda REZAEE yazıyor, 2 Tir 1370 doğumluyum ve İran vatandaşıyım. Evde ben dahil 3 kişiyiz, 18 yaşından küçük 1 çocuğumuz var, Nettoeinkommen'im aylık tam 1177 euro net, 15 Kasım 2023'ten beri Schreinerei Holzwurm Meyerhoff e.K. firmasında çalışıyorum ve adresim Kastanienallee 76, Bremen, Anmeldung'umda da aynen böyle yazıyor.</nachricht>\n\n<nachricht sprache=\"uk\">Доброго дня, я Hosein, мені потрібна допомога із заявою на соціальне житло. Прізвище я зазвичай пишу Rezaei, але в паспорті стоїть REZAEE, народився я 2 Тір 1370, маю іранське громадянство. У нашій родині 3 особи разом зі мною, з них 1 дитина до 18 років, мій Nettoeinkommen становить рівно 1177 євро на місяць чистими, працюю в Schreinerei Holzwurm Meyerhoff e.K. з 15 листопада 2023, а адреса Kastanienallee 76, Bremen записана так у моїй Anmeldung.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSVxTLc3xZxbTGo6u93",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1480,
+   "output_tokens": 2503,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

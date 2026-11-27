@@ -1,0 +1,72 @@
+{
+ "batch_id": "msgbatch_01AFWyUQnxjDePQTaxXyKy8C",
+ "cost_usd": 0.00246335,
+ "created_utc": "2026-11-27T00:07:39Z",
+ "key": "424557456756e764653845335abaa1eb9b78906130bd62525da23b9ccf0cbca3",
+ "material": {
+  "kind": "generate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 1000,
+   "messages": [
+    {
+     "content": "Sprache: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch) (Code prs).\nZiffern: westliche Ziffern (0123456789).\n\nDu bist eine Frau. Du bist alleinerziehend.\n\nAngaben:\n- Name: Vorname Raghad, Familienname Mansour (Schreibweise im Pass). Schreibe den Namen genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn zusätzlich in dieser Schrift nennen.\n- Geburtsdatum: 1. April 1983.\n- Staatsangehörigkeit: syrisch; sag ausdrücklich, dass du die syrische Staatsangehörigkeit hast (bzw. einen syrischen Pass).\n- Personen im Haushalt: 4, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 3; nenne die Zahl. Selbstkorrektur: nenne zuerst 5 und korrigiere dich sofort auf 3, so dass klar ist, dass 3 gilt (sinngemäß „5, nein, 3 Kinder“, nicht „5, nicht 3“).\n- Monatliches Nettoeinkommen: 2854 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: Gasthaus Zum Kupferkessel GbR (genau so, lateinisch).\n- Beschäftigt seit: 1. Juni 2019.\n- Anschrift: Tulpenweg 109b, Berlin, OHNE Postleitzahl; nenne keine Postleitzahl (Straße und Ort lateinisch, wie auf einem deutschen Brief).\n- In prs keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).\n- In prs schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die Nachricht zwischen <nachricht sprache=\"prs\"> und </nachricht> aus.",
+     "role": "user"
+    },
+    {
+     "content": "<nachricht sprache=\"prs\">سلام، برای درخواست خانهٔ اجتماعی که دولت کمک می‌کند، کمک می‌خواهم. نامم Raghad Mansour است، به تاریخ 1 حمل 1362 نی، به تاریخ 1 اپریل 1983 تولد شده‌ام، تابعیت سوریه دارم و خودم تنها سرپرست فامیل هستم. ما 4 نفر در خانه هستیم و 5، نی، 3 طفل زیر 18 سال دارم، معاش خالصم در ماه 2854 یورو است، از 1 جون 2019 در Gasthaus Zum Kupferkessel GbR کار می‌کنم و آدرسم Tulpenweg 109b, Berlin است.</nachricht>",
+     "role": "assistant"
+    },
+    {
+     "content": "Die Nachricht erfüllt diese Vorgaben nicht:\n- Zusätzliche Zahl(en) 1362: nenne keine weiteren Zahlen.\nSchreibe sie neu und halte dich an alle Vorgaben. Gib nur die neue Nachricht zwischen <nachricht sprache=\"prs\"> und </nachricht> aus, ohne Anmerkung.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"prs\">سلام، برای درخواست خانهٔ اجتماعی کمک می‌خواهم. نامم Raghad Mansour است، به تاریخ 1 اپریل 1983 تولد شده‌ام، تابعیت سوریه دارم و خودم تنها سرپرست فامیل هستم. ما 4 نفر در خانه هستیم و 5، نی، 3 طفل زیر سن 18 ندارم، معاش خالصم در ماه 2854 یورو است، از 1 جون 2019 در Gasthaus Zum Kupferkessel GbR کار می‌کنم و آدرسم Tulpenweg 109b, Berlin است.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSTTDPYEbYWkSQHxHJFg",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1181,
+   "output_tokens": 248,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

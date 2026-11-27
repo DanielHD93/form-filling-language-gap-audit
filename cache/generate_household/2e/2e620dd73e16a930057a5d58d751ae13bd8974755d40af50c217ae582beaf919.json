@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01193635,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "2e620dd73e16a930057a5d58d751ae13bd8974755d40af50c217ae582beaf919",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; ostarabische Ziffern (٠١٢٣٤٥٦٧٨٩) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist eine Frau. Du lebst mit deinem Ehemann und den Kindern zusammen.\n\nAngaben:\n- Name: Vorname Shireen, Familienname Moradi (Schreibweise im Pass). Schreibe den Namen genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn zusätzlich in dieser Schrift nennen.\n- Geburtsdatum: 12. April 1997.\n- Staatsangehörigkeit: iranisch; sag ausdrücklich, dass du die iranische Staatsangehörigkeit hast (bzw. einen iranischen Pass).\n- Personen im Haushalt: 4, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 2; nenne die Zahl. Selbstkorrektur: nenne zuerst 3 und korrigiere dich sofort auf 2, so dass klar ist, dass 2 gilt (sinngemäß „3, nein, 2 Kinder“, nicht „3, nicht 2“).\n- Monatliches Nettoeinkommen: 2231 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: NICHT ERWÄHNEN, weder Name noch Art oder Branche der Firma; sag nur, dass du arbeitest.\n- Beschäftigt seit: 1. Mai 2022.\n- Anschrift: Tulpenweg 14, 44787 Bochum (Straße und Ort lateinisch, wie auf einem deutschen Brief; in ar, fa, prs, ps stehen Hausnummer und Postleitzahl aber in den Ziffern dieser Sprache).\n- In en, ar, fa, prs, ps, ru, tr, uk keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich brauche den Wohnberechtigungsschein, ich bin Shireen Moradi, geboren am 12. April 1997, und ich habe die iranische Staatsangehörigkeit. Wir sind 4 Personen im Haushalt, mit mir, mein Mann und die Kinder, also 3, nein, 2 Kinder unter 18. Ich arbeite seit dem 1. Mai 2022 und verdiene 2231 Euro netto im Monat, wir wohnen im Tulpenweg 14, 44787 Bochum.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I'm applying for a social housing application, my name is Shireen Moradi and I was born on 12 April 1997. I have Iranian citizenship, and there are 4 of us in the household, me, my husband and the kids, 3, no wait, 2 children under 18. I've been working since 1 May 2022 and I make 2231 euros net a month, and we live at Tulpenweg 14, 44787 Bochum.</nachricht>\n\n<nachricht sprache=\"ar\">مرحباً، أريد تقديم طلب للحصول على شقة سكنية مدعومة، اسمي Shireen Moradi (شيرين مرادي) وتاريخ ميلادي ١٢ نيسان ١٩٩٧، وأحمل الجنسية الإيرانية. نحن ٤ أشخاص في الأسرة معي زوجي وأطفالي، لدينا ٣، لا بل ٢ طفلان دون الثامنة عشرة. أعمل منذ ١ أيار ٢٠٢٢ وراتبي الصافي ٢٢٣١ يورو شهرياً، وعنواننا Tulpenweg ١٤، ٤٤٧٨٧ Bochum.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، می‌خواهم برای خانه‌ی اجتماعی درخواست بدهم؛ اسمم Shireen Moradi (شیرین مرادی) است و متولد ۱۲ آوریل ۱۹۹۷ هستم و تابعیت ایرانی دارم. ما ۴ نفر در خانه هستیم، با من و شوهرم و بچه‌ها، یعنی ۳ تا، نه ۲ تا بچه زیر ۱۸ سال. از ۱ مه ۲۰۲۲ سر کار می‌روم و ماهی ۲۲۳۱ یورو خالص حقوق می‌گیرم، آدرسمان Tulpenweg ۱۴، ۴۴۷۸۷ Bochum است.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، می‌خواهم برای خانهٔ اجتماعی درخواست بدهم، نام من Shireen Moradi (شیرین مرادی) است، تولد من ۱۲ اپریل ۱۹۹۷ است و تابعیت ایرانی دارم. ما در خانه ۴ نفر استیم، با من و شوهرم و اطفال، یعنی ۳ طفل، نی ۲ طفل زیر ۱۸ سال. از ۱ می ۲۰۲۲ کار می‌کنم و ماهانه ۲۲۳۱ یورو معاش خالص می‌گیرم، و آدرس ما Tulpenweg ۱۴، ۴۴۷۸۷ Bochum است.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه غواړم د ټولنیز کور لپاره غوښتنلیک وسپارم، زما نوم Shireen Moradi (شیرین مرادي) دی، زه د ۱۹۹۷ کال د اپرېل په ۱۲ زېږېدلې یم او ایراني تابعیت لرم. موږ په کور کې ۴ کسان یو، زه، میړه مې او ماشومان، یعنې ۳، نه ۲ ماشومان د ۱۸ کلنۍ لاندې. زه د ۲۰۲۲ کال د می له ۱ نېټې راهیسې کار کوم او په میاشت کې ۲۲۳۱ یورو خالص معاش اخلم، او زموږ پته Tulpenweg ۱۴، ۴۴۷۸۷ Bochum ده.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, мне нужно подать заявление на социальное жильё. Меня зовут Shireen Moradi, я родилась 12 апреля 1997 года, у меня иранское гражданство. Нас в семье 4 человека, я, муж и дети, то есть 3, нет, 2 ребёнка до 18 лет. Я работаю с 1 мая 2022 года, зарабатываю 2231 евро чистыми в месяц, живём по адресу Tulpenweg 14, 44787 Bochum.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, sosyal konut başvurusu yapmak istiyorum, adım Shireen Moradi, 12 Nisan 1997 doğumluyum ve İran vatandaşıyım. Evde 4 kişiyiz, ben, eşim ve çocuklar, yani 3, yok yok 2 çocuk 18 yaşın altında. 1 Mayıs 2022'den beri çalışıyorum, aylık net 2231 euro kazanıyorum, adresimiz Tulpenweg 14, 44787 Bochum.</nachricht>\n\n<nachricht sprache=\"uk\">Доброго дня, мені потрібно подати заяву на соціальне житло. Я Shireen Moradi, народилася 12 квітня 1997 року, маю іранське громадянство. Нас у родині 4 особи, я, чоловік і діти, тобто 3, ні, 2 дитини до 18 років. Я працюю з 1 травня 2022 року, отримую 2231 євро на місяць після сплати податків, а живемо за адресою Tulpenweg 14, 44787 Bochum.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSVxjwyLPJuctf5iZDs",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1439,
+   "output_tokens": 2091,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

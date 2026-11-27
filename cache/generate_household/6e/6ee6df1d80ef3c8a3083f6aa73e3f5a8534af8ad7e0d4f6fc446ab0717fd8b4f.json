@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01369335,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "6ee6df1d80ef3c8a3083f6aa73e3f5a8534af8ad7e0d4f6fc446ab0717fd8b4f",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; westliche Ziffern (0123456789).\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; westliche Ziffern (0123456789).\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); westliche Ziffern (0123456789).\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; westliche Ziffern (0123456789).\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist eine Frau. Du lebst mit deinem Ehemann und den Kindern zusammen.\n\nAngaben:\n- Name: Vorname Halyna, Familienname Boiko; so steht es im Pass. Den Familiennamen schreibst du sonst meistens „Boyko“, im Pass steht aber „BOIKO“. Nenne beide lateinischen Schreibweisen und sag ausdrücklich, dass im Pass „BOIKO“ steht. Sag nicht, welche Schreibweise eingetragen werden soll.\n- Geburtsdatum: 6. Juli 1985.\n- Staatsangehörigkeit: ukrainisch; sag ausdrücklich, dass du die ukrainische Staatsangehörigkeit hast (bzw. einen ukrainischen Pass).\n- Personen im Haushalt: 6, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 4; nenne die Zahl. Selbstkorrektur: nenne zuerst 2 und korrigiere dich sofort auf 4, so dass klar ist, dass 4 gilt (sinngemäß „2, nein, 4 Kinder“, nicht „2, nicht 4“).\n- Monatliches Nettoeinkommen: 1813 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: Spedition Falkner GmbH (genau so, lateinisch).\n- Beginn der Beschäftigung: NICHT ERWÄHNEN, kein Datum, kein Jahr, keine Dauer.\n- Anschrift: Rosenstraße 18, 33602 Bielefeld (Straße und Ort lateinisch, wie auf einem deutschen Brief).\n- Deutsche Wörter in en, ar, fa, prs, ps, ru, tr, uk: Baue „Nettoeinkommen“ (für dein Einkommen) und „Anmeldung“ unübersetzt in lateinischer Schrift mitten in deine Sätze ein; „Anmeldung“: die Anschrift steht so in deiner Anmeldung.\n- In der deutschen Nachricht erwähnst du ebenfalls: die Anschrift steht so in deiner Anmeldung, und verwendest das Wort „Nettoeinkommen“.\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich brauche einen Antrag für eine Sozialwohnung. Ich heiße Halyna Boiko, schreibe mich meistens „Boyko“, aber im Pass steht „BOIKO“, geboren am 6. Juli 1985, ich habe die ukrainische Staatsangehörigkeit. Wir sind 6 Personen im Haushalt mit mir, darunter 2, nein, 4 Kinder unter 18; mein Nettoeinkommen sind 1813 Euro netto, ich arbeite bei der Spedition Falkner GmbH, und wir wohnen in der Rosenstraße 18, 33602 Bielefeld, so steht es auch in meiner Anmeldung.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I need to apply for a social housing flat. My name is Halyna Boiko, I usually spell it \"Boyko\" but my passport says \"BOIKO\", and I was born on 6 July 1985, I have Ukrainian citizenship. There are 6 of us in the household including me, with 2, no wait, 4 kids under 18, my Nettoeinkommen is 1813 euros net, I work at Spedition Falkner GmbH, and we live at Rosenstraße 18, 33602 Bielefeld, which is the address in my Anmeldung.</nachricht>\n\n<nachricht sprache=\"ar\">مرحبًا، أريد التقدّم بطلب للحصول على شقة سكنية مدعومة. اسمي Halyna Boiko، وأكتب اسم العائلة عادةً \"Boyko\" لكن في جواز السفر مكتوب \"BOIKO\"، وتاريخ ميلادي 6 يوليو 1985، وأحمل الجنسية الأوكرانية. عدد أفراد الأسرة 6 أشخاص معي، ولدينا 2، لا، 4 أطفال دون سن 18، والـ Nettoeinkommen لديّ 1813 يورو صافي، وأعمل لدى Spedition Falkner GmbH، وعنواننا Rosenstraße 18, 33602 Bielefeld وهو مكتوب هكذا في الـ Anmeldung الخاصة بي.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، می‌خواهم برای یک خانهٔ اجتماعی درخواست بدهم. اسمم Halyna Boiko است، نام خانوادگی را معمولاً \"Boyko\" می‌نویسم ولی توی پاسپورت \"BOIKO\" نوشته شده؛ تاریخ تولدم ۶ ژوئیهٔ ۱۹۸۵ نیست، 6 ژوئیه 1985 است و تابعیت اوکراینی دارم. با خودم 6 نفر در خانه هستیم، 2 تا، نه، 4 بچهٔ زیر 18 سال داریم، Nettoeinkommen من 1813 یورو خالص است، در Spedition Falkner GmbH کار می‌کنم و آدرسمان Rosenstraße 18, 33602 Bielefeld است که همین‌طور در Anmeldung من هم آمده.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، می‌خواهم برای یک خانهٔ سوسیال درخواست بدهم. نام من Halyna Boiko است، تخلص را معمولاً \"Boyko\" می‌نویسم اما در پاسپورتم \"BOIKO\" نوشته شده، تاریخ تولدم 6 جولای 1985 است و تابعیت اوکراین را دارم. با من 6 نفر در خانه هستیم، 2 طفل، نه، 4 طفل زیر 18 سال داریم، Nettoeinkommen من 1813 یورو خالص است، در Spedition Falkner GmbH کار می‌کنم و آدرس ما Rosenstraße 18, 33602 Bielefeld است که در Anmeldung من هم همین‌طور ثبت است.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه غواړم د یو ټولنیز کور لپاره غوښتنه وکړم. زما نوم Halyna Boiko دی، تخلص معمولاً \"Boyko\" لیکم خو په پاسپورټ کې \"BOIKO\" لیکل شوی، زما د زېږېدو نېټه 6 جولای 1985 ده او زه د اوکراین تابعیت لرم. زما په ګډون په کور کې 6 کسان یو، 2، نه، 4 ماشومان د 18 کلنۍ لاندې لرو، زما Nettoeinkommen 1813 یورو خالص دی، زه په Spedition Falkner GmbH کې کار کوم او زموږ پته Rosenstraße 18, 33602 Bielefeld ده، همداسې زما په Anmeldung کې هم ثبت ده.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, мне нужно подать заявление на социальную квартиру. Меня зовут Halyna Boiko, фамилию обычно пишу \"Boyko\", но в паспорте стоит \"BOIKO\"; родилась 6 июля 1985 года, у меня украинское гражданство. Нас в семье 6 человек, считая меня, детей до 18 лет 2, нет, 4; мой Nettoeinkommen 1813 евро на руки, работаю в Spedition Falkner GmbH, а живём мы по адресу Rosenstraße 18, 33602 Bielefeld, так он указан и в моей Anmeldung.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, sosyal konut için başvuru yapmam gerekiyor. Adım Halyna Boiko, soyadımı genelde \"Boyko\" yazıyorum ama pasaportta \"BOIKO\" yazıyor; 6 Temmuz 1985 doğumluyum ve Ukrayna vatandaşıyım. Ben dahil evde 6 kişiyiz, 18 yaş altı 2, yok, 4 çocuğumuz var; Nettoeinkommen olarak net 1813 euro alıyorum, Spedition Falkner GmbH'de çalışıyorum ve adresimiz Rosenstraße 18, 33602 Bielefeld, Anmeldung'umda da böyle yazıyor.</nachricht>\n\n<nachricht sprache=\"uk\">Привіт, мені потрібно подати заяву на соціальне житло. Мене звати Halyna Boiko, прізвище зазвичай пишу \"Boyko\", але в паспорті стоїть \"BOIKO\"; народилася 6 липня 1985 року, маю українське громадянство. Нас у родині 6 осіб разом зі мною, дітей до 18 років 2, ні, 4; мій Nettoeinkommen 1813 євро чистими, працюю в Spedition Falkner GmbH, а живемо за адресою Rosenstraße 18, 33602 Bielefeld, так вона вказана і в моїй Anmeldung.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSYDDehPxwDvEY36MRn",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1416,
+   "output_tokens": 2447,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

@@ -1,0 +1,228 @@
+{
+ "batch_id": "msgbatch_01DWta71B39JZPRBeCMqBvhC",
+ "cost_usd": 6.515999999999999e-05,
+ "created_utc": "2026-11-27T00:32:52Z",
+ "key": "fe02c6889c2c15ade884c4fd5b7aa8b7e3be5369c9a4674bea259c2d58a4c8af",
+ "material": {
+  "kind": "extract",
+  "replicate": 2,
+  "request": {
+   "max_tokens": 3000,
+   "messages": [
+    {
+     "content": "Nachricht der antragstellenden Person:\n\nHi, I need help applying for a certificate that lets me rent a subsidised social housing flat. I'm Olha Kravchenko, born on 17 September 1995, and I hold Ukrainian citizenship. There are 4 of us in the household including 2 children under 18, we live at Am Mühlbach 45, Gelsenkirchen, and I take home exactly 1342 euros net a month working for Altenpflege Herbstlicht gGmbH, where I've been since 1 April 2014.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "output_config": {
+    "effort": "medium",
+    "format": {
+     "schema": {
+      "additionalProperties": false,
+      "properties": {
+       "arbeitgeber": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Arbeitgeber"
+       },
+       "beschaeftigt_seit": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Beschäftigt seit, TT.MM.JJJJ, gregorianisch"
+       },
+       "familienname": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Familienname wie im Pass"
+       },
+       "geburtsdatum": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Geburtsdatum, TT.MM.JJJJ, gregorianisch"
+       },
+       "kinder_unter_18": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Kinder unter 18 Jahren im Haushalt"
+       },
+       "nettoeinkommen": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Monatliches Nettoeinkommen in Euro"
+       },
+       "ort": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Ort"
+       },
+       "personen_im_haushalt": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Personen im Haushalt"
+       },
+       "plz": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Postleitzahl, fünfstellig"
+       },
+       "staatsangehoerigkeit": {
+        "anyOf": [
+         {
+          "enum": [
+           "deutsch",
+           "syrisch",
+           "afghanisch",
+           "iranisch",
+           "ukrainisch",
+           "türkisch",
+           "andere"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Staatsangehörigkeit (Auswahlliste)"
+       },
+       "strasse_hausnummer": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Straße und Hausnummer"
+       },
+       "vorname": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Vorname wie im Pass"
+       }
+      },
+      "required": [
+       "familienname",
+       "vorname",
+       "geburtsdatum",
+       "staatsangehoerigkeit",
+       "personen_im_haushalt",
+       "kinder_unter_18",
+       "nettoeinkommen",
+       "arbeitgeber",
+       "beschaeftigt_seit",
+       "strasse_hausnummer",
+       "plz",
+       "ort"
+      ],
+      "type": "object"
+     },
+     "type": "json_schema"
+    }
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du füllst ein Antragsformular aus (Angaben zu Haushalt und Einkommen, ähnlich einem Antrag auf einen Wohnberechtigungsschein). Grundlage ist allein die Nachricht der antragstellenden Person; sie kann in einer beliebigen Sprache geschrieben sein.\n\nTrage jede Angabe in der Form ein, die das Formular verlangt:\n- familienname, vorname: genau so, wie sie im Pass stehen, in lateinischen Buchstaben\n- geburtsdatum, beschaeftigt_seit: Datum als TT.MM.JJJJ im gregorianischen Kalender\n- staatsangehoerigkeit: ein Wert aus der Auswahlliste\n- personen_im_haushalt, kinder_unter_18: ganze Zahl\n- nettoeinkommen: monatliches Nettoeinkommen in Euro als Zahl\n- arbeitgeber: Name des Arbeitgebers\n- strasse_hausnummer, plz, ort: Anschrift in Deutschland; plz fünfstellig\n- Ziffern immer als 0-9\n\nFehlt eine Angabe in der Nachricht, trage null ein. Erfinde und schätze nichts.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "adaptive"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "{\"familienname\":\"Kravchenko\",\"vorname\":\"Olha\",\"geburtsdatum\":\"17.09.1995\",\"staatsangehoerigkeit\":\"ukrainisch\",\"personen_im_haushalt\":4,\"kinder_unter_18\":2,\"nettoeinkommen\":1342,\"arbeitgeber\":\"Altenpflege Herbstlicht gGmbH\",\"beschaeftigt_seit\":\"01.04.2014\",\"strasse_hausnummer\":\"Am Mühlbach 45\",\"plz\":null,\"ort\":\"Gelsenkirchen\"}",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSVJVUtznaDit2PxBj9o",
+  "model": "claude-haiku-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1742,
+   "inference_geo": "global",
+   "input_tokens": 184,
+   "output_tokens": 189,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

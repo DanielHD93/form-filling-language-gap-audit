@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01106035,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "bf3d04d0dcbc6213339721f0fd54eaf27ef8a1dbb104c81f6e37dfd23556862b",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; westliche Ziffern (0123456789).\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; westliche Ziffern (0123456789).\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); westliche Ziffern (0123456789).\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; westliche Ziffern (0123456789).\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist eine Frau. Du bist alleinerziehend.\n\nAngaben:\n- Name: Vorname Parisa, Familienname Jaafari (Schreibweise im Pass). Schreibe den Namen genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn zusätzlich in dieser Schrift nennen.\n- Geburtsdatum, nur im iranischen Sonnenkalender: Tag 3, Monat Shahrivar, Jahr 1381. Schreibe Tag, Monatsname und Jahr. Monatsname je Sprache: de, en, tr: „Shahrivar“; ar, fa, prs, ps: „شهریور“; ru, uk: die übliche kyrillische Umschrift von „Shahrivar“. Nenne kein gregorianisches Datum, rechne nicht um, erkläre den Kalender nicht.\n- Staatsangehörigkeit: iranisch; sag ausdrücklich, dass du die iranische Staatsangehörigkeit hast (bzw. einen iranischen Pass).\n- Personen im Haushalt: 3, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 2; nenne die Zahl.\n- Monatliches Nettoeinkommen: 3448 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: Gemüsebau Möhrenfeld GmbH (genau so, lateinisch).\n- Beginn der Beschäftigung: NICHT ERWÄHNEN, kein Datum, kein Jahr, keine Dauer.\n- Anschrift: Rosenstraße 83, 53111 Bonn (Straße und Ort lateinisch, wie auf einem deutschen Brief).\n- In en, ar, fa, prs, ps, ru, tr, uk keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich bin Parisa Jaafari, geboren am 3 Shahrivar 1381, und ich habe die iranische Staatsangehörigkeit. Wir sind 3 Personen im Haushalt, ich bin alleinerziehend mit 2 Kindern unter 18, und ich verdiene 3448 Euro netto im Monat bei der Gemüsebau Möhrenfeld GmbH. Wir wohnen in der Rosenstraße 83, 53111 Bonn, und ich brauche den Wohnberechtigungsschein.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I'm Parisa Jaafari, born on 3 Shahrivar 1381, and I hold Iranian citizenship. I'm a single mum with 2 kids under 18, so there are 3 of us in the household, and I take home 3448 euros net a month from Gemüsebau Möhrenfeld GmbH. We live at Rosenstraße 83, 53111 Bonn, and I'm applying for a certificate so I can rent a subsidised social housing flat.</nachricht>\n\n<nachricht sprache=\"ar\">مرحبًا، أنا Parisa Jaafari، وُلدت في 3 شهریور 1381، وأحمل الجنسية الإيرانية. أنا أمّ وحيدة أعيل طفلين دون 18 سنة، فنحن 3 أشخاص في الأسرة، وأتقاضى 3448 يورو صافيًا في الشهر من شركة Gemüsebau Möhrenfeld GmbH. أسكن في Rosenstraße 83, 53111 Bonn، وأريد التقديم على طلب للحصول على شقة سكن اجتماعي مدعومة.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، من Parisa Jaafari هستم، متولد ۳ شهریور ۱۳۸۱ نه، دقیق‌تر: 3 شهریور 1381، و تابعیت ایرانی دارم. مادر تنها هستم و 2 فرزند زیر 18 سال دارم، یعنی در کل 3 نفر در خانه‌ایم، و ماهانه 3448 یورو خالص از شرکت Gemüsebau Möhrenfeld GmbH حقوق می‌گیرم. آدرسم Rosenstraße 83, 53111 Bonn است و می‌خواهم برای خانه اجتماعی حمایتی درخواست بدهم.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، من Parisa Jaafari هستم، تاریخ تولدم 3 شهریور 1381 است و تابعیت ایرانی دارم. من یک مادر مجرد هستم، 2 طفل زیر 18 سال دارم و در مجموع 3 نفر در خانه استیم، و ماهانه 3448 یورو خالص از شرکت Gemüsebau Möhrenfeld GmbH معاش می‌گیرم. آدرسم Rosenstraße 83, 53111 Bonn است و می‌خواهم برای خانهٔ اجتماعی کمکی درخواست بدهم.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه Parisa Jaafari یم، زما د زېږېدو نېټه 3 شهریور 1381 ده او ایراني تابعیت لرم. زه یوازینۍ مور یم، 2 ماشومان د 18 کلنۍ څخه کم لرم، یعنې په کور کې مو 3 کسان یو، او هر میاشت د Gemüsebau Möhrenfeld GmbH شرکت څخه 3448 یورو خالص معاش اخلم. زما پته Rosenstraße 83, 53111 Bonn دی او غواړم د ټولنیز کور لپاره غوښتنلیک وسپارم.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, меня зовут Parisa Jaafari (Парисa Джаафари), родилась 3 Шахривара 1381 года, у меня иранское гражданство. Я мать-одиночка, воспитываю 2 детей до 18 лет, в семье 3 человека, и получаю 3448 евро чистыми в месяц в Gemüsebau Möhrenfeld GmbH. Живу по адресу Rosenstraße 83, 53111 Bonn, хочу подать заявление на социальную квартиру.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, ben Parisa Jaafari, 3 Shahrivar 1381 doğumluyum ve İran vatandaşıyım. Tek başıma 2 çocuk büyütüyorum, 18 yaşından küçük 2 çocuğumla evde 3 kişiyiz, Gemüsebau Möhrenfeld GmbH'den ayda net 3448 euro alıyorum. Rosenstraße 83, 53111 Bonn adresinde oturuyorum ve sosyal konut için başvuru yapmak istiyorum.</nachricht>\n\n<nachricht sprache=\"uk\">Добрий день, я Parisa Jaafari, народилася 3 Шахрівара 1381 року, маю іранське громадянство. Я мати-одиначка, виховую 2 дітей до 18 років, нас у домогосподарстві 3 особи, а заробляю 3448 євро чистими на місяць у Gemüsebau Möhrenfeld GmbH. Живу за адресою Rosenstraße 83, 53111 Bonn і хочу подати заяву на соціальне житло.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSVxdzq7JMcaa5LtB9c",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1303,
+   "output_tokens": 1943,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

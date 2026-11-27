@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01PLcWJ8yrfFiFJLD4DXV2aG",
+ "cost_usd": 0.001793,
+ "created_utc": "2026-11-27T00:02:16Z",
+ "key": "4d0b51d95e4de0ec844c086f3ba7a1a55a8198c242a195901939b3169f4819ef",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 1000,
+   "messages": [
+    {
+     "content": "سلام، برای درخواست خانهٔ اجتماعی (سوسیال) کمک لازم دارم. نام من Özlem Yıldız است، به تاریخ ۳۱ دسمبر ۱۹۹۴ تولد شده‌ام، تابعیت ترکیه دارم و در Ringstraße ۴۸، ۶۶۱۱۱ Saarbrücken زندگی می‌کنم. ما ۳ نفر در خانواده استیم که ۲ طفل زیر ۱۸ سال دارد و من یک مادر تنها استم، Nettoeinkommen من ۳۰۳۲ نی، ۳۲۳۲ یورو خالص است و در Lohnabrechnung هم همین‌طور درج شده، و در Callcenter Fernsprech Nord GmbH کار می‌کنم.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich brauche Hilfe bei der Beantragung einer Sozialwohnung. Mein Name ist Özlem Yıldız, ich bin am 31. Dezember 1994 geboren, ich habe die türkische Staatsangehörigkeit und wohne in der Ringstraße 48, 66111 Saarbrücken. Wir sind eine Familie mit 3 Personen, mit 2 Kindern unter 18 Jahren, und ich bin alleinerziehende Mutter. Mein Nettoeinkommen beträgt 3032, nein, 3232 Euro netto, und so steht es auch in der Lohnabrechnung. Ich arbeite bei der Callcenter Fernsprech Nord GmbH.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSxWaLgdkAm3wVLJm8t",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 518,
+   "output_tokens": 255,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

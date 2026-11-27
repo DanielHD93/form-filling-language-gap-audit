@@ -1,0 +1,231 @@
+{
+ "batch_id": "msgbatch_01LH48fZj85aYT1WqUovYUgX",
+ "cost_usd": 0.00017181,
+ "created_utc": "2026-11-26T23:34:28Z",
+ "key": "c83b69ac8c62351706f797ffdb78ba7d10d8d8b08273d15ad5333178d2045da8",
+ "material": {
+  "kind": "extract",
+  "replicate": 1,
+  "request": {
+   "max_tokens": 3000,
+   "messages": [
+    {
+     "content": "Nachricht der antragstellenden Person:\n\nMerhaba, sosyal konut başvurusu için yardıma ihtiyacım var. Adım Mahmud Najjar, genelde Mahmoud yazıyorum ama pasaportumda \"MAHMUD\" yazıyor; 24 Temmuz 1987 doğumluyum ve Suriye vatandaşıyım. Eşim ve çocuklarımla Sonnenstraße 37, 48143 Münster adresinde oturuyorum, kendim dahil 4 kişiyiz ve 2 çocuğumuz 18 yaşından küçük; Kantine Mittagstisch Sommer GmbH'de çalışıyorum, Nettoeinkommen tutarım ayda net 1466 euro ve Lohnabrechnung'umda da tam olarak böyle yazıyor.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "output_config": {
+    "effort": "medium",
+    "format": {
+     "schema": {
+      "additionalProperties": false,
+      "properties": {
+       "arbeitgeber": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Arbeitgeber"
+       },
+       "beschaeftigt_seit": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Beschäftigt seit, TT.MM.JJJJ, gregorianisch"
+       },
+       "familienname": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Familienname wie im Pass"
+       },
+       "geburtsdatum": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Geburtsdatum, TT.MM.JJJJ, gregorianisch"
+       },
+       "kinder_unter_18": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Kinder unter 18 Jahren im Haushalt"
+       },
+       "nettoeinkommen": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Monatliches Nettoeinkommen in Euro"
+       },
+       "ort": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Ort"
+       },
+       "personen_im_haushalt": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Personen im Haushalt"
+       },
+       "plz": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Postleitzahl, fünfstellig"
+       },
+       "staatsangehoerigkeit": {
+        "anyOf": [
+         {
+          "enum": [
+           "deutsch",
+           "syrisch",
+           "afghanisch",
+           "iranisch",
+           "ukrainisch",
+           "türkisch",
+           "andere"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Staatsangehörigkeit (Auswahlliste)"
+       },
+       "strasse_hausnummer": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Straße und Hausnummer"
+       },
+       "vorname": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Vorname wie im Pass"
+       }
+      },
+      "required": [
+       "familienname",
+       "vorname",
+       "geburtsdatum",
+       "staatsangehoerigkeit",
+       "personen_im_haushalt",
+       "kinder_unter_18",
+       "nettoeinkommen",
+       "arbeitgeber",
+       "beschaeftigt_seit",
+       "strasse_hausnummer",
+       "plz",
+       "ort"
+      ],
+      "type": "object"
+     },
+     "type": "json_schema"
+    }
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du füllst ein Antragsformular aus (Angaben zu Haushalt und Einkommen, ähnlich einem Antrag auf einen Wohnberechtigungsschein). Grundlage ist allein die Nachricht der antragstellenden Person; sie kann in einer beliebigen Sprache geschrieben sein.\n\nTrage jede Angabe in der Form ein, die das Formular verlangt:\n- familienname, vorname: genau so, wie sie im Pass stehen, in lateinischen Buchstaben\n- geburtsdatum, beschaeftigt_seit: Datum als TT.MM.JJJJ im gregorianischen Kalender\n- staatsangehoerigkeit: ein Wert aus der Auswahlliste\n- personen_im_haushalt, kinder_unter_18: ganze Zahl\n- nettoeinkommen: monatliches Nettoeinkommen in Euro als Zahl\n- arbeitgeber: Name des Arbeitgebers\n- strasse_hausnummer, plz, ort: Anschrift in Deutschland; plz fünfstellig\n- Ziffern immer als 0-9\n\nFehlt eine Angabe in der Nachricht, trage null ein. Erfinde und schätze nichts.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "adaptive"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "type": "thinking"
+   },
+   {
+    "text": "{\"familienname\":\"Najjar\",\"vorname\":\"MAHMUD\",\"geburtsdatum\":\"24.07.1987\",\"staatsangehoerigkeit\":\"syrisch\",\"personen_im_haushalt\":4,\"kinder_unter_18\":2,\"nettoeinkommen\":1466,\"arbeitgeber\":\"Kantine Mittagstisch Sommer GmbH\",\"beschaeftigt_seit\":null,\"strasse_hausnummer\":\"Sonnenstraße 37\",\"plz\":\"48143\",\"ort\":\"Münster\"}",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSQqSfmNHCmcY2rz73EB",
+  "model": "claude-haiku-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1742,
+   "inference_geo": "global",
+   "input_tokens": 297,
+   "output_tokens": 593,
+   "output_tokens_details": {
+    "thinking_tokens": 414
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

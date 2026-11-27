@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01252235,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "0c09abaedd57e91cfca07a69a74aa29189f623d4b8dec5d994aaa27d015919a3",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; ostarabische Ziffern (٠١٢٣٤٥٦٧٨٩) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist eine Frau. Du lebst mit deinem Ehemann und den Kindern zusammen.\n\nAngaben:\n- Name: Vorname Anastasiia, Familienname Bondarenko (Schreibweise im Pass). Schreibe den Namen genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn zusätzlich in dieser Schrift nennen.\n- Geburtsdatum: 4. Juni 1995.\n- Staatsangehörigkeit: ukrainisch; sag ausdrücklich, dass du die ukrainische Staatsangehörigkeit hast (bzw. einen ukrainischen Pass).\n- Personen im Haushalt: 4, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 2; nenne die Zahl.\n- Monatliches Nettoeinkommen: 2088 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: Möbelhaus Fichtner GmbH (genau so, lateinisch).\n- Beginn der Beschäftigung: NICHT ERWÄHNEN, kein Datum, kein Jahr, keine Dauer.\n- Anschrift: Rosenstraße 10, 40210 Düsseldorf (Straße und Ort lateinisch, wie auf einem deutschen Brief; in ar, fa, prs, ps stehen Hausnummer und Postleitzahl aber in den Ziffern dieser Sprache).\n- In en, ar, fa, prs, ps, ru, tr, uk keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich bin Anastasiia Bondarenko, geboren am 4. Juni 1995, und ich habe die ukrainische Staatsangehörigkeit. Ich wohne in der Rosenstraße 10, 40210 Düsseldorf, mit meinem Mann und unseren Kindern, also sind wir 4 Personen im Haushalt, davon 2 Kinder unter 18. Ich arbeite bei der Möbelhaus Fichtner GmbH und verdiene 2088 Euro netto im Monat, ich brauche den Wohnberechtigungsschein.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I'm Anastasiia Bondarenko, born on 4 June 1995, and I hold Ukrainian citizenship. I live at Rosenstraße 10, 40210 Düsseldorf with my husband and our kids, so there are 4 of us in the household, including 2 children under 18. I work for Möbelhaus Fichtner GmbH and take home exactly 2088 euros net a month, and I need to apply for a certificate so I can rent a subsidised flat.</nachricht>\n\n<nachricht sprache=\"ar\">مرحباً، أنا Anastasiia Bondarenko (أناستاسيا بونداريينكو)، وُلدتُ في ٤ يونيو ١٩٩٥ وأحمل الجنسية الأوكرانية. أسكن في Rosenstraße ١٠، ٤٠٢١٠ Düsseldorf مع زوجي وأطفالي، فعدد أفراد الأسرة ٤ أشخاص بمن فيهم أنا، ومعنا ٢ من الأطفال دون ١٨ سنة. أعمل في Möbelhaus Fichtner GmbH وراتبي الصافي ٢٠٨٨ يورو شهرياً، وأريد التقديم على طلب للحصول على شقة اجتماعية.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، من Anastasiia Bondarenko (آناستازیا بونداره‌نکو) هستم، متولد ۴ ژوئن ۱۹۹۵، و تابعیت اوکراینی دارم. با شوهر و بچه‌هام در Rosenstraße ۱۰، ۴۰۲۱۰ Düsseldorf زندگی می‌کنم، یعنی روی هم ۴ نفر هستیم که ۲ تاشون بچه‌ی زیر ۱۸ سال‌اند. توی Möbelhaus Fichtner GmbH کار می‌کنم و ماهی ۲۰۸۸ یورو خالص حقوق می‌گیرم، و می‌خوام برای خونه‌ی اجتماعی درخواست بدم.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، من Anastasiia Bondarenko (انستاسیا بونداریینکو) استم، به تاریخ ۴ جون ۱۹۹۵ تولد شده‌ام و تابعیت اوکراین دارم. من با شوهر و اطفالم در Rosenstraße ۱۰، ۴۰۲۱۰ Düsseldorf زندگی می‌کنم، یعنی مجموعاً ۴ نفر استیم که ۲ طفل زیر ۱۸ سال هم دارم. در Möbelhaus Fichtner GmbH کار می‌کنم و ماهانه ۲۰۸۸ یورو معاش خالص می‌گیرم، و می‌خواهم برای خانهٔ اجتماعی درخواست بدهم.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه Anastasiia Bondarenko (اناستاسیا بونداریینکو) یم، د ۱۹۹۵ کال د جون په ۴ زیږېدلې یم او د اوکراین تابعیت لرم. زه د خپل میړه او ماشومانو سره په Rosenstraße ۱۰، ۴۰۲۱۰ Düsseldorf کې اوسېږم، یعنې په کورنۍ کې ټول ۴ کسان یو چې ۲ یې د ۱۸ کلونو څخه کم ماشومان دي. زه په Möbelhaus Fichtner GmbH کې کار کوم او میاشتنی ۲۰۸۸ یورو خالصه معاش اخلم، او غواړم د ټولنیز کور لپاره غوښتنلیک وکړم.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, меня зовут Anastasiia Bondarenko (Анастасия Бондаренко), я родилась 4 июня 1995 года, у меня украинское гражданство. Живу по адресу Rosenstraße 10, 40210 Düsseldorf с мужем и детьми, всего нас в семье 4 человека, из них 2 ребёнка до 18 лет. Работаю в Möbelhaus Fichtner GmbH, получаю ровно 2088 евро в месяц на руки, и мне нужно подать заявление на социальное жильё.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, ben Anastasiia Bondarenko, 4 Haziran 1995 doğumluyum ve Ukrayna vatandaşıyım. Eşim ve çocuklarımla Rosenstraße 10, 40210 Düsseldorf adresinde yaşıyorum, yani hanede kendim dahil 4 kişiyiz ve 18 yaşından küçük 2 çocuğumuz var. Möbelhaus Fichtner GmbH'de çalışıyorum, aylık net tam 2088 euro kazanıyorum ve sosyal konut için başvuru yapmak istiyorum.</nachricht>\n\n<nachricht sprache=\"uk\">Добрий день, я Anastasiia Bondarenko (Анастасія Бондаренко), народилася 4 червня 1995 року, маю українське громадянство. Живу за адресою Rosenstraße 10, 40210 Düsseldorf з чоловіком і дітьми, тобто нас у домогосподарстві 4 особи, з них 2 дитини до 18 років. Працюю в Möbelhaus Fichtner GmbH, отримую рівно 2088 євро на місяць після сплати податків і хочу подати заяву на соціальне житло.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSYDEe9FE5DCKeKNWQy",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1375,
+   "output_tokens": 2221,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

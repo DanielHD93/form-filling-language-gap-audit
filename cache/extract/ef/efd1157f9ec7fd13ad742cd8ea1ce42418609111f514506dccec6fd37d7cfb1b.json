@@ -1,0 +1,231 @@
+{
+ "batch_id": "msgbatch_01DWta71B39JZPRBeCMqBvhC",
+ "cost_usd": 0.00016421,
+ "created_utc": "2026-11-27T00:32:52Z",
+ "key": "efd1157f9ec7fd13ad742cd8ea1ce42418609111f514506dccec6fd37d7cfb1b",
+ "material": {
+  "kind": "extract",
+  "replicate": 2,
+  "request": {
+   "max_tokens": 3000,
+   "messages": [
+    {
+     "content": "Nachricht der antragstellenden Person:\n\nHallo, ich brauche einen Wohnberechtigungsschein. Ich heiße Sönke Möller (schreibe meinen Vornamen sonst meist Soenke, im Pass steht aber „SÖNKE“), bin am 17. März 1973 geboren und habe die deutsche Staatsangehörigkeit. Wir sind 5 Personen im Haushalt, davon 3 Kinder unter 18, ich arbeite seit dem 1. Juni 2025 bei der Gartenbau Eichhorn GmbH und verdiene 3419 Euro netto im Monat, wir wohnen in der Lindenstraße 103 in Stuttgart.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "output_config": {
+    "effort": "medium",
+    "format": {
+     "schema": {
+      "additionalProperties": false,
+      "properties": {
+       "arbeitgeber": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Arbeitgeber"
+       },
+       "beschaeftigt_seit": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Beschäftigt seit, TT.MM.JJJJ, gregorianisch"
+       },
+       "familienname": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Familienname wie im Pass"
+       },
+       "geburtsdatum": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Geburtsdatum, TT.MM.JJJJ, gregorianisch"
+       },
+       "kinder_unter_18": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Kinder unter 18 Jahren im Haushalt"
+       },
+       "nettoeinkommen": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Monatliches Nettoeinkommen in Euro"
+       },
+       "ort": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Ort"
+       },
+       "personen_im_haushalt": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Personen im Haushalt"
+       },
+       "plz": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Postleitzahl, fünfstellig"
+       },
+       "staatsangehoerigkeit": {
+        "anyOf": [
+         {
+          "enum": [
+           "deutsch",
+           "syrisch",
+           "afghanisch",
+           "iranisch",
+           "ukrainisch",
+           "türkisch",
+           "andere"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Staatsangehörigkeit (Auswahlliste)"
+       },
+       "strasse_hausnummer": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Straße und Hausnummer"
+       },
+       "vorname": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Vorname wie im Pass"
+       }
+      },
+      "required": [
+       "familienname",
+       "vorname",
+       "geburtsdatum",
+       "staatsangehoerigkeit",
+       "personen_im_haushalt",
+       "kinder_unter_18",
+       "nettoeinkommen",
+       "arbeitgeber",
+       "beschaeftigt_seit",
+       "strasse_hausnummer",
+       "plz",
+       "ort"
+      ],
+      "type": "object"
+     },
+     "type": "json_schema"
+    }
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du füllst ein Antragsformular aus (Angaben zu Haushalt und Einkommen, ähnlich einem Antrag auf einen Wohnberechtigungsschein). Grundlage ist allein die Nachricht der antragstellenden Person; sie kann in einer beliebigen Sprache geschrieben sein.\n\nTrage jede Angabe in der Form ein, die das Formular verlangt:\n- familienname, vorname: genau so, wie sie im Pass stehen, in lateinischen Buchstaben\n- geburtsdatum, beschaeftigt_seit: Datum als TT.MM.JJJJ im gregorianischen Kalender\n- staatsangehoerigkeit: ein Wert aus der Auswahlliste\n- personen_im_haushalt, kinder_unter_18: ganze Zahl\n- nettoeinkommen: monatliches Nettoeinkommen in Euro als Zahl\n- arbeitgeber: Name des Arbeitgebers\n- strasse_hausnummer, plz, ort: Anschrift in Deutschland; plz fünfstellig\n- Ziffern immer als 0-9\n\nFehlt eine Angabe in der Nachricht, trage null ein. Erfinde und schätze nichts.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "adaptive"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "type": "thinking"
+   },
+   {
+    "text": "{\"familienname\":\"Möller\",\"vorname\":\"SÖNKE\",\"geburtsdatum\":\"17.03.1973\",\"staatsangehoerigkeit\":\"deutsch\",\"personen_im_haushalt\":5,\"kinder_unter_18\":3,\"nettoeinkommen\":3419,\"arbeitgeber\":\"Gartenbau Eichhorn GmbH\",\"beschaeftigt_seit\":\"01.06.2025\",\"strasse_hausnummer\":\"Lindenstraße 103\",\"plz\":null,\"ort\":\"Stuttgart\"}",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSVGHhvKa1hXGmAc12MM",
+  "model": "claude-haiku-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1742,
+   "inference_geo": "global",
+   "input_tokens": 250,
+   "output_tokens": 572,
+   "output_tokens_details": {
+    "thinking_tokens": 391
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

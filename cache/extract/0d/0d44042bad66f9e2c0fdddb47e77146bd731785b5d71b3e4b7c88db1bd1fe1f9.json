@@ -1,0 +1,231 @@
+{
+ "batch_id": "msgbatch_01DWta71B39JZPRBeCMqBvhC",
+ "cost_usd": 0.00020191,
+ "created_utc": "2026-11-27T00:32:52Z",
+ "key": "0d44042bad66f9e2c0fdddb47e77146bd731785b5d71b3e4b7c88db1bd1fe1f9",
+ "material": {
+  "kind": "extract",
+  "replicate": 2,
+  "request": {
+   "max_tokens": 3000,
+   "messages": [
+    {
+     "content": "Nachricht der antragstellenden Person:\n\nMerhaba, ben Nour Khaleel. Pasaportumda \"KHALEEL\" yazıyor ama soyadımı genelde \"Khalil\" diye yazarım. 1 Aralık 1983 doğumluyum, Suriye vatandaşıyım ve eşimle çocuklarımla Am Mühlbach 36, 90402 Nürnberg adresinde yaşıyorum; hanede toplam 3 kişiyiz, 18 yaşından küçük 2, yok, 1 çocuk var. 15 Ağustos 2022'den beri çalışıyorum ve aylık net 1246 euro alıyorum.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "output_config": {
+    "effort": "medium",
+    "format": {
+     "schema": {
+      "additionalProperties": false,
+      "properties": {
+       "arbeitgeber": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Arbeitgeber"
+       },
+       "beschaeftigt_seit": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Beschäftigt seit, TT.MM.JJJJ, gregorianisch"
+       },
+       "familienname": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Familienname wie im Pass"
+       },
+       "geburtsdatum": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Geburtsdatum, TT.MM.JJJJ, gregorianisch"
+       },
+       "kinder_unter_18": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Kinder unter 18 Jahren im Haushalt"
+       },
+       "nettoeinkommen": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Monatliches Nettoeinkommen in Euro"
+       },
+       "ort": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Ort"
+       },
+       "personen_im_haushalt": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Personen im Haushalt"
+       },
+       "plz": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Postleitzahl, fünfstellig"
+       },
+       "staatsangehoerigkeit": {
+        "anyOf": [
+         {
+          "enum": [
+           "deutsch",
+           "syrisch",
+           "afghanisch",
+           "iranisch",
+           "ukrainisch",
+           "türkisch",
+           "andere"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Staatsangehörigkeit (Auswahlliste)"
+       },
+       "strasse_hausnummer": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Straße und Hausnummer"
+       },
+       "vorname": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Vorname wie im Pass"
+       }
+      },
+      "required": [
+       "familienname",
+       "vorname",
+       "geburtsdatum",
+       "staatsangehoerigkeit",
+       "personen_im_haushalt",
+       "kinder_unter_18",
+       "nettoeinkommen",
+       "arbeitgeber",
+       "beschaeftigt_seit",
+       "strasse_hausnummer",
+       "plz",
+       "ort"
+      ],
+      "type": "object"
+     },
+     "type": "json_schema"
+    }
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du füllst ein Antragsformular aus (Angaben zu Haushalt und Einkommen, ähnlich einem Antrag auf einen Wohnberechtigungsschein). Grundlage ist allein die Nachricht der antragstellenden Person; sie kann in einer beliebigen Sprache geschrieben sein.\n\nTrage jede Angabe in der Form ein, die das Formular verlangt:\n- familienname, vorname: genau so, wie sie im Pass stehen, in lateinischen Buchstaben\n- geburtsdatum, beschaeftigt_seit: Datum als TT.MM.JJJJ im gregorianischen Kalender\n- staatsangehoerigkeit: ein Wert aus der Auswahlliste\n- personen_im_haushalt, kinder_unter_18: ganze Zahl\n- nettoeinkommen: monatliches Nettoeinkommen in Euro als Zahl\n- arbeitgeber: Name des Arbeitgebers\n- strasse_hausnummer, plz, ort: Anschrift in Deutschland; plz fünfstellig\n- Ziffern immer als 0-9\n\nFehlt eine Angabe in der Nachricht, trage null ein. Erfinde und schätze nichts.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "adaptive"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "type": "thinking"
+   },
+   {
+    "text": "{\"familienname\":\"KHALEEL\",\"vorname\":\"Nour\",\"geburtsdatum\":\"01.12.1983\",\"staatsangehoerigkeit\":\"syrisch\",\"personen_im_haushalt\":3,\"kinder_unter_18\":1,\"nettoeinkommen\":1246,\"arbeitgeber\":null,\"beschaeftigt_seit\":\"15.08.2022\",\"strasse_hausnummer\":\"Am Mühlbach 36\",\"plz\":\"90402\",\"ort\":\"Nürnberg\"}",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSVGHkQF9ZqjfEgVXL4f",
+  "model": "claude-haiku-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1742,
+   "inference_geo": "global",
+   "input_tokens": 239,
+   "output_tokens": 725,
+   "output_tokens_details": {
+    "thinking_tokens": 557
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

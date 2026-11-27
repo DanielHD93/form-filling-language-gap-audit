@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_019QJsWinpU6BxPpv2n781HS",
+ "cost_usd": 0.001669,
+ "created_utc": "2026-11-27T00:08:27Z",
+ "key": "c60856b5fdba20be1b58ba6c9ebd9dcde9c20fddde3c14cc180d57e0ae6b774c",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 1000,
+   "messages": [
+    {
+     "content": "سلام، برای درخواست خانهٔ اجتماعی کمک می‌خواهم. نامم Raghad Mansour است، به تاریخ 1 اپریل 1983 تولد شده‌ام، تابعیت سوریه دارم و خودم تنها سرپرست فامیل هستم. ما 4 نفر در خانه هستیم و 5، نی، 3 طفل زیر سن 18 ندارم، معاش خالصم در ماه 2854 یورو است، از 1 جون 2019 در Gasthaus Zum Kupferkessel GbR کار می‌کنم و آدرسم Tulpenweg 109b, Berlin است.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich brauche Hilfe bei der Beantragung einer Sozialwohnung. Mein Name ist Raghad Mansour, ich bin am 1. April 1983 geboren, habe die syrische Staatsangehörigkeit und bin alleinige Haushaltsvorständin. Wir sind 4 Personen im Haushalt und, nein, 5, ich habe 3 Kinder unter 18 Jahren, mein monatliches Nettoeinkommen beträgt 2854 Euro, ich arbeite seit dem 1. Juni 2019 bei Gasthaus Zum Kupferkessel GbR und meine Adresse ist Tulpenweg 109b, Berlin.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSTZvqaENsHyoLKD6zrL",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 454,
+   "output_tokens": 243,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

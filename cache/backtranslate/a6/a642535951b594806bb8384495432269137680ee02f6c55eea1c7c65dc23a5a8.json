@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01PLcWJ8yrfFiFJLD4DXV2aG",
+ "cost_usd": 0.001582,
+ "created_utc": "2026-11-27T00:02:16Z",
+ "key": "a642535951b594806bb8384495432269137680ee02f6c55eea1c7c65dc23a5a8",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 1000,
+   "messages": [
+    {
+     "content": "سلام، میخواهم برای یک خانهٔ اجتماعی کمک‌شده درخواست بدهم. نام من Hüseyin Öztürk است، تاریخ تولدم 10 سپتمبر 1982 است و تابعیت ترکیه را دارم. در خانواده ما 5، نی 4 نفر استیم که 2 تای شان طفل زیر 18 سال اند، معاش خالصم در ماه 1442 یورو است و در Wäscherei Blütenweiß GmbH کار می‌کنم، آدرس ما Wiesenstraße 61, 76133 Karlsruhe است.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich möchte einen Antrag auf eine geförderte Sozialwohnung stellen. Mein Name ist Hüseyin Öztürk, mein Geburtsdatum ist der 10. September 1982 und ich habe die türkische Staatsangehörigkeit. In unserer Familie sind wir 5, nein 4 Personen, davon sind 2 Kinder unter 18 Jahren. Mein Nettogehalt beträgt 1442 Euro im Monat und ich arbeite bei Wäscherei Blütenweiß GmbH. Unsere Adresse ist Wiesenstraße 61, 76133 Karlsruhe.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSxWzeogssbzBGzdKQD",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 442,
+   "output_tokens": 228,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

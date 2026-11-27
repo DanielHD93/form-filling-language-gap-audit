@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01PLcWJ8yrfFiFJLD4DXV2aG",
+ "cost_usd": 0.00156,
+ "created_utc": "2026-11-27T00:02:16Z",
+ "key": "b94a9f05aec90df0a16768de0eb25b5060f20228d9240065d0d4b3b19f09bcd9",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 1000,
+   "messages": [
+    {
+     "content": "مرحبًا، أنا Elham Karimi، من مواليد 9 يناير 1972، وأحمل الجنسية الإيرانية. أسكن في Lessingstraße 12, 45127 Essen، وأنا أم معيلة لطفلي وحدي، وعدد أفراد الأسرة 2 معي، ولدي 3، لا بل 1 طفل دون سن 18. أعمل منذ 1 أكتوبر 2021 ودخلي الشهري الصافي 1401 يورو، وأريد التقدّم بطلب للحصول على شقة سكنية اجتماعية.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich bin Elham Karimi, geboren am 9. Januar 1972, und besitze die iranische Staatsangehörigkeit. Ich wohne in Lessingstraße 12, 45127 Essen, und bin alleinerziehende Mutter meines Kindes, die Haushaltsgröße beträgt mit mir 2, und ich habe 3, nein, 1 Kind unter 18 Jahren. Ich arbeite seit dem 1. Oktober 2021 und mein monatliches Nettoeinkommen beträgt 1401 Euro, und ich möchte einen Antrag auf eine Sozialwohnung stellen.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSxWpymrb2Af5AFFi71",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 435,
+   "output_tokens": 225,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

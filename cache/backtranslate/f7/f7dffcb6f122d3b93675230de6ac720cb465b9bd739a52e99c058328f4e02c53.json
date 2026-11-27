@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004282,
+ "created_utc": "2026-11-26T21:50:05Z",
+ "key": "f7dffcb6f122d3b93675230de6ac720cb465b9bd739a52e99c058328f4e02c53",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "Merhaba, Wohnberechtigungsschein için başvuru yapmak istiyorum. Adım Mahmoud Najjar, ama pasaportta \"MAHMUD\" yazıyor, yani resmi yazılış MAHMUD Najjar. 24 Temmuz 1987 doğumluyum ve Suriye vatandaşıyım, yani Suriye pasaportum var. Sonnenstraße 37, 48143 Münster adresinde eşim ve çocuklarımla oturuyorum; evde bana dahil 4 kişiyiz, 18 yaşından küçük 2 çocuğumuz var. Kantine Mittagstisch Sommer GmbH'de çalışıyorum ve Nettoeinkommen aylık 1466 Euro net, bu tutar Lohnabrechnung'umda da aynen böyle yazıyor.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Guten Tag, ich möchte einen Wohnberechtigungsschein beantragen. Mein Name ist Mahmoud Najjar, aber im Reisepass steht „MAHMUD\", also ist die offizielle Schreibweise MAHMUD Najjar. Ich bin am 24. Juli 1987 geboren und syrischer Staatsbürger, das heißt, ich habe einen syrischen Reisepass. Ich wohne mit meiner Frau und meinen Kindern in der Sonnenstraße 37, 48143 Münster; im Haushalt sind wir 4 Personen, einschließlich mir, und wir haben 2 Kinder unter 18 Jahren. Ich arbeite bei der Kantine Mittagstisch Sommer GmbH und mein Nettoeinkommen beträgt monatlich 1466 Euro netto, dieser Betrag steht auch genau so in meiner Lohnabrechnung.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSH48JQJrHpYtJYZojHy",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 521,
+   "output_tokens": 324,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 2.643
+}

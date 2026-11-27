@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.00407,
+ "created_utc": "2026-11-26T21:50:01Z",
+ "key": "30ffae90e9812e4f3d5e269df6613da49e4a98f5ac3df29e6f1993034eb15ae9",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "مرحباً، أريد تقديم طلب للحصول على شهادة استحقاق السكن. اسمي Mahmoud Najjar، لكن في جواز السفر مكتوب MAHMUD Najjar، وأنا أحمل الجنسية السورية وجواز سفر سوري. وُلدت في ٢٤ يوليو ١٩٨٧، وأسكن في Sonnenstraße ٣٧، ٤٨١٤٣ Münster مع زوجتي وأولادي، أي أننا ٤ أشخاص في الأسرة منهم ٢ من الأطفال دون ١٨ سنة. أعمل لدى Kantine Mittagstisch Sommer GmbH، وNettoeinkommen الخاص بي هو ١٤٦٦ يورو صافياً، وهذا المبلغ مكتوب في Lohnabrechnung.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Guten Tag, ich möchte einen Antrag auf Ausstellung eines Wohnberechtigungsscheins stellen. Mein Name ist Mahmoud Najjar, im Reisepass steht jedoch MAHMUD Najjar, und ich besitze die syrische Staatsangehörigkeit und einen syrischen Reisepass. Ich wurde am 24. Juli 1987 geboren und wohne in der Sonnenstraße 37, 48143 Münster, mit meiner Frau und meinen Kindern, das heißt, wir sind 4 Personen im Haushalt, davon 2 Kinder unter 18 Jahren. Ich arbeite bei Kantine Mittagstisch Sommer GmbH, und mein Nettoeinkommen beträgt 1466 Euro netto, dieser Betrag steht in der Lohnabrechnung.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSH3ooAJ8Lyr7ACcppxb",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 530,
+   "output_tokens": 301,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 2.505
+}

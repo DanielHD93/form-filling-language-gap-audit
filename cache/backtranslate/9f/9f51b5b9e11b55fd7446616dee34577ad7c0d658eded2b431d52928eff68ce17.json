@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.003888,
+ "created_utc": "2026-11-26T21:55:29Z",
+ "key": "9f51b5b9e11b55fd7446616dee34577ad7c0d658eded2b431d52928eff68ce17",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "مرحبًا، أريد التقدّم بطلب للحصول على شقة اجتماعية. اسمي Mahmoud Najjar، لكن في جواز سفري مكتوب MAHMUD، وأنا أحمل الجنسية السورية، وتاريخ ميلادي ٢٤ يوليو ١٩٨٧. أسكن في Sonnenstraße ٣٧، ٤٨١٤٣ Münster مع زوجتي وأولادي، فنحن ٤ أشخاص في الأسرة بمن فيهم أنا، ولدينا طفلان دون سن الثامنة عشرة. أعمل لدى Kantine Mittagstisch Sommer GmbH، و Nettoeinkommen الخاص بي ١٤٦٦ يورو شهريًا، وهذا المبلغ مكتوب في Lohnabrechnung.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Guten Tag, ich möchte eine Sozialwohnung beantragen. Mein Name ist Mahmoud Najjar, aber in meinem Reisepass steht MAHMUD, und ich habe die syrische Staatsangehörigkeit; mein Geburtsdatum ist der 24. Juli 1987. Ich wohne in der Sonnenstraße 37, 48143 Münster, mit meiner Frau und meinen Kindern; wir sind 4 Personen im Haushalt, mich eingeschlossen, und wir haben zwei Kinder unter 18 Jahren. Ich arbeite bei Kantine Mittagstisch Sommer GmbH, und mein Nettoeinkommen beträgt 1466 Euro pro Monat; dieser Betrag steht in der Lohnabrechnung.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSHU13VwDg2KiDH6TzDz",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 529,
+   "output_tokens": 283,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 3.696
+}

@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01222135,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "108d8a3b5e91bd1b0d31b0e7220d8423cbb4884c1fc318770424d821d579ca37",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; westliche Ziffern (0123456789).\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; westliche Ziffern (0123456789).\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); westliche Ziffern (0123456789).\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; westliche Ziffern (0123456789).\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist eine Frau. Du bist alleinerziehend.\n\nAngaben:\n- Name: Vorname Raghad, Familienname Mansour (Schreibweise im Pass). Schreibe den Namen genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn zusätzlich in dieser Schrift nennen.\n- Geburtsdatum: 1. April 1983.\n- Staatsangehörigkeit: syrisch; sag ausdrücklich, dass du die syrische Staatsangehörigkeit hast (bzw. einen syrischen Pass).\n- Personen im Haushalt: 4, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 3; nenne die Zahl. Selbstkorrektur: nenne zuerst 5 und korrigiere dich sofort auf 3, so dass klar ist, dass 3 gilt (sinngemäß „5, nein, 3 Kinder“, nicht „5, nicht 3“).\n- Monatliches Nettoeinkommen: 2854 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: Gasthaus Zum Kupferkessel GbR (genau so, lateinisch).\n- Beschäftigt seit: 1. Juni 2019.\n- Anschrift: Tulpenweg 109b, Berlin, OHNE Postleitzahl; nenne keine Postleitzahl (Straße und Ort lateinisch, wie auf einem deutschen Brief).\n- In en, ar, fa, prs, ps, ru, tr, uk keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich brauche Hilfe bei meinem Antrag auf einen Wohnberechtigungsschein. Ich heiße Raghad Mansour, bin am 1. April 1983 geboren, habe die syrische Staatsangehörigkeit und bin alleinerziehend. Wir sind 4 Personen im Haushalt, mit 5, nein, 3 Kindern unter 18, ich verdiene 2854 Euro netto im Monat beim Gasthaus Zum Kupferkessel GbR, dort arbeite ich seit dem 1. Juni 2019, und wir wohnen im Tulpenweg 109b in Berlin.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I need help applying for a certificate to rent a subsidised social housing flat. My name is Raghad Mansour, I was born on 1 April 1983, I hold Syrian citizenship and I'm a single mum. There are 4 of us in the household, with 5, no, 3 kids under 18, I take home 2854 euros net a month from Gasthaus Zum Kupferkessel GbR where I've worked since 1 June 2019, and we live at Tulpenweg 109b, Berlin.</nachricht>\n\n<nachricht sprache=\"ar\">مرحباً، أحتاج مساعدة في تقديم طلب للحصول على شقة في السكن الاجتماعي المدعوم. اسمي Raghad Mansour، وُلدت في 1 نيسان 1983، وأحمل الجنسية السورية، وأنا أمّ معيلة وحدي. نحن 4 أشخاص في الأسرة ولدي 5، لا، 3 أطفال دون سن 18، وراتبي الصافي 2854 يورو شهرياً من عملي في Gasthaus Zum Kupferkessel GbR منذ 1 حزيران 2019، وعنواننا Tulpenweg 109b, Berlin.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، برای درخواست خانهٔ اجتماعی یارانه‌ای به کمک نیاز دارم. اسمم Raghad Mansour است، متولد 1 آوریل 1983، تابعیت سوریه دارم و سرپرست تک‌والد خانواده‌ام. ما 4 نفر هستیم و 5 تا، نه، 3 تا بچهٔ زیر 18 سال دارم، حقوق خالصم ماهانه 2854 یورو است و از 1 ژوئن 2019 در Gasthaus Zum Kupferkessel GbR کار می‌کنم و آدرسمان Tulpenweg 109b, Berlin است.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، برای درخواست خانهٔ اجتماعی که دولت کمک می‌کند، کمک می‌خواهم. نامم Raghad Mansour است، به تاریخ 1 حمل 1362 نی، به تاریخ 1 اپریل 1983 تولد شده‌ام، تابعیت سوریه دارم و خودم تنها سرپرست فامیل هستم. ما 4 نفر در خانه هستیم و 5، نی، 3 طفل زیر 18 سال دارم، معاش خالصم در ماه 2854 یورو است، از 1 جون 2019 در Gasthaus Zum Kupferkessel GbR کار می‌کنم و آدرسم Tulpenweg 109b, Berlin است.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه د یوې ملاتړ شوې ټولنیزې کوټې د غوښتنلیک لپاره مرسته غواړم. زما نوم Raghad Mansour دی، زه د 1 اپرېل 1983 زېږېدلې یم، د سوریې تابعیت لرم او یوازې زما پر اوږو د کورنۍ پالنه ده. موږ په کور کې 4 کسان یو او ما 5، نه، 3 ماشومان لکه د 18 کلنۍ لاندې، میاشتنۍ خالصه عاید مې 2854 یورو دی، د 1 جون 2019 راهیسې په Gasthaus Zum Kupferkessel GbR کې کار کوم او پته مې Tulpenweg 109b, Berlin ده.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, мне нужна помощь с заявлением на социальную квартиру с господдержкой. Меня зовут Raghad Mansour, я родилась 1 апреля 1983 года, у меня сирийское гражданство, и я мама-одиночка. Нас в семье 4 человека, детей до 18 лет у меня 5, нет, 3, зарабатываю 2854 евро в месяц чистыми в Gasthaus Zum Kupferkessel GbR, работаю там с 1 июня 2019 года, а живём мы по адресу Tulpenweg 109b, Berlin.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, sosyal konut başvurusu için yardıma ihtiyacım var. Adım Raghad Mansour, 1 Nisan 1983 doğumluyum, Suriye vatandaşıyım ve çocuklarımı tek başıma büyütüyorum. Hanede 4 kişiyiz, 18 yaş altı 5, yok yok, 3 çocuğum var, Gasthaus Zum Kupferkessel GbR'de 1 Haziran 2019'dan beri çalışıyorum, aylık net 2854 euro kazanıyorum ve Tulpenweg 109b, Berlin adresinde oturuyoruz.</nachricht>\n\n<nachricht sprache=\"uk\">Доброго дня, мені потрібна допомога із заявою на соціальне житло з державною підтримкою. Мене звати Raghad Mansour, я народилася 1 квітня 1983 року, маю сирійське громадянство і виховую дітей сама. У нашому домогосподарстві 4 особи, дітей до 18 років у мене 5, ні, 3, я заробляю 2854 євро на місяць чистими в Gasthaus Zum Kupferkessel GbR, працюю там з 1 червня 2019 року, а живемо ми за адресою Tulpenweg 109b, Berlin.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSVxUpEGRjg9TyS6iRZ",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1219,
+   "output_tokens": 2192,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

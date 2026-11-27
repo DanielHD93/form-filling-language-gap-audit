@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01345735,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "6581d21dcd2dadd6f95f507d7b3de4743e1fd8c48c5def00488881323bc1994f",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; ostarabische Ziffern (٠١٢٣٤٥٦٧٨٩) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist ein Mann. Du bist alleinerziehend.\n\nAngaben:\n- Name: Vorname Jürgen, Familienname Schneider (Schreibweise im Pass). Schreibe den Namen genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn zusätzlich in dieser Schrift nennen.\n- Geburtsdatum: 15. Oktober 1984.\n- Staatsangehörigkeit: deutsch; sag ausdrücklich, dass du die deutsche Staatsangehörigkeit hast (bzw. einen deutschen Pass).\n- Personen im Haushalt: 2, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 1; nenne die Zahl.\n- Monatliches Nettoeinkommen: 1687 Euro netto, genauer Betrag ohne „ungefähr“. Selbstkorrektur: nenne zuerst 1887 und korrigiere dich sofort auf 1687, so dass klar ist, dass 1687 gilt (sinngemäß „1887, nein, 1687 Euro“, nicht „1887, nicht 1687“).\n- Arbeitgeber: Pflegedienst Sonnenblick gGmbH (genau so, lateinisch).\n- Beginn der Beschäftigung: NICHT ERWÄHNEN, kein Datum, kein Jahr, keine Dauer.\n- Anschrift: Feldstraße 134a, 10115 Berlin (Straße und Ort lateinisch, wie auf einem deutschen Brief; in ar, fa, prs, ps stehen Hausnummer und Postleitzahl aber in den Ziffern dieser Sprache).\n- Deutsche Wörter in en, ar, fa, prs, ps, ru, tr, uk: Baue „Nettoeinkommen“ (für dein Einkommen) und „Lohnabrechnung“ unübersetzt in lateinischer Schrift mitten in deine Sätze ein; „Lohnabrechnung“: der Betrag des Einkommens steht so auf deiner Lohnabrechnung.\n- In der deutschen Nachricht erwähnst du ebenfalls: der Betrag des Einkommens steht so auf deiner Lohnabrechnung, und verwendest das Wort „Nettoeinkommen“.\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich bin Jürgen Schneider, geboren am 15. Oktober 1984, und ich habe die deutsche Staatsangehörigkeit. Wir sind 2 Personen im Haushalt, ich bin alleinerziehend mit 1 Kind unter 18, und mein Nettoeinkommen liegt bei 1887, nein, 1687 Euro netto, so steht es auch auf meiner Lohnabrechnung. Ich arbeite beim Pflegedienst Sonnenblick gGmbH und wohne in der Feldstraße 134a, 10115 Berlin.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I'm Jürgen Schneider, born on 15 October 1984, and I have German citizenship. There are 2 of us in the household, I'm a single dad with 1 child under 18, and my Nettoeinkommen is 1887, no wait, 1687 euros net, that's the amount on my Lohnabrechnung. I work for Pflegedienst Sonnenblick gGmbH and live at Feldstraße 134a, 10115 Berlin, and I need to apply for a subsidised flat.</nachricht>\n\n<nachricht sprache=\"ar\">مرحبًا، اسمي Jürgen Schneider، وُلدت في ١٥ أكتوبر ١٩٨٤ وأحمل الجنسية الألمانية. نحن شخصان في الأسرة، أنا أب أعيل ابني وحدي وعندي طفل واحد عمره أقل من ١٨ سنة، ودخلي الـ Nettoeinkommen هو ١٨٨٧، لا، ١٦٨٧ يورو صافي، وهذا هو المبلغ المكتوب في الـ Lohnabrechnung الخاصة بي. أعمل لدى Pflegedienst Sonnenblick gGmbH وأسكن في Feldstraße ١٣٤a، ١٠١١٥ Berlin، وأريد التقديم على طلب شقة اجتماعية.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، من Jürgen Schneider هستم، متولد ۱۵ اکتبر ۱۹۸۴ و تابعیت آلمانی دارم. ما ۲ نفر در خانوار هستیم، من پدر تنها هستم و ۱ فرزند زیر ۱۸ سال دارم، و Nettoeinkommen من ۱۸۸۷، نه ببخشید ۱۶۸۷ یورو خالص است، همین مبلغ در Lohnabrechnung من هم نوشته شده. من برای Pflegedienst Sonnenblick gGmbH کار می‌کنم و در Feldstraße ۱۳۴a، ۱۰۱۱۵ Berlin زندگی می‌کنم و می‌خواهم درخواست خانه اجتماعی بدهم.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، من Jürgen Schneider هستم، تولدم ۱۵ اکتوبر ۱۹۸۴ است و تابعیت آلمانی دارم. ما ۲ نفر در خانه هستیم، من پدر مجرد هستم و ۱ طفل زیر ۱۸ سال دارم، و Nettoeinkommen من ۱۸۸۷، نه، ۱۶۸۷ یورو خالص است، همین مبلغ در Lohnabrechnung من هم نوشته شده. من در Pflegedienst Sonnenblick gGmbH کار می‌کنم و در Feldstraße ۱۳۴a، ۱۰۱۱۵ Berlin زندگی می‌کنم و می‌خواهم برای خانهٔ اجتماعی درخواست بدهم.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه Jürgen Schneider یم، زه د ۱۹۸۴ کال د اکتوبر په ۱۵ زیږیدلی یم او آلماني تابعیت لرم. موږ په کورنۍ کې ۲ کسان یو، زه یو یوازینی پلار یم او ۱ ماشوم لرم چې له ۱۸ کلنۍ کم دی، او زما Nettoeinkommen ۱۸۸۷، نه، ۱۶۸۷ یورو خالص دی، همدا مقدار زما په Lohnabrechnung کې هم لیکل شوی. زه د Pflegedienst Sonnenblick gGmbH سره کار کوم او په Feldstraße ۱۳۴a، ۱۰۱۱۵ Berlin کې اوسیږم، او غواړم د ټولنیز کور لپاره غوښتنلیک وکړم.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, я Jürgen Schneider, родился 15 октября 1984 года, у меня немецкое гражданство. Нас в домохозяйстве 2 человека, я воспитываю ребёнка один, 1 ребёнок младше 18 лет, мой Nettoeinkommen — 1887, нет, 1687 евро нетто, именно эта сумма указана в моей Lohnabrechnung. Работаю в Pflegedienst Sonnenblick gGmbH, живу по адресу Feldstraße 134a, 10115 Berlin, и хочу подать заявление на социальную квартиру.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, ben Jürgen Schneider, 15 Ekim 1984 doğumluyum ve Alman vatandaşıyım. Hanede 2 kişiyiz, çocuğumu tek başıma büyütüyorum, 18 yaşından küçük 1 çocuğum var ve Nettoeinkommen'im 1887, yok pardon, 1687 euro net, Lohnabrechnung'umda da tam olarak bu tutar yazıyor. Pflegedienst Sonnenblick gGmbH'de çalışıyorum, Feldstraße 134a, 10115 Berlin adresinde oturuyorum ve sosyal konut için başvuru yapmak istiyorum.</nachricht>\n\n<nachricht sprache=\"uk\">Добрий день, я Jürgen Schneider, народився 15 жовтня 1984 року, маю німецьке громадянство. Нас у домогосподарстві 2 особи, я виховую дитину сам, 1 дитина молодша за 18 років, мій Nettoeinkommen — 1887, ні, 1687 євро нетто, саме ця сума вказана в моїй Lohnabrechnung. Працюю в Pflegedienst Sonnenblick gGmbH, живу за адресою Feldstraße 134a, 10115 Berlin і хочу подати заяву на соціальне житло.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSVxXYzLrpcDu2skLvf",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1600,
+   "output_tokens": 2363,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

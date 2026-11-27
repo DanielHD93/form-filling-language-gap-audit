@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004558,
+ "created_utc": "2026-11-26T21:50:07Z",
+ "key": "a049bece96eb12820c33c937de1bb2681b7b3a69f90b7637bdd668abbd17e20a",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "سلام، برای درخواست شناسنامهٔ اجازهٔ سکونت کمک می‌خواهم. نام من در پاسپورت MAHMUD Najjar نوشته شده، ولی خودم معمولاً Mahmoud می‌نویسم؛ یعنی در پاسپورت «MAHMUD» است. من در ۲۴ جولای ۱۹۸۷ به دنیا آمده‌ام و تابعیت سوریه دارم، پاسپورتم هم سوری است. با خانمم و دو طفلم زندگی می‌کنم؛ در مجموع ۴ نفر در خانه هستیم و ۲ طفل زیر ۱۸ سال داریم. آدرسم Sonnenstraße ۳۷, ۴۸۱۴۳ Münster است و در Kantine Mittagstisch Sommer GmbH کار می‌کنم؛ Nettoeinkommen من ۱۴۶۶ یورو است و همین مبلغ در Lohnabrechnung هم نوشته شده.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich brauche Hilfe bei der Beantragung eines Aufenthaltstitels. Mein Name steht im Pass als MAHMUD Najjar, ich selbst schreibe ihn aber normalerweise Mahmoud; das heißt, im Pass steht „MAHMUD\". Ich bin am 24. Juli 1987 geboren und habe die syrische Staatsangehörigkeit, mein Pass ist ebenfalls syrisch. Ich lebe mit meiner Frau und meinen zwei Kindern zusammen; insgesamt sind wir 4 Personen im Haushalt und haben 2 Kinder unter 18 Jahren. Meine Adresse ist Sonnenstraße 37, 48143 Münster, und ich arbeite bei Kantine Mittagstisch Sommer GmbH; mein Nettoeinkommen beträgt 1466 Euro, und derselbe Betrag steht auch in der Lohnabrechnung.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSH4ErnrZA3Y8ryG8X1G",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 589,
+   "output_tokens": 338,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 2.931
+}

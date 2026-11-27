@@ -110,4 +110,5 @@ def write_chart(rows: list[dict], cfg: dict, out_dir: Path) -> list[Path]:
     fig.savefig(paths[0], dpi=200, facecolor=SURFACE, metadata={"Software": None})
     fig.savefig(paths[1], facecolor=SURFACE, metadata={"Date": None, "Creator": None})
     plt.close(fig)
+    paths[1].write_bytes(paths[1].read_bytes().replace(b"\r\n", b"\n"))   # LF on every platform
     return paths

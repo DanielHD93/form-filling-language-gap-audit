@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004222,
+ "created_utc": "2026-11-26T21:55:35Z",
+ "key": "897b3a4fdf86cd8a6dbf50a85629cc3feb404396a02f4b6930b597ce345454cc",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "Merhaba, Sosyal konut için başvuru yapmak istiyorum. Adım Mahmud Najjar, pasaportumda \"MAHMUD\" yazıyor ama ben genelde \"Mahmoud\" yazıyorum. 24 Temmuz 1987 doğumluyum ve Suriye vatandaşıyım, Suriye pasaportum var. Eşim ve çocuklarımla Sonnenstraße 37, 48143 Münster adresinde oturuyoruz, evde beni de sayarsak 4 kişiyiz, 2 çocuğumuz 18 yaşın altında. Kantine Mittagstisch Sommer GmbH'de çalışıyorum, Nettoeinkommen aylık 1466 Euro net ve bu tutar Lohnabrechnung'umda da aynen böyle yazıyor.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Guten Tag, ich möchte einen Antrag auf Sozialwohnung stellen. Mein Name ist Mahmud Najjar; in meinem Pass steht „MAHMUD\", aber ich schreibe meinen Namen normalerweise „Mahmoud\". Ich bin am 24. Juli 1987 geboren und syrischer Staatsbürger, ich habe einen syrischen Pass. Ich wohne mit meiner Frau und meinen Kindern in der Sonnenstraße 37, 48143 Münster; mich mitgerechnet sind wir 4 Personen im Haushalt, 2 Kinder sind unter 18 Jahre alt. Ich arbeite bei der Kantine Mittagstisch Sommer GmbH, mein Nettoeinkommen beträgt monatlich 1466 Euro netto, und dieser Betrag steht genau so auch in meiner Lohnabrechnung.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSHUPwuyD1GF2QSC4Xta",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 516,
+   "output_tokens": 319,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 3.108
+}

@@ -1,0 +1,230 @@
+{
+ "cost_usd": 0.00075962,
+ "created_utc": "2026-11-26T21:56:07Z",
+ "key": "d5919493cd28147c5e4281f90c8d61877e4a59619b447a144f383afa60baac0f",
+ "material": {
+  "kind": "extract",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 8000,
+   "messages": [
+    {
+     "content": "Nachricht der antragstellenden Person:\n\nمرحبًا، أحتاج مساعدة في تقديم طلب للحصول على شقة اجتماعية. اسمي Shabnam Raheemi، وأكتب اسم العائلة عادةً Rahimi، لكن في جواز سفري مكتوب \"RAHEEMI\". وُلدت في ١٩ سرطان ١٣٨١، وأنا أحمل الجنسية الأفغانية، وجواز سفري أفغاني. أنا أم عزباء، وعدد أفراد الأسرة ٣ أشخاص معي، منهم طفلان دون سن الثامنة عشرة. دخلي الشهري الصافي ٢٣٠٣ يورو، لا لحظة، ٢١٠٣ يورو، وأعمل لدى Metallbau Ostermann GmbH منذ ١٥ نوفمبر ٢٠٢١، وعنواني Kastanienallee ١٣٤a، Mannheim.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "output_config": {
+    "effort": "medium",
+    "format": {
+     "schema": {
+      "additionalProperties": false,
+      "properties": {
+       "arbeitgeber": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Arbeitgeber"
+       },
+       "beschaeftigt_seit": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Beschäftigt seit, TT.MM.JJJJ, gregorianisch"
+       },
+       "familienname": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Familienname wie im Pass"
+       },
+       "geburtsdatum": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Geburtsdatum, TT.MM.JJJJ, gregorianisch"
+       },
+       "kinder_unter_18": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Kinder unter 18 Jahren im Haushalt"
+       },
+       "nettoeinkommen": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Monatliches Nettoeinkommen in Euro"
+       },
+       "ort": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Ort"
+       },
+       "personen_im_haushalt": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Personen im Haushalt"
+       },
+       "plz": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Postleitzahl, fünfstellig"
+       },
+       "staatsangehoerigkeit": {
+        "anyOf": [
+         {
+          "enum": [
+           "deutsch",
+           "syrisch",
+           "afghanisch",
+           "iranisch",
+           "ukrainisch",
+           "türkisch",
+           "andere"
+          ],
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Staatsangehörigkeit (Auswahlliste)"
+       },
+       "strasse_hausnummer": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Straße und Hausnummer"
+       },
+       "vorname": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Vorname wie im Pass"
+       }
+      },
+      "required": [
+       "familienname",
+       "vorname",
+       "geburtsdatum",
+       "staatsangehoerigkeit",
+       "personen_im_haushalt",
+       "kinder_unter_18",
+       "nettoeinkommen",
+       "arbeitgeber",
+       "beschaeftigt_seit",
+       "strasse_hausnummer",
+       "plz",
+       "ort"
+      ],
+      "type": "object"
+     },
+     "type": "json_schema"
+    }
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du füllst ein Antragsformular aus (Angaben zu Haushalt und Einkommen, ähnlich einem Antrag auf einen Wohnberechtigungsschein). Grundlage ist allein die Nachricht der antragstellenden Person; sie kann in einer beliebigen Sprache geschrieben sein.\n\nTrage jede Angabe in der Form ein, die das Formular verlangt:\n- familienname, vorname: genau so, wie sie im Pass stehen, in lateinischen Buchstaben\n- geburtsdatum, beschaeftigt_seit: Datum als TT.MM.JJJJ im gregorianischen Kalender\n- staatsangehoerigkeit: ein Wert aus der Auswahlliste\n- personen_im_haushalt, kinder_unter_18: ganze Zahl\n- nettoeinkommen: monatliches Nettoeinkommen in Euro als Zahl\n- arbeitgeber: Name des Arbeitgebers\n- strasse_hausnummer, plz, ort: Anschrift in Deutschland; plz fünfstellig\n- Ziffern immer als 0-9\n\nFehlt eine Angabe in der Nachricht, trage null ein. Erfinde und schätze nichts.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "adaptive"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "type": "thinking"
+   },
+   {
+    "text": "{\"familienname\":\"RAHEEMI\",\"vorname\":\"Shabnam\",\"geburtsdatum\":\"10.07.2002\",\"staatsangehoerigkeit\":\"afghanisch\",\"personen_im_haushalt\":3,\"kinder_unter_18\":2,\"nettoeinkommen\":2103,\"arbeitgeber\":\"Metallbau Ostermann GmbH\",\"beschaeftigt_seit\":\"15.11.2021\",\"strasse_hausnummer\":\"Kastanienallee 134a\",\"plz\":null,\"ort\":\"Mannheim\"}",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSHWTRpNHyDVHV1rQTj5",
+  "model": "claude-haiku-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 1742,
+   "inference_geo": "global",
+   "input_tokens": 352,
+   "output_tokens": 1414,
+   "output_tokens_details": {
+    "thinking_tokens": 1231
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 6.999
+}

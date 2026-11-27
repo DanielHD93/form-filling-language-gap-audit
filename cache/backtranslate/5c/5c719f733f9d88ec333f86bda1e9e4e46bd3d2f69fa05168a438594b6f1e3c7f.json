@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01PLcWJ8yrfFiFJLD4DXV2aG",
+ "cost_usd": 0.00159,
+ "created_utc": "2026-11-27T00:02:16Z",
+ "key": "5c719f733f9d88ec333f86bda1e9e4e46bd3d2f69fa05168a438594b6f1e3c7f",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 1000,
+   "messages": [
+    {
+     "content": "مرحباً، أنا Parwana Noori، وُلدت في ١ میزان ١٣٧٠ وأحمل الجنسية الأفغانية. نحن ٤ أشخاص في الأسرة، ولدينا ٣ أطفال، لا بل ٢ دون سن ١٨، ونسكن في Gartenweg ٤٩b، ٢٠٠٩٥ Hamburg. دخلي الـ Nettoeinkommen هو ١٢٧٢ يورو صافي وأعمل لدى Nordstern Gebäudereinigung GmbH، ونصحني الـ Jobcenter بتقديم طلب للحصول على شقة اجتماعية.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich bin Parwana Noori, geboren am 1 Mizan 1370, und besitze die afghanische Staatsangehörigkeit. Wir sind 4 Personen in der Familie und haben 3 Kinder, nein, genauer gesagt 2 unter 18 Jahren, und wohnen im Gartenweg 49b, 20095 Hamburg. Mein Nettoeinkommen beträgt 1272 Euro netto, und ich arbeite bei Nordstern Gebäudereinigung GmbH. Das Jobcenter hat mir geraten, einen Antrag auf eine Sozialwohnung zu stellen.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSxWpyf8nxDptAre8kX",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 465,
+   "output_tokens": 225,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.00442,
+ "created_utc": "2026-11-26T21:50:14Z",
+ "key": "6affae1024c84b52359059db8aa39d70fe0f301d45e9eea80136fe7e695be02d",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "سلام، من می‌خواهم برای درخواست ورقهٔ اجازهٔ سکونت کمک بگیرم. اسمم Shabnam است و فامیلم معمولاً Rahimi نوشته می‌شود، ولی در پاسپورت «RAHEEMI» است. بعدش تاریخ تولدم ۱۹ سرطان ۱۳۸۱ است و تابعیت افغانی دارم، پاسپورت افغانی هم دارم. من مادر مجرد هستم و در خانه ۳ نفر هستیم، با خودم، که ۲ تای آن‌ها طفل زیر ۱۸ سال هستند. معاشم ۲۳۰۳، نه، ۲۱۰۳ یورو خالص است و از ۱۵ نوامبر ۲۰۲۱ در Metallbau Ostermann GmbH کار می‌کنم. آدرسم Kastanienallee ۱۳۴a، Mannheim است.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich möchte Hilfe bei meinem Antrag auf eine Aufenthaltserlaubnis bekommen. Mein Name ist Shabnam, und mein Familienname wird gewöhnlich Rahimi geschrieben, aber im Reisepass steht „RAHEEMI\". Mein Geburtsdatum ist der 19 Saratan 1381, und ich habe die afghanische Staatsangehörigkeit; ich habe auch einen afghanischen Reisepass. Ich bin alleinerziehende Mutter, und wir sind zu dritt im Haushalt, mich eingeschlossen, davon sind 2 Kinder unter 18 Jahren. Mein Gehalt beträgt 2303, nein, 2103 Euro netto, und ich arbeite seit dem 15. November 2021 bei Metallbau Ostermann GmbH. Meine Adresse ist Kastanienallee 134a, Mannheim.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSH4kVzoXCMh35uV2GJ4",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 565,
+   "output_tokens": 329,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 2.699
+}

@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01141035,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "b4613199b4c091872cf6768e70d3a2de84f8317ea4cda1188a4282f7c7a4e334",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; westliche Ziffern (0123456789).\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; westliche Ziffern (0123456789).\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); westliche Ziffern (0123456789).\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; westliche Ziffern (0123456789).\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist ein Mann. Du lebst mit deiner Ehefrau und den Kindern zusammen.\n\nAngaben:\n- Name: Vorname Andreas, Familienname Meyer (Schreibweise im Pass). Schreibe den Namen genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn zusätzlich in dieser Schrift nennen.\n- Geburtsdatum: 16. April 1981.\n- Staatsangehörigkeit: deutsch; sag ausdrücklich, dass du die deutsche Staatsangehörigkeit hast (bzw. einen deutschen Pass).\n- Personen im Haushalt: 5, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 3; nenne die Zahl.\n- Monatliches Nettoeinkommen: 1644 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: NICHT ERWÄHNEN, weder Name noch Art oder Branche der Firma; sag nur, dass du arbeitest.\n- Beschäftigt seit: 1. August 2016.\n- Anschrift: Goethestraße 112b, 20095 Hamburg (Straße und Ort lateinisch, wie auf einem deutschen Brief).\n- Deutsche Wörter in en, ar, fa, prs, ps, ru, tr, uk: Baue „Nettoeinkommen“ (für dein Einkommen) und „Jobcenter“ unübersetzt in lateinischer Schrift mitten in deine Sätze ein; „Jobcenter“: das Jobcenter hat dir geraten, den Antrag zu stellen (keine Beträge, keine Leistungen nennen).\n- In der deutschen Nachricht erwähnst du ebenfalls: das Jobcenter hat dir geraten, den Antrag zu stellen (keine Beträge, keine Leistungen nennen), und verwendest das Wort „Nettoeinkommen“.\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich bin Andreas Meyer, geboren am 16. April 1981, und ich habe die deutsche Staatsangehörigkeit. Wir sind zu fünft im Haushalt, davon 3 Kinder unter 18, und ich wohne mit meiner Frau und den Kindern in der Goethestraße 112b, 20095 Hamburg. Mein Nettoeinkommen beträgt 1644 Euro netto, ich arbeite seit dem 1. August 2016, und das Jobcenter hat mir geraten, den Antrag zu stellen.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I'm Andreas Meyer, born on 16 April 1981, and I hold a German passport. There are 5 of us in the household, including 3 kids under 18, and I live with my wife and the children at Goethestraße 112b, 20095 Hamburg. My Nettoeinkommen is 1644 euros net, I've been working since 1 August 2016, and the Jobcenter advised me to apply for a subsidized housing permit.</nachricht>\n\n<nachricht sprache=\"ar\">مرحبا، أنا Andreas Meyer، وُلدت في 16 أبريل 1981 وأحمل الجنسية الألمانية. نعيش في البيت 5 أشخاص بمن فيهم أنا، منهم 3 أطفال دون سن 18، وأسكن مع زوجتي وأولادي في العنوان Goethestraße 112b, 20095 Hamburg. دخلي الشهري (Nettoeinkommen) هو 1644 يورو صافي، وأعمل منذ 1 أغسطس 2016، ونصحني الـ Jobcenter بتقديم طلب للحصول على سكن اجتماعي.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، من Andreas Meyer هستم، متولد ۱۶ آوریل ۱۹۸۱ نه، بلکه 16 آوریل 1981، و تابعیت آلمانی دارم. تعداد افراد خانه 5 نفر است با خودم، که 3 تا از آن‌ها بچه‌ی زیر 18 سال هستند، و با همسر و بچه‌هایم در Goethestraße 112b, 20095 Hamburg زندگی می‌کنم. Nettoeinkommen من 1644 یورو خالص است، از 1 آگوست 2016 سر کار می‌روم و Jobcenter به من پیشنهاد کرد برای خانه‌ی اجتماعی درخواست بدهم.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، من Andreas Meyer هستم، تولد من 16 اپریل 1981 است و تابعیت آلمانی دارم. در خانه ما 5 نفر هستیم، با خودم، که 3 طفل زیر 18 سال دارم، و با خانمم و اطفالم در Goethestraße 112b, 20095 Hamburg زندگی می‌کنم. Nettoeinkommen من 1644 یورو خالص است، از 1 اگست 2016 کار می‌کنم و Jobcenter برایم مشوره داد که برای خانه اجتماعی درخواست بدهم.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه Andreas Meyer یم، زه د 16 اپریل 1981 زېږېدلی یم او د آلمان تابعیت لرم. زموږ په کور کې 5 کسان دي، زه هم پکې، چې 3 ماشومان یې له 18 کلنۍ ښکته دي، او زه له خپلې میرمنې او ماشومانو سره په Goethestraße 112b, 20095 Hamburg کې اوسیږم. زما Nettoeinkommen 1644 یورو خالص دی، له 1 اګست 2016 راهیسې کار کوم، او Jobcenter ما ته وویل چې د ټولنیز کور لپاره غوښتنلیک وړاندې کړم.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, я Andreas Meyer, родился 16 апреля 1981 года, у меня немецкое гражданство. В семье нас 5 человек, включая меня, из них 3 детей младше 18, живу с женой и детьми по адресу Goethestraße 112b, 20095 Hamburg. Мой Nettoeinkommen — 1644 евро чистыми, работаю с 1 августа 2016 года, а в Jobcenter мне посоветовали подать заявление на социальное жильё.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, ben Andreas Meyer, 16 Nisan 1981 doğumluyum ve Alman vatandaşıyım. Evde benimle birlikte 5 kişiyiz, 3 çocuğumuz 18 yaşın altında, eşim ve çocuklarımla Goethestraße 112b, 20095 Hamburg adresinde oturuyorum. Nettoeinkommen tutarım net 1644 euro, 1 Ağustos 2016'dan beri çalışıyorum ve Jobcenter sosyal konut başvurusu yapmamı tavsiye etti.</nachricht>\n\n<nachricht sprache=\"uk\">Добрий день, я Andreas Meyer, народився 16 квітня 1981 року, маю німецьке громадянство. Нас у родині 5 осіб разом зі мною, з них 3 дітей до 18 років, живу з дружиною та дітьми за адресою Goethestraße 112b, 20095 Hamburg. Мій Nettoeinkommen — 1644 євро чистими, працюю з 1 серпня 2016 року, а в Jobcenter мені порадили подати заяву на соціальне житло.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSVxdFo3qxX1vm8LRET",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1318,
+   "output_tokens": 2010,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

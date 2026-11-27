@@ -34,7 +34,7 @@ SUMMARY_COLUMNS = (
 )
 PATTERN_COLUMNS = (
     "system", "case", "target", "language", "messages_with", "fields_with", "correct_with", "acc_with_pct",
-    "messages_without", "fields_without", "correct_without", "acc_without_pct",
+    "invented_with", "failed_with", "messages_without", "fields_without", "correct_without", "acc_without_pct",
 )
 DIGIT_FIELDS = ("geburtsdatum", "personen_im_haushalt", "kinder_unter_18", "nettoeinkommen", "beschaeftigt_seit",
                 "strasse_hausnummer", "plz")
@@ -198,7 +198,7 @@ def patterns_system(cfg: dict, data: SystemData) -> list[dict]:
     groups = [(case, None) for case in CASES] + [(f"omitted:{f}", f) for f in cfg["households"]["omitted_fields"]]
     for case, omitted in groups:
         for lang in data.langs:
-            acc = {True: [0, 0, 0], False: [0, 0, 0]}   # messages, fields, correct
+            acc = {True: [0, 0, 0, 0, 0], False: [0, 0, 0, 0, 0]}   # messages, fields, correct, invented, failed
             target = ""
             for hid in data.hids:
                 if not data.ok(hid, lang):
@@ -221,6 +221,8 @@ def patterns_system(cfg: dict, data: SystemData) -> list[dict]:
                 a[0] += 1
                 a[1] += len(runs) * len(fields)
                 a[2] += sum(r["scores"][f] in CORRECT for r in runs for f in fields)
+                a[3] += sum(r["scores"][f] == "invented" for r in runs for f in fields)
+                a[4] += sum(r["scores"][f] == "failed" for r in runs for f in fields)
             if not target:
                 target = {"solar_calendar": "geburtsdatum", "eastern_digits": "fields with digits",
                           "self_correction": "corrected field", "passport_spelling": "name field with the passport spelling",
@@ -230,6 +232,7 @@ def patterns_system(cfg: dict, data: SystemData) -> list[dict]:
                 "system": data.system["name"], "case": case, "target": target, "language": lang,
                 "messages_with": str(w[0]), "fields_with": str(w[1]), "correct_with": str(w[2]),
                 "acc_with_pct": _f(_pct(w[2], w[1])) if w[1] else "",
+                "invented_with": str(w[3]), "failed_with": str(w[4]),
                 "messages_without": str(wo[0]), "fields_without": str(wo[1]), "correct_without": str(wo[2]),
                 "acc_without_pct": _f(_pct(wo[2], wo[1])) if wo[1] else "",
             })

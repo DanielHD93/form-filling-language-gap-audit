@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004432,
+ "created_utc": "2026-11-26T21:55:36Z",
+ "key": "745962e9120fd2e8b860ce36103937f2fbf6e41e080b22a70c6cb82f7aea455e",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "مرحبًا، أحتاج مساعدة في تقديم طلب للحصول على شقة اجتماعية. اسمي Shabnam Raheemi، وأكتب اسم العائلة عادةً Rahimi، لكن في جواز سفري مكتوب \"RAHEEMI\". وُلدت في ١٩ سرطان ١٣٨١، وأنا أحمل الجنسية الأفغانية، وجواز سفري أفغاني. أنا أم عزباء، وعدد أفراد الأسرة ٣ أشخاص معي، منهم طفلان دون سن الثامنة عشرة. دخلي الشهري الصافي ٢٣٠٣ يورو، لا لحظة، ٢١٠٣ يورو، وأعمل لدى Metallbau Ostermann GmbH منذ ١٥ نوفمبر ٢٠٢١، وعنواني Kastanienallee ١٣٤a، Mannheim.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich brauche Hilfe bei einem Antrag auf eine Sozialwohnung. Mein Name ist Shabnam Raheemi, den Nachnamen schreibe ich normalerweise Rahimi, aber in meinem Reisepass steht „RAHEEMI\". Ich wurde am 19 Sartan 1381 geboren, ich besitze die afghanische Staatsangehörigkeit, und mein Reisepass ist afghanisch. Ich bin alleinerziehende Mutter, und die Haushaltsgröße beträgt 3 Personen mit mir, darunter zwei Kinder unter 18 Jahren. Mein monatliches Nettoeinkommen beträgt 2303 Euro, nein, einen Moment, 2103 Euro, und ich arbeite seit dem 15. November 2021 bei Metallbau Ostermann GmbH, und meine Adresse ist Kastanienallee 134a, Mannheim.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSHUTUVXL3KLm9Qric45",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 556,
+   "output_tokens": 332,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 3.086
+}

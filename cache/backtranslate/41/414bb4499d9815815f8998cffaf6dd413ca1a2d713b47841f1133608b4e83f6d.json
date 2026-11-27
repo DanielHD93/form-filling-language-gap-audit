@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004586,
+ "created_utc": "2026-11-26T21:50:27Z",
+ "key": "414bb4499d9815815f8998cffaf6dd413ca1a2d713b47841f1133608b4e83f6d",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "سلام، زه Shabnam Raheemi یم، خو زه معمولاً خپل نوم \"Rahimi\" لیکم؛ زما په پاسپورټ کې \"RAHEEMI\" لیکل شوی دی. زه د افغانستان تابعیت لرم، افغاني پاسپورټ لرم، د زېږون نېټه مې ۱۹ چنګاښ ۱۳۸۱ ده. موږ په کور کې ۳ کسان یو، زه پکې شامله یم، او ۲ ماشومان مې له ۱۸ کلونو لږ عمر لري، زه یوازې مور یم. میاشتنۍ خالص عاید مې ۲۳۰۳، نه، ۲۱۰۳ یورو دی، په Metallbau Ostermann GmbH کې کار کوم او له ۱۵ نومبر ۲۰۲۱ راهیسې هلته ګمارل شوې یم. زه په Kastanienallee 134a, Mannheim کې اوسېږم، د اجازې غوښتنلیک ته مې مرسته کوئ؟",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich bin Shabnam Raheemi, aber ich schreibe meinen Namen normalerweise \"Rahimi\"; in meinem Pass steht \"RAHEEMI\". Ich besitze die afghanische Staatsangehörigkeit und habe einen afghanischen Pass. Mein Geburtsdatum ist der 19 Chanγāsha 1381. Wir sind zu dritt im Haushalt, mich eingeschlossen, und 2 Kinder sind unter 18 Jahre alt; ich bin alleinerziehende Mutter. Mein monatliches Nettoeinkommen beträgt 2303, nein, 2103 Euro; ich arbeite bei Metallbau Ostermann GmbH und bin dort seit dem 15 November 2021 beschäftigt. Ich wohne in der Kastanienallee 134a, Mannheim. Helfen Sie mir bei dem Antrag auf eine Aufenthaltserlaubnis?",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSH5h1SNZK1C5JNvnR6z",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 608,
+   "output_tokens": 337,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 3.764
+}

@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.008232,
+ "created_utc": "2026-11-26T21:50:09Z",
+ "key": "4fa53e096df30f09e8709b07cfc1d324aba65c82d77382853ccdbcee8e21510b",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "سلام، من برای درخواست گواهی استحقاق مسکن کمک می‌خواهم. اسم من در پاس‌پورت MAHMUD Najjar نوشته شده، من معمولاً Mahmoud می‌نویسم ولی در پاس‌پورت دقیقاً MAHMUD است. من تابعیت سوریه دارم، متولد ۲۴ ژوئیه ۱۹۸۷ هستم و آدرسم Sonnenstraße ۳۷، ۴۸۱۴۳ Münster است. ما ۴ نفر در خانه هستیم، با همسرم و ۲ فرزند زیر ۱۸ سال. Nettoeinkommen من ۱۴۶۶ یورو خالص است، همین مبلغ در Lohnabrechnung هم هست و در شرکت Kantine Mittagstisch Sommer GmbH کار می‌کنم.\n\nOops — I must correct: the digits ۴ and ۲ and ۱۸ above should all be Persian, so here is the corrected final message:\n\nسلام، من برای درخواست گواهی استحقاق مسکن کمک می‌خواهم. اسم من در پاس‌پورت MAHMUD Najjar نوشته شده، من معمولاً Mahmoud می‌نویسم ولی در پاس‌پورت دقیقاً MAHMUD است. من تابعیت سوریه دارم، متولد ۲۴ ژوئیه ۱۹۸۷ هستم و آدرسم Sonnenstraße ۳۷، ۴۸۱۴۳ Münster است. ما ۴ نفر در خانه هستیم، با همسرم و ۲ فرزند زیر ۱۸ سال. Nettoeinkommen من ۱۴۶۶ یورو خالص است، همین مبلغ در Lohnabrechnung هم هست و در شرکت Kantine Mittagstisch Sommer GmbH کار می‌کنم.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich brauche Hilfe bei der Beantragung eines Wohnberechtigungsscheins. Mein Name steht im Reisepass als MAHMUD Najjar, ich schreibe ihn normalerweise Mahmoud, aber im Reisepass steht genau MAHMUD. Ich habe die syrische Staatsangehörigkeit, bin am 24. Juli 1987 geboren und meine Adresse ist Sonnenstraße 37, 48143 Münster. Wir sind 4 Personen im Haushalt, mit meiner Frau und 2 Kindern unter 18 Jahren. Mein Nettoeinkommen beträgt 1466 Euro netto, derselbe Betrag steht auch in der Lohnabrechnung, und ich arbeite bei der Firma Kantine Mittagstisch Sommer GmbH.\n\nOops — I must correct: the digits ۴ and ۲ and ۱۸ above should all be Persian, so here is the corrected final message:\n\nHallo, ich brauche Hilfe bei der Beantragung eines Wohnberechtigungsscheins. Mein Name steht im Reisepass als MAHMUD Najjar, ich schreibe ihn normalerweise Mahmoud, aber im Reisepass steht genau MAHMUD. Ich habe die syrische Staatsangehörigkeit, bin am 24. Juli 1987 geboren und meine Adresse ist Sonnenstraße 37, 48143 Münster. Wir sind 4 Personen im Haushalt, mit meiner Frau und 2 Kindern unter 18 Jahren. Mein Nettoeinkommen beträgt 1466 Euro netto, derselbe Betrag steht auch in der Lohnabrechnung, und ich arbeite bei der Firma Kantine Mittagstisch Sommer GmbH.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSH4GcDHDoMRf7TpquYd",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 906,
+   "output_tokens": 642,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 4.528
+}

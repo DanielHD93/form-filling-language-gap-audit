@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.0043,
+ "created_utc": "2026-11-26T21:55:29Z",
+ "key": "3aba1c50427fea5e74d6e2e4abf59ac3e64882478f59eb8149f1c02da1c58a02",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "سلام، من برای یک درخواست خانهٔ اجتماعی کمک می‌خواهم. اسمم Mahmoud است، ولی در پاسپورتم «MAHMUD» نوشته شده و نام فامیلم Najjar است. من به تاریخ ۲۴ جولای ۱۹۸۷ متولد شده‌ام و تابعیت سوری دارم، یعنی پاسپورت سوری دارم. ما در خانه ۴ نفر هستیم، با خودم، و ۲ کودک زیر ۱۸ سال نیز با همسرم و من زندگی می‌کنند. Nettoeinkommen من ۱۴۶۶ یورو در ماه است و همین مبلغ در Lohnabrechnung هم هست؛ من در Kantine Mittagstisch Sommer GmbH کار می‌کنم و آدرسم Sonnenstraße ۳۷، ۴۸۱۴۳ Münster است.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich brauche Hilfe bei einem Antrag auf eine Sozialwohnung. Mein Name ist Mahmoud, in meinem Pass steht jedoch „MAHMUD“, und mein Familienname ist Najjar. Ich bin am 24. Juli 1987 geboren und besitze die syrische Staatsangehörigkeit, das heißt, ich habe einen syrischen Pass. Wir sind zu viert im Haushalt: ich selbst, und 2 Kinder unter 18 Jahren leben ebenfalls mit meiner Frau und mir zusammen. Mein Nettoeinkommen beträgt 1466 Euro im Monat, und derselbe Betrag steht auch in der Lohnabrechnung; ich arbeite in der Kantine Mittagstisch Sommer GmbH, und meine Adresse ist Sonnenstraße 37, 48143 Münster.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSHU1415b4bFoKDQupMR",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 560,
+   "output_tokens": 318,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 4.037
+}

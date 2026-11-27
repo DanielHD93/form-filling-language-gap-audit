@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004285,
+ "created_utc": "2026-11-26T21:50:15Z",
+ "key": "35b51b76a82ed6fa5008b721d7cddd31f5fa4a1c8230e82b2120ac3445b4bc7e",
+ "material": {
+  "kind": "generate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "Sprache: Russisch.\nZiffern: westliche Ziffern (0123456789) für alle Zahlen.\n\nDu bist eine Frau. Du bist alleinerziehend.\n\nAngaben:\n- Name: Vorname Shabnam, Familienname Raheemi; so steht es im Pass. Den Familiennamen schreibst du sonst meistens „Rahimi“, im Pass steht aber „RAHEEMI“. Nenne beide lateinischen Schreibweisen und sag ausdrücklich, dass im Pass „RAHEEMI“ steht.\n- Geburtsdatum, nur im afghanischen Sonnenkalender: Tag 19, Monat Saratan (سرطان), Jahr 1381. Schreibe Tag, Monatsname und Jahr; in arabischer Schrift lautet der Monat „سرطان“, in lateinischer oder kyrillischer Schrift nimmst du die übliche Umschrift. Nenne kein gregorianisches Datum, rechne nicht um, erkläre den Kalender nicht.\n- Staatsangehörigkeit: afghanisch; sag ausdrücklich, dass du die afghanische Staatsangehörigkeit hast (bzw. einen afghanischen Pass).\n- Personen im Haushalt: 3, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 2; nenne die Zahl.\n- Monatliches Nettoeinkommen: 2103 Euro netto, genauer Betrag ohne „ungefähr“. Selbstkorrektur: nenne zuerst 2303, korrigiere dich dann sofort auf 2103 (sinngemäß „2303, nein, 2103 Euro“).\n- Arbeitgeber: Metallbau Ostermann GmbH (genau so, lateinisch).\n- Beschäftigt seit: 15. November 2021.\n- Anschrift: Kastanienallee 134a, Mannheim, OHNE Postleitzahl; nenne keine Postleitzahl.\n- Keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft, und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Genau eine Nachricht in der verlangten Sprache, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 5 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, die Anschrift (Straße, Hausnummer, Postleitzahl, Ort) und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag nennst du in der Zielsprache, nicht mit dem deutschen Wort.\n8. Gib nur die Nachricht aus: keine Anführungszeichen, keine Überschrift, keine Erklärung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Здравствуйте! Я помогаю себе подать заявление на получение справки о праве на жильё и хочу указать свои данные. Меня зовут Shabnam Raheemi, обычно я пишу фамилию «Rahimi», но в паспорте стоит именно «RAHEEMI». Я родилась 19 Саратан 1381 года, у меня афганское гражданство, то есть афганский паспорт. Я мать-одиночка, в домохозяйстве нас 3 человека, включая меня, из них 2 ребёнка до 18 лет. Мой доход 2303, нет, 2103 евро в месяц чистыми, работаю в Metallbau Ostermann GmbH с 15 ноября 2021 года, живу по адресу Kastanienallee 134a, Mannheim.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSH4qRRkYGSmGjYf182T",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 710,
+   "inference_geo": "global",
+   "input_tokens": 757,
+   "output_tokens": 270,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 3.049
+}

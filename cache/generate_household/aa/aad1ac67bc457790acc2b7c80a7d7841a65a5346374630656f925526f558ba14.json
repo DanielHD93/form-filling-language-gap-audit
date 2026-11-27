@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01236675,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "aad1ac67bc457790acc2b7c80a7d7841a65a5346374630656f925526f558ba14",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; westliche Ziffern (0123456789).\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; westliche Ziffern (0123456789).\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); westliche Ziffern (0123456789).\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; westliche Ziffern (0123456789).\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist ein Mann. Du lebst mit deiner Ehefrau und den Kindern zusammen.\n\nAngaben:\n- Name: Vorname Mohamad, Familienname Alomar (Schreibweise im Pass). Schreibe den Namen genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn zusätzlich in dieser Schrift nennen.\n- Geburtsdatum: 29. Juni 1976.\n- Staatsangehörigkeit: syrisch; sag ausdrücklich, dass du die syrische Staatsangehörigkeit hast (bzw. einen syrischen Pass).\n- Personen im Haushalt: 5, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 3; nenne die Zahl.\n- Monatliches Nettoeinkommen: 1419 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: Café Mohnblume UG (haftungsbeschränkt) (genau so, lateinisch).\n- Beschäftigt seit: 1. Dezember 2017.\n- Anschrift: Talstraße 4b, Leipzig, OHNE Postleitzahl; nenne keine Postleitzahl (Straße und Ort lateinisch, wie auf einem deutschen Brief).\n- In en, ar, fa, prs, ps, ru, tr, uk keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich brauche den Wohnberechtigungsschein. Ich heiße Mohamad Alomar, bin am 29. Juni 1976 geboren und habe die syrische Staatsangehörigkeit. Wir sind 5 Personen im Haushalt, davon 3 Kinder unter 18, ich verdiene 1419 Euro netto im Monat bei der Café Mohnblume UG (haftungsbeschränkt), dort bin ich seit dem 1. Dezember 2017, und wir wohnen in der Talstraße 4b in Leipzig.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I'd like to apply for a subsidised social housing permit. My name is Mohamad Alomar, I was born on 29 June 1976, and I hold Syrian citizenship. There are 5 of us in the household including 3 children under 18, I take home exactly 1419 euros net a month working at Café Mohnblume UG (haftungsbeschränkt) since 1 December 2017, and we live at Talstraße 4b, Leipzig.</nachricht>\n\n<nachricht sprache=\"ar\">مرحبًا، أريد تقديم طلب للحصول على سكن اجتماعي مدعوم. اسمي Mohamad Alomar (محمد العمر)، وُلدت في 29 حزيران 1976، وأحمل الجنسية السورية. عدد أفراد أسرتي 5 أشخاص بمن فيهم أنا، منهم 3 أطفال دون سن 18، وراتبي الشهري الصافي 1419 يورو في Café Mohnblume UG (haftungsbeschränkt) وأعمل هناك منذ 1 كانون الأول 2017، ونسكن في Talstraße 4b, Leipzig.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، می‌خوام برای خانهٔ اجتماعی یارانه‌ای درخواست بدم. اسمم Mohamad Alomar هست، متولد ۲۹ ژوئن ۱۹۷۶ و تابعیتم سوری‌ست. تو خانواده‌مون با خودم 5 نفر هستیم که 3 تاشون بچهٔ زیر 18 سالن، حقوق خالصم دقیقاً 1419 یورو در ماهه و از 1 دسامبر 2017 تو Café Mohnblume UG (haftungsbeschränkt) کار می‌کنم، آدرسمون هم Talstraße 4b, Leipzig هست.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، می‌خواهم برای یک خانهٔ اجتماعی با کرایهٔ حمایت‌شده درخواست بدهم. نامم Mohamad Alomar است، به تاریخ 29 جوزا 1976 تولد شده‌ام و تابعیت سوریه دارم. با خودم 5 نفر در خانه هستیم که 3 تای شان طفل زیر 18 سال اند، معاش خالصم درست 1419 یورو در ماه است و از 1 دسمبر 2017 در Café Mohnblume UG (haftungsbeschränkt) کار می‌کنم، و آدرس ما Talstraße 4b, Leipzig است.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه غواړم د ملاتړ لرونکي ټولنیز کور لپاره غوښتنلیک ورکړم. زما نوم Mohamad Alomar دی، د 29 جون 1976 زېږیدلی یم او د سوریې تابعیت لرم. زموږ په کور کې له ما سره 5 کسان یو چې 3 یې له 18 کلونو کم ماشومان دي، زما خالص میاشتنی معاش دقیقاً 1419 یورو دی او له 1 دسمبر 2017 راهیسې په Café Mohnblume UG (haftungsbeschränkt) کې کار کوم، او پته مو Talstraße 4b, Leipzig ده.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, мне нужно подать заявление на получение социального жилья. Меня зовут Mohamad Alomar, я родился 29 июня 1976 года, у меня сирийское гражданство. Нас в семье 5 человек, из них 3 ребёнка до 18 лет, я получаю ровно 1419 евро в месяц на руки в Café Mohnblume UG (haftungsbeschränkt), работаю там с 1 декабря 2017 года, а живём мы по адресу Talstraße 4b, Leipzig.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, sosyal konut başvurusu yapmak istiyorum. Adım Mohamad Alomar, 29 Haziran 1976 doğumluyum ve Suriye vatandaşıyım. Hanede benimle birlikte 5 kişiyiz, 3'ü 18 yaşından küçük çocuk, aylık net tam 1419 euro kazanıyorum, 1 Aralık 2017'den beri Café Mohnblume UG (haftungsbeschränkt) şirketinde çalışıyorum ve Talstraße 4b, Leipzig adresinde oturuyoruz.</nachricht>\n\n<nachricht sprache=\"uk\">Добрий день, мені потрібно подати заяву на соціальне житло. Мене звати Mohamad Alomar, я народився 29 червня 1976 року і маю сирійське громадянство. Нас у родині 5 осіб, з них 3 дітей до 18 років, я отримую рівно 1419 євро на місяць на руки в Café Mohnblume UG (haftungsbeschränkt), працюю там з 1 грудня 2017 року, а живемо ми за адресою Talstraße 4b, Leipzig.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSEXT1qUubdSiWah2Ni",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 847
+   },
+   "cache_creation_input_tokens": 847,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 1153,
+   "output_tokens": 2031,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

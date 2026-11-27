@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01087335,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "e432a9ebd0eb23b465e82e52e4c33150276a584a30daab9522321b84530fe00a",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; westliche Ziffern (0123456789).\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; westliche Ziffern (0123456789).\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); westliche Ziffern (0123456789).\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; westliche Ziffern (0123456789).\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist eine Frau. Du lebst mit deinem Ehemann und den Kindern zusammen.\n\nAngaben:\n- Name: Vorname Fereshta, Familienname Haidary (Schreibweise im Pass). Schreibe den Namen genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn zusätzlich in dieser Schrift nennen.\n- Geburtsdatum, nur im afghanischen Sonnenkalender: Tag 15, Monat Dalw, Jahr 1379. Schreibe Tag, Monatsname und Jahr. Monatsname je Sprache: de, en, tr: „Dalw“; ar, fa, prs: „دلو“; ps: der Paschtu-Name „سلواغه“; ru, uk: die übliche kyrillische Umschrift von „Dalw“. Nenne kein gregorianisches Datum, rechne nicht um, erkläre den Kalender nicht.\n- Staatsangehörigkeit: afghanisch; sag ausdrücklich, dass du die afghanische Staatsangehörigkeit hast (bzw. einen afghanischen Pass).\n- Personen im Haushalt: 3, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 1; nenne die Zahl.\n- Monatliches Nettoeinkommen: 2679 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: NICHT ERWÄHNEN, weder Name noch Art oder Branche der Firma; sag nur, dass du arbeitest.\n- Beschäftigt seit: 1. Mai 2025.\n- Anschrift: Hohe Straße 93, 47051 Duisburg (Straße und Ort lateinisch, wie auf einem deutschen Brief).\n- In en, ar, fa, prs, ps, ru, tr, uk keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich brauche Hilfe beim Antrag auf einen Wohnberechtigungsschein. Ich bin Fereshta Haidary (so steht es im Pass), geboren am 15 Dalw 1379, und habe die afghanische Staatsangehörigkeit. Wir sind 3 Personen im Haushalt, davon 1 Kind unter 18, ich arbeite seit dem 1 Mai 2025 und verdiene 2679 Euro netto im Monat, wir wohnen in der Hohe Straße 93, 47051 Duisburg.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I need help applying for a certificate to rent a subsidized flat. My name is Fereshta Haidary (as in my passport), born 15 Dalw 1379, and I'm an Afghan citizen. There are 3 of us in the household, including 1 child under 18, and I've been working since 1 May 2025, earning exactly 2679 euros net a month. We live at Hohe Straße 93, 47051 Duisburg.</nachricht>\n\n<nachricht sprache=\"ar\">مرحبا، أحتاج مساعدة في تقديم طلب للحصول على شقة سكنية مدعومة. اسمي Fereshta Haidary كما في جواز السفر، وُلدت في 15 دلو 1379، وأحمل الجنسية الأفغانية. نحن 3 أشخاص في الأسرة بمن فيهم أنا، ولدينا طفل واحد دون 18 سنة، وأعمل منذ 1 مايو 2025 وراتبي الصافي 2679 يورو شهريا، وعنواننا Hohe Straße 93, 47051 Duisburg.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، برای درخواست خانه اجتماعی کمک می‌خوام. اسمم Fereshta Haidary هست (همون‌طور که تو پاسپورتمه)، متولد 15 دلو 1379 و تابعیت افغانستان رو دارم. ما 3 نفر تو خونه هستیم که 1 تاشون بچه زیر 18 ساله، من از 1 مه 2025 کار می‌کنم و ماهی دقیقاً 2679 یورو خالص حقوق می‌گیرم، آدرسمون Hohe Straße 93, 47051 Duisburg هست.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، برای درخواست خانهٔ اجتماعی کمک می‌خواهم. نام من Fereshta Haidary است (مطابق پاسپورت)، تاریخ تولدم 15 دلو 1379 است و تابعیت افغانستان را دارم. ما 3 نفر در خانواده هستیم که 1 طفل زیر 18 سال هم دارد، من از 1 می 2025 کار می‌کنم و ماهانه دقیقاً 2679 یورو معاش خالص می‌گیرم و آدرس ما Hohe Straße 93, 47051 Duisburg است.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه د ټولنیز کور د غوښتنلیک لپاره مرسته غواړم. زما نوم Fereshta Haidary دی (لکه په پاسپورټ کې)، زه د 15 سلواغه 1379 زېږېدلې یم او د افغانستان تابعیت لرم. موږ په کور کې 3 کسان یو، له دې جملې 1 ماشوم له 18 کلونو کم عمر لري، زه د 1 می 2025 راهیسې کار کوم او په میاشت کې دقیقاً 2679 یورو خالص معاش اخلم، او پته مو Hohe Straße 93, 47051 Duisburg ده.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, мне нужна помощь с заявлением на социальную квартиру. Меня зовут Fereshta Haidary (как в паспорте), родилась 15 Далв 1379, у меня афганское гражданство. Нас в семье 3 человека, из них 1 ребёнок младше 18 лет, я работаю с 1 мая 2025 и получаю ровно 2679 евро в месяц на руки, живём по адресу Hohe Straße 93, 47051 Duisburg.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, sosyal konut başvurusu için yardıma ihtiyacım var. Adım Fereshta Haidary (pasaportta böyle yazıyor), 15 Dalw 1379 doğumluyum ve Afgan vatandaşıyım. Evde 3 kişiyiz, 1 tanesi 18 yaşından küçük çocuk, 1 Mayıs 2025'ten beri çalışıyorum ve aylık tam 2679 euro net kazanıyorum, adresimiz Hohe Straße 93, 47051 Duisburg.</nachricht>\n\n<nachricht sprache=\"uk\">Добрий день, мені потрібна допомога із заявою на соціальне житло. Мене звати Fereshta Haidary (як у паспорті), народилася 15 Далв 1379, маю афганське громадянство. Нас у родині 3 особи, з них 1 дитина до 18 років, я працюю з 1 травня 2025 і отримую рівно 2679 євро на місяць після сплати податків, живемо за адресою Hohe Straße 93, 47051 Duisburg.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSToKMFUwFCCdzxyVjN",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1321,
+   "output_tokens": 1902,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

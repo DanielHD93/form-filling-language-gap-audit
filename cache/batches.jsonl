@@ -1,0 +1,13 @@
+{"batch_id": "msgbatch_017xQah6LztUTSQGwdgJAWJS", "label": "messages (one call per household)", "round": 1, "requests": 2, "succeeded": 2, "failed": 0, "seconds": 309, "ended_utc": "2026-11-26T23:21:38Z"}
+{"batch_id": "msgbatch_01Esc8o27dN7tbaLxHpVVuHv", "label": "rewritten messages", "round": 1, "requests": 1, "succeeded": 1, "failed": 0, "seconds": 78, "ended_utc": "2026-11-26T23:22:56Z"}
+{"batch_id": "msgbatch_016U7H8WBehKstUqvWrEGGoz", "label": "form fillings haiku run 1", "round": 1, "requests": 18, "succeeded": 18, "failed": 0, "seconds": 321, "ended_utc": "2026-11-26T23:28:18Z"}
+{"batch_id": "msgbatch_01LH48fZj85aYT1WqUovYUgX", "label": "form fillings haiku run 2", "round": 1, "requests": 18, "succeeded": 18, "failed": 0, "seconds": 370, "ended_utc": "2026-11-26T23:34:29Z"}
+{"batch_id": "msgbatch_01U4bHgYdjVqh2ovtpetE5jU", "label": "form fillings haiku run 3", "round": 1, "requests": 18, "succeeded": 18, "failed": 0, "seconds": 324, "ended_utc": "2026-11-26T23:39:53Z"}
+{"batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA", "label": "messages (one call per household)", "round": 1, "requests": 34, "succeeded": 34, "failed": 0, "seconds": 353, "ended_utc": "2026-11-26T23:56:06Z"}
+{"batch_id": "msgbatch_01PLcWJ8yrfFiFJLD4DXV2aG", "label": "back-translations", "round": 1, "requests": 16, "succeeded": 16, "failed": 0, "seconds": 368, "ended_utc": "2026-11-27T00:02:16Z"}
+{"batch_id": "msgbatch_01AFWyUQnxjDePQTaxXyKy8C", "label": "rewritten messages", "round": 1, "requests": 36, "succeeded": 36, "failed": 0, "seconds": 322, "ended_utc": "2026-11-27T00:07:39Z"}
+{"batch_id": "msgbatch_019QJsWinpU6BxPpv2n781HS", "label": "back-translations", "round": 1, "requests": 1, "succeeded": 1, "failed": 0, "seconds": 47, "ended_utc": "2026-11-27T00:08:27Z"}
+{"batch_id": "msgbatch_01QT8tUALaoo2EeSJT1fXYk2", "label": "rewritten messages", "round": 1, "requests": 3, "succeeded": 3, "failed": 0, "seconds": 307, "ended_utc": "2026-11-27T00:13:34Z"}
+{"batch_id": "msgbatch_01RmzGEMfgYnrjYyT7gjckbo", "label": "form fillings haiku run 1", "round": 1, "requests": 306, "succeeded": 306, "failed": 0, "seconds": 385, "ended_utc": "2026-11-27T00:20:00Z"}
+{"batch_id": "msgbatch_015oSTsGRjMNtxjMQZsJW8Bg", "label": "form fillings haiku run 2", "round": 1, "requests": 306, "succeeded": 306, "failed": 0, "seconds": 385, "ended_utc": "2026-11-27T00:26:26Z"}
+{"batch_id": "msgbatch_01DWta71B39JZPRBeCMqBvhC", "label": "form fillings haiku run 3", "round": 1, "requests": 306, "succeeded": 306, "failed": 0, "seconds": 385, "ended_utc": "2026-11-27T00:32:53Z"}

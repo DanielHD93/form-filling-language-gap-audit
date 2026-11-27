@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004002,
+ "created_utc": "2026-11-26T21:55:44Z",
+ "key": "86293cce5ecc42f307fbc7a4e3262a3fa4c0d9a3d0571b4b08678e0a81e454a8",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "سلام، زه د ټولنیزې کور لپاره غوښتنلیک کوم. زما نوم Shabnam دی او د کورنۍ نوم مې Rahimi لیکم، خو په پاسپورټ کې RAHEEMI لیکل شوی دی. زه د ۱۹ چنګاښ ۱۳۸۱ زېږېدلې یم، افغان تابعیت لرم او افغانی پاسپورټ لرم. موږ په کور کې ۳ کسان یو، ۲ ماشومان مې له ۱۸ کلنۍ کم دي او زه یوازې مې خپل ماشومان لويوم. میاشتنۍ خالصه عاید مې ۲۳۰۳، نه، ۲۱۰۳ یورو دی، زه د Metallbau Ostermann GmbH سره کار کوم، له ۱۵ نومبر ۲۰۲۱ راهیسې. په Kastanienallee ۱۳۴a، Mannheim کې اوسېږم.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich beantrage eine Sozialwohnung. Mein Name ist Shabnam und meinen Nachnamen schreibe ich Rahimi, aber im Pass steht RAHEEMI. Ich bin am 19 چنګاښ 1381 geboren, besitze die afghanische Staatsangehörigkeit und habe einen afghanischen Pass. Wir sind 3 Personen im Haushalt, 2 meiner Kinder sind unter 18 Jahre alt und ich ziehe meine Kinder allein groß. Mein monatliches Nettoeinkommen beträgt 2303, nein, 2103 Euro, ich arbeite bei Metallbau Ostermann GmbH, seit dem 15. November 2021. Ich wohne in der Kastanienallee 134a, Mannheim.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSHV3pE86s4HX2Y2CaJK",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 581,
+   "output_tokens": 284,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 3.08
+}

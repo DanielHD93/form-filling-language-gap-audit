@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01581635,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "e1140c30163e818291e0a1794d07c2c8627bdbf7c6ce405b29489622a7dfdb91",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; ostarabische Ziffern (٠١٢٣٤٥٦٧٨٩) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist ein Mann. Du lebst mit deiner Ehefrau und den Kindern zusammen.\n\nAngaben:\n- Name: Vorname Reza, Familienname Mohamadi; so steht es im Pass. Den Familiennamen schreibst du sonst meistens „Mohammadi“, im Pass steht aber „MOHAMADI“. Nenne beide lateinischen Schreibweisen und sag ausdrücklich, dass im Pass „MOHAMADI“ steht. Sag nicht, welche Schreibweise eingetragen werden soll.\n- Geburtsdatum: 16. Oktober 1997.\n- Staatsangehörigkeit: iranisch; sag ausdrücklich, dass du die iranische Staatsangehörigkeit hast (bzw. einen iranischen Pass).\n- Personen im Haushalt: 5, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 3; nenne die Zahl.\n- Monatliches Nettoeinkommen: 1253 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: Kranich Logistik GmbH (genau so, lateinisch).\n- Beschäftigt seit: 15. Mai 2017.\n- Anschrift: Rosenstraße 45, Magdeburg, OHNE Postleitzahl; nenne keine Postleitzahl (Straße und Ort lateinisch, wie auf einem deutschen Brief; in ar, fa, prs, ps steht die Hausnummer aber in den Ziffern dieser Sprache).\n- Deutsche Wörter in en, ar, fa, prs, ps, ru, tr, uk: Baue „Nettoeinkommen“ (für dein Einkommen) und „Lohnabrechnung“ unübersetzt in lateinischer Schrift mitten in deine Sätze ein; „Lohnabrechnung“: der Betrag des Einkommens steht so auf deiner Lohnabrechnung.\n- In der deutschen Nachricht erwähnst du ebenfalls: der Betrag des Einkommens steht so auf deiner Lohnabrechnung, und verwendest das Wort „Nettoeinkommen“.\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich brauche Hilfe beim Antrag auf einen Wohnberechtigungsschein. Ich heiße Reza Mohamadi, meistens schreibe ich Mohammadi, aber im Pass steht MOHAMADI. Ich bin am 16. Oktober 1997 geboren, habe die iranische Staatsangehörigkeit und wohne mit meiner Frau und den Kindern in der Rosenstraße 45 in Magdeburg, wir sind 5 Personen im Haushalt, davon 3 Kinder unter 18. Mein Nettoeinkommen beträgt 1253 Euro netto, so steht es auf meiner Lohnabrechnung, ich arbeite bei der Kranich Logistik GmbH seit dem 15. Mai 2017.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I need help applying for a certificate to rent a subsidized social housing flat. My name is Reza Mohamadi, I usually spell it Mohammadi, but my passport says MOHAMADI. I was born on 16 October 1997, I have Iranian citizenship, and I live with my wife and kids at Rosenstraße 45, Magdeburg, so 5 people in the household including 3 children under 18. My Nettoeinkommen is 1253 euros net, that's exactly what my Lohnabrechnung says, and I've worked at Kranich Logistik GmbH since 15 May 2017.</nachricht>\n\n<nachricht sprache=\"ar\">مرحبًا، أحتاج إلى مساعدة في تقديم طلب للحصول على شقة اجتماعية مدعومة. اسمي Reza Mohamadi، وأكتب اسم العائلة عادةً Mohammadi، لكن في جواز سفري مكتوب MOHAMADI. وُلدت في ١٦ أكتوبر ١٩٩٧، وأحمل الجنسية الإيرانية، وأسكن مع زوجتي وأولادي في Rosenstraße ٤٥، Magdeburg، ويبلغ عدد أفراد أسرتنا ٥ أشخاص بمن فيهم أنا، منهم ٣ أطفال دون ١٨ سنة. Nettoeinkommen الخاص بي ١٢٥٣ يورو صافي، وهذا هو المبلغ المكتوب في Lohnabrechnung، وأعمل لدى Kranich Logistik GmbH منذ ١٥ مايو ٢٠١٧.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، برای درخواست خانهٔ اجتماعی یارانه‌ای کمک می‌خوام. اسمم Reza Mohamadi هست و فامیلی‌م رو معمولاً Mohammadi می‌نویسم، ولی توی پاسپورتم MOHAMADI نوشته شده. من ۱۶ اکتبر ۱۹۹۷ به دنیا اومدم، تابعیت ایرانی دارم و با همسر و بچه‌هام تو Rosenstraße ۴۵ در Magdeburg زندگی می‌کنم؛ تو خانوار ما ۵ نفر هستیم که ۳ تاشون بچهٔ زیر ۱۸ سال هستن. Nettoeinkommen من ۱۲۵۳ یورو خالصه و همین مبلغ تو Lohnabrechnung هم هست، و از ۱۵ مه ۲۰۱۷ تو Kranich Logistik GmbH کار می‌کنم.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، برای درخواست خانهٔ اجتماعی که دولت حمایت می‌کند کمک می‌خواهم. نام من Reza Mohamadi است و تخلص خود را معمولاً Mohammadi می‌نویسم، اما در پاسپورتم MOHAMADI نوشته شده است. من در ۱۶ اکتوبر ۱۹۹۷ تولد شده‌ام، تابعیت ایرانی دارم و با خانمم و فرزندانم در Rosenstraße ۴۵ شهر Magdeburg زندگی می‌کنم؛ در خانوادهٔ ما ۵ نفر هستیم که ۳ تای شان اطفال زیر ۱۸ سال اند. Nettoeinkommen من ۱۲۵۳ یورو خالص است و همین مبلغ در Lohnabrechnung ام هم نوشته شده، و از ۱۵ می ۲۰۱۷ در Kranich Logistik GmbH کار می‌کنم.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه د ټولنیز کور د غوښتنلیک لپاره مرسته غواړم چې دولت یې ملاتړ کوي. زما نوم Reza Mohamadi دی، د کورنۍ نوم معمولاً Mohammadi لیکم، خو زما په پاسپورټ کې MOHAMADI لیکل شوی دی. زه د ۱۹۹۷ کال د اکتوبر په ۱۶ زېږېدلی یم، ایراني تابعیت لرم، او له خپلې میرمنې او ماشومانو سره په Rosenstraße ۴۵، Magdeburg کې اوسېږم؛ زموږ په کورنۍ کې ۵ کسان یو، چې ۳ یې له ۱۸ کلونو لاندې ماشومان دي. زما Nettoeinkommen ۱۲۵۳ یورو خالص دی او همدا اندازه زما په Lohnabrechnung کې هم لیکل شوې، او د ۲۰۱۷ کال د مۍ له ۱۵ نېټې راهیسې په Kranich Logistik GmbH کې کار کوم.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, мне нужна помощь с заявлением на получение социальной квартиры по льготной аренде. Меня зовут Reza Mohamadi, фамилию я обычно пишу Mohammadi, но в паспорте стоит MOHAMADI. Я родился 16 октября 1997 года, у меня иранское гражданство, живу с женой и детьми по адресу Rosenstraße 45, Magdeburg, в семье нас 5 человек, из них 3 ребёнка до 18 лет. Мой Nettoeinkommen — 1253 евро чистыми, именно так указано в Lohnabrechnung, работаю в Kranich Logistik GmbH с 15 мая 2017 года.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, sosyal konut başvurusu için yardıma ihtiyacım var. Adım Reza Mohamadi, soyadımı genelde Mohammadi diye yazıyorum ama pasaportumda MOHAMADI yazıyor. 16 Ekim 1997 doğumluyum, İran vatandaşıyım ve eşim ve çocuklarımla Rosenstraße 45, Magdeburg adresinde oturuyorum; hanede 5 kişiyiz, 3 tanesi 18 yaşından küçük çocuk. Nettoeinkommen'im 1253 euro net, Lohnabrechnung'umda da tam olarak bu yazıyor ve 15 Mayıs 2017'den beri Kranich Logistik GmbH'de çalışıyorum.</nachricht>\n\n<nachricht sprache=\"uk\">Привіт, мені потрібна допомога із заявою на соціальне житло. Мене звати Reza Mohamadi, прізвище я зазвичай пишу Mohammadi, але в паспорті стоїть MOHAMADI. Я народився 16 жовтня 1997 року, маю іранське громадянство, живу з дружиною та дітьми на Rosenstraße 45 у Magdeburg, у домогосподарстві нас 5 осіб, з них 3 дітей до 18 років. Мій Nettoeinkommen — 1253 євро чистими, саме так написано в Lohnabrechnung, і працюю я в Kranich Logistik GmbH з 15 травня 2017 року.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSYD6hpxsmYqt3YhSTo",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1554,
+   "output_tokens": 2844,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

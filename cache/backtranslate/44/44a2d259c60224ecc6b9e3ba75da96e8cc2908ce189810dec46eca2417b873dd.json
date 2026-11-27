@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004124,
+ "created_utc": "2026-11-26T21:55:41Z",
+ "key": "44a2d259c60224ecc6b9e3ba75da96e8cc2908ce189810dec46eca2417b873dd",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "Merhaba, sosyal konut için başvuru yapmak istiyorum. Adım Shabnam, soyadım genelde Rahimi diye yazılıyor ama pasaportumda RAHEEMI yazıyor. Doğum tarihim 19 سرطان 1381, Afgan vatandaşıyım, Afgan pasaportum var. Evde 3 kişiyiz, ben dahil, 2 çocuğum 18 yaşından küçük ve çocuklarla tek başıma yaşıyorum. Aylık net gelirim 2303, yok pardon, 2103 Euro; Metallbau Ostermann GmbH'de 15 Kasım 2021'den beri çalışıyorum ve Kastanienallee 134a, Mannheim adresinde oturuyorum.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Guten Tag, ich möchte einen Antrag auf Sozialwohnung stellen. Mein Vorname ist Shabnam, mein Nachname wird meistens Rahimi geschrieben, aber in meinem Pass steht RAHEEMI. Mein Geburtsdatum ist 19 سرطان 1381, ich bin afghanische Staatsbürgerin und habe einen afghanischen Pass. Wir sind zu Hause 3 Personen, ich eingeschlossen, 2 meiner Kinder sind unter 18 Jahre alt, und ich lebe allein mit den Kindern. Mein monatliches Nettoeinkommen beträgt 2303, nein, Entschuldigung, 2103 Euro; ich arbeite seit dem 15. November 2021 bei der Metallbau Ostermann GmbH und wohne in der Kastanienallee 134a, Mannheim.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSHUsC1Ssc2VihaxsJ44",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 497,
+   "output_tokens": 313,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 2.774
+}

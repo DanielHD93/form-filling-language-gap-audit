@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004104,
+ "created_utc": "2026-11-26T21:50:21Z",
+ "key": "22b16541025924017116abae49dcca79bcf2d1c00d989d75cb2bc7c7b17ed123",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "Доброго дня! Я Shabnam Raheemi, але зазвичай пишу прізвище «Rahimi»; у паспорті стоїть саме «RAHEEMI». Я народилася 19 Саратан 1381 року, маю афганське громадянство, і паспорт у мене афганський. Нас у домогосподарстві 3 особи, враховуючи мене, я виховую двох дітей сама, обидві дитини молодші за 18 років. Мій чистий дохід становить 2303, ні, 2103 євро на місяць; працюю в Metallbau Ostermann GmbH з 15 листопада 2021 року. Живу за адресою Kastanienallee 134a, Mannheim, допоможіть, будь ласка, оформити заяву.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Guten Tag! Ich bin Shabnam Raheemi, schreibe meinen Nachnamen aber gewöhnlich „Rahimi\"; im Pass steht genau „RAHEEMI\". Ich wurde am 19 Saratan 1381 geboren, habe die afghanische Staatsangehörigkeit, und mein Pass ist afghanisch. In unserem Haushalt leben 3 Personen, mich eingeschlossen; ich erziehe zwei Kinder allein, beide Kinder sind jünger als 18 Jahre. Mein Nettoeinkommen beträgt 2303, nein, 2103 Euro im Monat; ich arbeite bei Metallbau Ostermann GmbH seit dem 15. November 2021. Ich wohne unter der Adresse Kastanienallee 134a, Mannheim, helfen Sie mir bitte, den Antrag auszufüllen.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSH5GzZfGkMSf3GWzuCS",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 482,
+   "output_tokens": 314,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 3.166
+}

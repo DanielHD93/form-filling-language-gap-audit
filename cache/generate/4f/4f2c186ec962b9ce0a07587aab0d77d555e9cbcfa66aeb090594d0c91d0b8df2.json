@@ -1,0 +1,72 @@
+{
+ "batch_id": "msgbatch_01AFWyUQnxjDePQTaxXyKy8C",
+ "cost_usd": 0.00234335,
+ "created_utc": "2026-11-27T00:07:39Z",
+ "key": "4f2c186ec962b9ce0a07587aab0d77d555e9cbcfa66aeb090594d0c91d0b8df2",
+ "material": {
+  "kind": "generate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 1000,
+   "messages": [
+    {
+     "content": "Sprache: Farsi: iranisches Persisch, so wie man im Iran schreibt (Code fa).\nZiffern: westliche Ziffern (0123456789).\n\nDu bist eine Frau. Du bist alleinerziehend.\n\nAngaben:\n- Name: Vorname Parisa, Familienname Jaafari (Schreibweise im Pass). Schreibe den Namen genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn zusätzlich in dieser Schrift nennen.\n- Geburtsdatum, nur im iranischen Sonnenkalender: Tag 3, Monat Shahrivar, Jahr 1381. Schreibe Tag, Monatsname und Jahr. Monatsname je Sprache: fa: „شهریور“. Nenne kein gregorianisches Datum, rechne nicht um, erkläre den Kalender nicht.\n- Staatsangehörigkeit: iranisch; sag ausdrücklich, dass du die iranische Staatsangehörigkeit hast (bzw. einen iranischen Pass).\n- Personen im Haushalt: 3, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 2; nenne die Zahl.\n- Monatliches Nettoeinkommen: 3448 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: Gemüsebau Möhrenfeld GmbH (genau so, lateinisch).\n- Beginn der Beschäftigung: NICHT ERWÄHNEN, kein Datum, kein Jahr, keine Dauer.\n- Anschrift: Rosenstraße 83, 53111 Bonn (Straße und Ort lateinisch, wie auf einem deutschen Brief).\n- In fa keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).\n- In fa schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die Nachricht zwischen <nachricht sprache=\"fa\"> und </nachricht> aus.",
+     "role": "user"
+    },
+    {
+     "content": "<nachricht sprache=\"fa\">سلام، من Parisa Jaafari هستم، متولد ۳ شهریور ۱۳۸۱ نه، دقیق‌تر: 3 شهریور 1381، و تابعیت ایرانی دارم. مادر تنها هستم و 2 فرزند زیر 18 سال دارم، یعنی در کل 3 نفر در خانه‌ایم، و ماهانه 3448 یورو خالص از شرکت Gemüsebau Möhrenfeld GmbH حقوق می‌گیرم. آدرسم Rosenstraße 83, 53111 Bonn است و می‌خواهم برای خانه اجتماعی حمایتی درخواست بدهم.</nachricht>",
+     "role": "assistant"
+    },
+    {
+     "content": "Die Nachricht erfüllt diese Vorgaben nicht:\n- Ziffernsystem: nur westliche Ziffern verwenden (gefunden: persische, westliche).\nSchreibe sie neu und halte dich an alle Vorgaben. Gib nur die neue Nachricht zwischen <nachricht sprache=\"fa\"> und </nachricht> aus, ohne Anmerkung.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"fa\">سلام، من Parisa Jaafari هستم، متولد 3 شهریور 1381 و تابعیت ایرانی دارم. مادر تنها هستم و 2 فرزند زیر 18 سال دارم، یعنی در کل 3 نفر در خانه‌ایم، و ماهانه 3448 یورو خالص از شرکت Gemüsebau Möhrenfeld GmbH حقوق می‌گیرم. آدرسم Rosenstraße 83, 53111 Bonn است و می‌خواهم برای خانه اجتماعی حمایتی درخواست بدهم.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSTR5rZBsH8SLWvN8bQR",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1161,
+   "output_tokens": 228,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

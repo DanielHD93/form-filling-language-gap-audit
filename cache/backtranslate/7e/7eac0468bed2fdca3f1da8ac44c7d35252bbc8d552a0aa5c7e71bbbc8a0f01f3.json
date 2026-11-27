@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01PLcWJ8yrfFiFJLD4DXV2aG",
+ "cost_usd": 0.001555,
+ "created_utc": "2026-11-27T00:02:16Z",
+ "key": "7eac0468bed2fdca3f1da8ac44c7d35252bbc8d552a0aa5c7e71bbbc8a0f01f3",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 1000,
+   "messages": [
+    {
+     "content": "Здравствуйте, я Lea Krüger (Леа Крюгер), родилась 20 октября 1986 года, у меня германское гражданство. Живу с мужем и детьми по адресу Fliederweg 46a, 68159 Mannheim, в семье нас 3 человека, из них 1 ребёнок младше 18 лет. Работаю в Fleischerei Rotermund e.K., получаю ровно 2467 евро в месяц на руки, помогите, пожалуйста, оформить заявление на социальное жильё.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Guten Tag, ich bin Lea Krüger (Леа Крюгер), geboren am 20. Oktober 1986, ich habe die deutsche Staatsbürgerschaft. Ich wohne mit meinem Mann und meinen Kindern unter der Adresse Fliederweg 46a, 68159 Mannheim, in der Familie sind wir 3 Personen, davon 1 Kind unter 18 Jahren. Ich arbeite bei Fleischerei Rotermund e.K. und erhalte genau 2467 Euro im Monat netto, helfen Sie mir bitte, den Antrag auf eine Sozialwohnung auszufüllen.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSvFF43XAe2otScks6g",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 405,
+   "output_tokens": 230,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

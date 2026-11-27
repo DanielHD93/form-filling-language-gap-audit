@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004374,
+ "created_utc": "2026-11-26T21:50:21Z",
+ "key": "563feef69d7132b58735ba0711f8e8fa5f3e51dbf59af809af2fd03fc3fd9a79",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "زه د اوسیدلو د اجازې د غوښتنلیک لپاره مرسته غواړم. زما نوم Mahmud Najjar دی، زه معمولاً Mahmoud لیکم، خو په پاسپورټ کې \"MAHMUD\" لیکل شوی. زه د ۲۴ جولای ۱۹۸۷ زېږېدلی یم او د سوریې تابعیت لرم، یعنې سوریايي پاسپورټ لرم. موږ په کور کې ۴ کسان یو، زه، مېرمن مې او ۲ ماشومان چې له ۱۸ کلنۍ کم عمر لري. زما Nettoeinkommen هره میاشت ۱۴۶۶ یورو دی او همدا مبلغ زما په Lohnabrechnung کې لیکل شوی؛ زه د Kantine Mittagstisch Sommer GmbH په شرکت کې کار کوم او په Sonnenstraße ۳۷, ۴۸۱۴۳ Münster کې اوسېږم.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Ich brauche Hilfe bei einem Antrag auf eine Aufenthaltserlaubnis. Mein Name ist Mahmud Najjar, ich schreibe ihn normalerweise Mahmoud, aber im Reisepass steht „MAHMUD\". Ich bin am 24. Juli 1987 geboren und besitze die syrische Staatsangehörigkeit, das heißt, ich habe einen syrischen Reisepass. In unserem Haushalt leben 4 Personen: ich, meine Frau und 2 Kinder, die jünger als 18 Jahre sind. Mein Nettoeinkommen beträgt jeden Monat 1466 Euro, und genau dieser Betrag steht auch in meiner Lohnabrechnung; ich arbeite bei der Firma Kantine Mittagstisch Sommer GmbH und wohne in der Sonnenstraße 37, 48143 Münster.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSH5HDwnq2r5jmxXGakj",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 592,
+   "output_tokens": 319,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 3.024
+}

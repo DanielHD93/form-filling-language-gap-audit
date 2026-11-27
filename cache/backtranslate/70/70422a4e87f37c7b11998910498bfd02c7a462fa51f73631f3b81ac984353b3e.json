@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.00436,
+ "created_utc": "2026-11-26T22:01:04Z",
+ "key": "70422a4e87f37c7b11998910498bfd02c7a462fa51f73631f3b81ac984353b3e",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "سلام، من شبنم هستم، مادر تنها. اسمم Shabnam است و فامیلی‌ام را معمولاً Rahimi می‌نویسم، ولی توی پاسپورتم RAHEEMI نوشته شده. تاریخ تولدم ۱۹ سرطان ۱۳۸۱ است و تابعیت افغانستان دارم. ما سه نفر در خانه هستیم، با خودم، و دو تا از بچه‌ها زیر ۱۸ سال‌اند. درآمد خالص ماهانه‌ام ۲۳۰۳، نه، اشتباه گفتم، ۲۱۰۳ یورو است و از ۱۵ نوامبر ۲۰۲۱ در Metallbau Ostermann GmbH کار می‌کنم. آدرسم Kastanienallee ۱۳۴a در Mannheim است و برای درخواست خانه اجتماعی کمک می‌خواهم.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich bin Shabnam, alleinerziehende Mutter. Mein Name ist Shabnam, und meinen Nachnamen schreibe ich normalerweise Rahimi, aber in meinem Pass steht RAHEEMI. Mein Geburtsdatum ist der 19. Saratan 1381, und ich besitze die afghanische Staatsangehörigkeit. Wir sind drei Personen im Haushalt, mich eingeschlossen, und zwei der Kinder sind unter 18 Jahre alt. Mein monatliches Nettoeinkommen beträgt 2303, nein, ich habe mich geirrt, 2103 Euro, und ich arbeite seit dem 15. November 2021 bei Metallbau Ostermann GmbH. Meine Adresse ist Kastanienallee 134a in Mannheim, und ich brauche Hilfe bei der Beantragung einer Sozialwohnung.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSHtfHZ5m4py76C1Ca8F",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 560,
+   "output_tokens": 324,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 2.972
+}

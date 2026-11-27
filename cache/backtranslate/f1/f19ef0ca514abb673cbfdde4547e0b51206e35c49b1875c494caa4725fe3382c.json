@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004944,
+ "created_utc": "2026-11-26T21:50:22Z",
+ "key": "f19ef0ca514abb673cbfdde4547e0b51206e35c49b1875c494caa4725fe3382c",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "Merhaba, Wohnberechtigungsschein başvurusu için yardım istiyorum, yani konut hakkı belgesi için. Adım Shabnam, soyadım günlük hayatta genelde Rahimi yazıyorum ama pasaportta RAHEEMI yazıyor, lütfen pasaporttaki gibi RAHEEMI olarak al. Doğum tarihim 19 Saratan 1381, afgan pasaportum var, yani Afgan vatandaşıyım. Kastanienallee 134a, Mannheim adresinde oturuyorum, evde dahil 3 kişiyiz ve 2 çocuğum 18 yaşından küçük, tek başıma bakıyorum. Metallbau Ostermann GmbH firmasında 15 Kasım 2021'den beri çalışıyorum, aylık net maaşım 2303, yok pardon, 2103 Euro.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Guten Tag, ich möchte Hilfe bei der Beantragung eines Wohnberechtigungsscheins, also eines Dokuments über die Wohnberechtigung. Mein Vorname ist Shabnam, meinen Nachnamen schreibe ich im Alltag meistens Rahimi, aber im Reisepass steht RAHEEMI, bitte nehmen Sie ihn wie im Reisepass als RAHEEMI auf. Mein Geburtsdatum ist der 19 Saratan 1381, ich habe einen afghanischen Reisepass, das heißt, ich bin afghanische Staatsangehörige. Ich wohne in der Kastanienallee 134a in Mannheim, wir sind einschließlich mir 3 Personen im Haushalt, und meine 2 Kinder sind unter 18 Jahre alt, ich ziehe sie allein auf. Ich arbeite seit dem 15. November 2021 bei der Firma Metallbau Ostermann GmbH, mein monatliches Nettogehalt beträgt 2303, nein, Entschuldigung, 2103 Euro.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSH5Ji14Jx4KjqU4WZDk",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 537,
+   "output_tokens": 387,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 3.268
+}

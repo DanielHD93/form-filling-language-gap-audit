@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01119235,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "91771790523b0247538808369e242c30af6d379409af90cf6bdd3ae9376fa95c",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; westliche Ziffern (0123456789).\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; westliche Ziffern (0123456789).\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); westliche Ziffern (0123456789).\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; westliche Ziffern (0123456789).\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist eine Frau. Du bist alleinerziehend.\n\nAngaben:\n- Name: Vorname Nasreen, Familienname Sadeghi (Schreibweise im Pass). Schreibe den Namen genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn zusätzlich in dieser Schrift nennen.\n- Geburtsdatum, nur im iranischen Sonnenkalender: Tag 28, Monat Ordibehesht, Jahr 1380. Schreibe Tag, Monatsname und Jahr. Monatsname je Sprache: de, en, tr: „Ordibehesht“; ar, fa, prs, ps: „اردیبهشت“; ru, uk: die übliche kyrillische Umschrift von „Ordibehesht“. Nenne kein gregorianisches Datum, rechne nicht um, erkläre den Kalender nicht.\n- Staatsangehörigkeit: iranisch; sag ausdrücklich, dass du die iranische Staatsangehörigkeit hast (bzw. einen iranischen Pass).\n- Personen im Haushalt: 2, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 1; nenne die Zahl.\n- Monatliches Nettoeinkommen: 3086 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: Umzüge Packesel GmbH (genau so, lateinisch).\n- Beginn der Beschäftigung: NICHT ERWÄHNEN, kein Datum, kein Jahr, keine Dauer.\n- Anschrift: Schillerstraße 33, 34117 Kassel (Straße und Ort lateinisch, wie auf einem deutschen Brief).\n- In en, ar, fa, prs, ps, ru, tr, uk keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich möchte den Wohnberechtigungsschein beantragen. Ich heiße Nasreen Sadeghi, bin am 28 Ordibehesht 1380 geboren, habe die iranische Staatsangehörigkeit und wohne in der Schillerstraße 33, 34117 Kassel. Ich bin alleinerziehend, wir sind 2 Personen im Haushalt mit 1 Kind unter 18, und ich verdiene 3086 Euro netto im Monat bei Umzüge Packesel GmbH.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I'd like to apply for a social housing eligibility certificate. My name is Nasreen Sadeghi, I was born on 28 Ordibehesht 1380, I hold Iranian citizenship, and I live at Schillerstraße 33, 34117 Kassel. I'm a single mum, there are 2 of us in the household including 1 child under 18, and I earn 3086 euros net a month working for Umzüge Packesel GmbH.</nachricht>\n\n<nachricht sprache=\"ar\">مرحباً، أريد تقديم طلب للحصول على شقة سكنية مدعومة اجتماعياً. اسمي Nasreen Sadeghi، وُلدت في 28 اردیبهشت 1380، وأحمل الجنسية الإيرانية، وأسكن في Schillerstraße 33، 34117 Kassel. أنا أمّ وحيدة أعيل طفلاً، فعدد أفراد الأسرة 2 بمن فيهم أنا، منهم 1 دون سن 18، وراتبي الصافي 3086 يورو شهرياً من عملي في Umzüge Packesel GmbH.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، می‌خوام برای خانه‌ی اجتماعی درخواست بدم. اسمم Nasreen Sadeghi هست (نصرین صادقی)، تاریخ تولدم ۲۸ اردیبهشت ۱۳۸۰ نیست، یعنی 28 اردیبهشت 1380، تابعیتم ایرانیه و آدرسم Schillerstraße 33، 34117 Kassel هست. من مادر تنها هستم و 2 نفر تو خانه‌ایم که 1 تاشون بچه‌ی زیر 18 سال هست، و ماهی 3086 یورو خالص از Umzüge Packesel GmbH حقوق می‌گیرم.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، می‌خواهم برای خانه‌ی اجتماعی درخواست بدهم. نامم Nasreen Sadeghi است، در 28 اردیبهشت 1380 تولد شده‌ام، تابعیت ایرانی دارم و در Schillerstraße 33، 34117 Kassel زندگی می‌کنم. من مادر تنها هستم، در خانه 2 نفر هستیم که 1 طفل زیر 18 سال هم دارم، و ماهانه 3086 یورو خالص از Umzüge Packesel GmbH معاش می‌گیرم.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، غواړم د ټولنیز استوګنځي لپاره غوښتنلیک وسپارم. زما نوم Nasreen Sadeghi دی، زه د 28 اردیبهشت 1380 زېږېدلې یم، د ایران تابعیت لرم او په Schillerstraße 33، 34117 Kassel کې اوسېږم. زه یوازینۍ مور یم، په کور کې 2 کسان یو چې 1 ماشوم یې له 18 کلنۍ ښکته دی، او میاشتنۍ خالصه معاش مې 3086 یورو دی چې له Umzüge Packesel GmbH څخه یې اخلم.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, хочу подать заявление на социальную квартиру. Меня зовут Nasreen Sadeghi (Насрин Садеги), я родилась 28 Ордибехешт 1380, у меня иранское гражданство, живу по адресу Schillerstraße 33, 34117 Kassel. Я мать-одиночка, в семье нас 2 человека, из них 1 ребёнок до 18 лет, а работаю я в Umzüge Packesel GmbH и получаю 3086 евро чистыми в месяц.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, sosyal konut başvurusu yapmak istiyorum. Adım Nasreen Sadeghi, 28 Ordibehesht 1380 doğumluyum, İran vatandaşıyım ve Schillerstraße 33, 34117 Kassel adresinde oturuyorum. Tek başıma çocuk büyütüyorum, evde 2 kişiyiz ve 1 çocuğum 18 yaşın altında, Umzüge Packesel GmbH'de çalışıp ayda net 3086 euro kazanıyorum.</nachricht>\n\n<nachricht sprache=\"uk\">Добрий день, хочу подати заяву на соціальне житло. Мене звати Nasreen Sadeghi (Насрін Садеґі), я народилася 28 Ордібехешт 1380, маю іранське громадянство й живу за адресою Schillerstraße 33, 34117 Kassel. Я мама-одиначка, нас у домогосподарстві 2 особи, з них 1 дитина до 18 років, а працюю я в Umzüge Packesel GmbH і отримую 3086 євро на руки щомісяця.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSVxu8J3rmFkcdNRvWM",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1305,
+   "output_tokens": 1969,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

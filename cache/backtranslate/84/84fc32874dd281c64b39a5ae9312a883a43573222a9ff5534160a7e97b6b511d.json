@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004128,
+ "created_utc": "2026-11-26T21:55:40Z",
+ "key": "84fc32874dd281c64b39a5ae9312a883a43573222a9ff5534160a7e97b6b511d",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "Здравствуйте! Мне нужна помощь с заявлением на социальную квартиру. Меня зовут Shabnam Raheemi, обычно я пишу фамилию «Rahimi», но в паспорте стоит «RAHEEMI». Я родилась 19 Саратан 1381 года, у меня афганское гражданство, паспорт афганский. Я одна воспитываю детей: в семье нас 3 человека, считая меня, и 2 ребёнка младше 18 лет. Мой доход 2303, нет, 2103 евро в месяц чистыми, работаю в Metallbau Ostermann GmbH с 15 ноября 2021 года. Живу по адресу Kastanienallee 134a, Mannheim.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Guten Tag! Ich brauche Hilfe bei einem Antrag auf eine Sozialwohnung. Mein Name ist Shabnam Raheemi, normalerweise schreibe ich meinen Nachnamen „Rahimi“, aber im Pass steht „RAHEEMI“. Ich bin am 19 Saratan 1381 geboren, ich habe die afghanische Staatsbürgerschaft, mein Pass ist afghanisch. Ich ziehe meine Kinder allein groß: In der Familie sind wir 3 Personen, mich eingerechnet, und 2 Kinder unter 18 Jahren. Mein Einkommen beträgt 2303, nein, 2103 Euro im Monat netto, ich arbeite seit dem 15. November 2021 bei Metallbau Ostermann GmbH. Ich wohne an der Adresse Kastanienallee 134a, Mannheim.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSHUpMbEhQKZrb1Ry3GG",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 474,
+   "output_tokens": 318,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 2.817
+}

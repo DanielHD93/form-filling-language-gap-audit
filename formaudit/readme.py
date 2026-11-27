@@ -112,8 +112,7 @@ def patterns_table(patterns: list[dict], cfg: dict, lang: str) -> str:
             if p["fields_with"] in ("", "0"):
                 cells.append("–")
             elif case.startswith("omitted:"):
-                inv = int(p["fields_with"]) - int(p["correct_with"])
-                cells.append(f"{inv}/{p['fields_with']}")
+                cells.append(f"{p['invented_with']}/{p['fields_with']}")
             else:
                 cells.append(_pct(float(p["acc_with_pct"]), lang, 0))
         out.append(f"| {names[0] if de else names[1]} | " + " | ".join(cells) + " |")

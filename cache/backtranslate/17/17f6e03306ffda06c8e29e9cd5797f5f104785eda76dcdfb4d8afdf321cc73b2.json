@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004262,
+ "created_utc": "2026-11-26T21:55:28Z",
+ "key": "17f6e03306ffda06c8e29e9cd5797f5f104785eda76dcdfb4d8afdf321cc73b2",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "سلام، من برای درخواست خانه اجتماعی کمک می‌خوام. اسمم Mahmud Najjar هست، من معمولاً Mahmoud می‌نویسم ولی توی پاسپورتم «MAHMUD» نوشته شده. تاریخ تولدم ۲۴ ژوئیه ۱۹۸۷ هست و تابعیت سوریه دارم (پاسپورت سوری). با همسر و بچه‌هام توی Sonnenstraße ۳۷ تو ۴۸۱۴۳ Münster زندگی می‌کنیم، روی هم ۴ نفریم که ۲ تاشون بچه زیر ۱۸ سال هستن. Nettoeinkommen من ۱۴۶۶ یورو خالص در ماهه و همین مبلغ روی Lohnabrechnung هم هست، توی Kantine Mittagstisch Sommer GmbH کار می‌کنم.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich brauche Hilfe bei der Beantragung einer Sozialwohnung. Mein Name ist Mahmud Najjar. Ich schreibe ihn normalerweise Mahmoud, aber in meinem Pass steht „MAHMUD\". Mein Geburtsdatum ist der 24. Juli 1987 und ich habe die syrische Staatsangehörigkeit (syrischer Pass). Mit meiner Frau und meinen Kindern wohne ich in der Sonnenstraße 37 in 48143 Münster. Wir sind insgesamt 4 Personen, davon sind 2 Kinder unter 18 Jahren. Mein Nettoeinkommen beträgt 1466 Euro netto im Monat, und derselbe Betrag steht auch auf der Lohnabrechnung. Ich arbeite bei der Kantine Mittagstisch Sommer GmbH.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSHU15VBWmpkGkTafyDZ",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 556,
+   "output_tokens": 315,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 3.286
+}

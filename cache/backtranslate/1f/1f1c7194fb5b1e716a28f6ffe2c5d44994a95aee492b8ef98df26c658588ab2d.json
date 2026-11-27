@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01PLcWJ8yrfFiFJLD4DXV2aG",
+ "cost_usd": 0.001633,
+ "created_utc": "2026-11-27T00:02:16Z",
+ "key": "1f1c7194fb5b1e716a28f6ffe2c5d44994a95aee492b8ef98df26c658588ab2d",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 1000,
+   "messages": [
+    {
+     "content": "سلام، می‌خواهم برای خانه‌ی اجتماعی درخواست بدهم؛ اسمم Shireen Moradi (شیرین مرادی) است و متولد ۱۲ آوریل ۱۹۹۷ هستم و تابعیت ایرانی دارم. ما ۴ نفر در خانه هستیم، با من و شوهرم و بچه‌ها، یعنی ۳ تا، نه ۲ تا بچه زیر ۱۸ سال. از ۱ مه ۲۰۲۲ سر کار می‌روم و ماهی ۲۲۳۱ یورو خالص حقوق می‌گیرم، آدرسمان Tulpenweg ۱۴، ۴۴۷۸۷ Bochum است.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich möchte eine Sozialwohnung beantragen. Mein Name ist Shireen Moradi (شیرین مرادی), ich bin am 12. April 1997 geboren und habe die iranische Staatsangehörigkeit. Wir sind 4 Personen im Haushalt, mit mir und meinem Mann und den Kindern, also 3, nicht 2 Kinder unter 18 Jahren. Seit dem 1. Mai 2022 gehe ich arbeiten und bekomme ein Nettogehalt von 2231 Euro im Monat. Unsere Adresse ist Tulpenweg 14, 44787 Bochum.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSxWhnHoAJpy5itZJ9j",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 493,
+   "output_tokens": 228,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

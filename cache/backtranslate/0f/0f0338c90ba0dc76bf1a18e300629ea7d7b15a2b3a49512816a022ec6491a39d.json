@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004082,
+ "created_utc": "2026-11-26T21:55:35Z",
+ "key": "0f0338c90ba0dc76bf1a18e300629ea7d7b15a2b3a49512816a022ec6491a39d",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "Hi, I'm applying for social housing and need to give you my details. My first name is Shabnam and my last name is Raheemi, though I usually write it Rahimi, but my passport says \"RAHEEMI\". I was born on 19 Saratan 1381, and I have Afghan citizenship (an Afghan passport). We're 3 people in the household including me, I'm a single mom with 2 kids under 18, and I earn 2303, no, 2103 euros net per month at Metallbau Ostermann GmbH, where I've worked since 15 November 2021. We live at Kastanienallee 134a, Mannheim.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich beantrage eine Sozialwohnung und muss Ihnen meine Angaben mitteilen. Mein Vorname ist Shabnam und mein Nachname ist Raheemi, obwohl ich ihn normalerweise Rahimi schreibe, aber in meinem Pass steht \"RAHEEMI\". Ich wurde am 19 Saratan 1381 geboren, und ich habe die afghanische Staatsangehörigkeit (einen afghanischen Pass). Wir sind 3 Personen im Haushalt, einschließlich mir; ich bin alleinerziehende Mutter mit 2 Kindern unter 18 Jahren, und ich verdiene 2303, nein, 2103 Euro netto pro Monat bei Metallbau Ostermann GmbH, wo ich seit dem 15. November 2021 arbeite. Wir wohnen in der Kastanienallee 134a, Mannheim.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSHUNzc6mr9D3ghNM2Pp",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 426,
+   "output_tokens": 323,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 3.112
+}

@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01PLcWJ8yrfFiFJLD4DXV2aG",
+ "cost_usd": 0.001836,
+ "created_utc": "2026-11-27T00:02:16Z",
+ "key": "1551ad2195e0a6daa1c1b081060a743928bf1f8fbf783f45da854c49a820300f",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 1000,
+   "messages": [
+    {
+     "content": "سلام، زه د ټولنیز کور د غوښتنلیک لپاره مرسته غواړم. زما نوم Özlem Yıldız دی، زه د ۱۹۹۴ کال د ډسمبر په ۳۱ زیږیدلې یم، د ترکیې تابعیت لرم او په Ringstraße ۴۸، ۶۶۱۱۱ Saarbrücken کې اوسیږم. موږ په کورنۍ کې ۳ کسان یو، چې ۲ ماشومان یې له ۱۸ کلنۍ کم دي او زه یوازینۍ مور یم، زما Nettoeinkommen ۳۰۳۲ نه، ۳۲۳۲ یورو خالص دی، همداسې چې په Lohnabrechnung کې لیکل شوی، او زه په Callcenter Fernsprech Nord GmbH کې کار کوم.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich brauche Hilfe bei meinem Antrag auf eine Sozialwohnung. Mein Name ist Özlem Yıldız, ich bin am 31. Dezember 1994 geboren, besitze die türkische Staatsangehörigkeit und wohne in der Ringstraße 48, 66111 Saarbrücken. Wir sind in der Familie 3 Personen, davon sind 2 Kinder unter 18 Jahren, und ich bin alleinerziehende Mutter. Mein Nettoeinkommen beträgt nicht 3032, sondern 3232 Euro netto, so wie es in der Lohnabrechnung steht, und ich arbeite bei der Callcenter Fernsprech Nord GmbH.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSziegQFttMykUYkorQ",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 541,
+   "output_tokens": 259,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.003868,
+ "created_utc": "2026-11-26T21:55:35Z",
+ "key": "9370b13d7274ef21e0d67ad3167a0eeaf2294f5dda038bcfe30bed3444b7a1fe",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "Добрий день! Я хочу подати заяву на соціальне житло. Мене звати Mahmud Najjar (в паспорті написано \"MAHMUD\", хоча зазвичай я пишу своє ім'я як Mahmoud), народився 24 липня 1987 року, маю сирійське громадянство. Живу з дружиною та дітьми за адресою Sonnenstraße 37, 48143 Münster, у домогосподарстві нас 4 особи, з них 2 дитини віком до 18 років. Моє Nettoeinkommen становить 1466 євро нетто, саме ця сума вказана в моїй Lohnabrechnung, працюю в Kantine Mittagstisch Sommer GmbH.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Guten Tag! Ich möchte einen Antrag auf eine Sozialwohnung stellen. Mein Name ist Mahmud Najjar (im Pass steht „MAHMUD\", obwohl ich meinen Namen normalerweise Mahmoud schreibe), geboren am 24. Juli 1987, ich besitze die syrische Staatsbürgerschaft. Ich wohne mit meiner Frau und meinen Kindern unter der Adresse Sonnenstraße 37, 48143 Münster, in meinem Haushalt leben 4 Personen, davon 2 Kinder unter 18 Jahren. Mein Nettoeinkommen beträgt 1466 Euro netto, genau diese Summe steht in meiner Lohnabrechnung, ich arbeite bei Kantine Mittagstisch Sommer GmbH.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSHUThNz1W4zCv2A6Cad",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 469,
+   "output_tokens": 293,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 2.468
+}

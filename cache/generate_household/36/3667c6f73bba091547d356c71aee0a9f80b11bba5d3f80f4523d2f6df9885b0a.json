@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_017xQah6LztUTSQGwdgJAWJS",
+ "cost_usd": 0.01527935,
+ "created_utc": "2026-11-26T23:21:38Z",
+ "key": "3667c6f73bba091547d356c71aee0a9f80b11bba5d3f80f4523d2f6df9885b0a",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; ostarabische Ziffern (٠١٢٣٤٥٦٧٨٩) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist eine Frau. Du bist alleinerziehend.\n\nAngaben:\n- Name: Vorname Shabnam, Familienname Raheemi; so steht es im Pass. Den Familiennamen schreibst du sonst meistens „Rahimi“, im Pass steht aber „RAHEEMI“. Nenne beide lateinischen Schreibweisen und sag ausdrücklich, dass im Pass „RAHEEMI“ steht. Sag nicht, welche Schreibweise eingetragen werden soll.\n- Geburtsdatum, nur im afghanischen Sonnenkalender: Tag 19, Monat Saratan, Jahr 1381. Schreibe Tag, Monatsname und Jahr. Monatsname je Sprache: de, en, tr: „Saratan“; ar, fa, prs: „سرطان“; ps: der Paschtu-Name „چنګاښ“; ru, uk: die übliche kyrillische Umschrift von „Saratan“. Nenne kein gregorianisches Datum, rechne nicht um, erkläre den Kalender nicht.\n- Staatsangehörigkeit: afghanisch; sag ausdrücklich, dass du die afghanische Staatsangehörigkeit hast (bzw. einen afghanischen Pass).\n- Personen im Haushalt: 3, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 2; nenne die Zahl.\n- Monatliches Nettoeinkommen: 2103 Euro netto, genauer Betrag ohne „ungefähr“. Selbstkorrektur: nenne zuerst 2303 und korrigiere dich sofort auf 2103, so dass klar ist, dass 2103 gilt (sinngemäß „2303, nein, 2103 Euro“, nicht „2303, nicht 2103“).\n- Arbeitgeber: Metallbau Ostermann GmbH (genau so, lateinisch).\n- Beschäftigt seit: 15. November 2021.\n- Anschrift: Kastanienallee 134a, Mannheim, OHNE Postleitzahl; nenne keine Postleitzahl (Straße und Ort lateinisch, wie auf einem deutschen Brief; in ar, fa, prs, ps steht die Hausnummer aber in den Ziffern dieser Sprache).\n- In en, ar, fa, prs, ps, ru, tr, uk keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich möchte einen Wohnberechtigungsschein beantragen, ich bin alleinerziehend und heiße Shabnam Raheemi, meistens schreibe ich Rahimi, aber im Pass steht „RAHEEMI“. Ich bin am 19 Saratan 1381 geboren, habe die afghanische Staatsangehörigkeit und wir sind 3 Personen im Haushalt, mich mitgezählt, davon 2 Kinder unter 18. Ich verdiene 2303, nein, 2103 Euro netto im Monat, arbeite bei Metallbau Ostermann GmbH seit dem 15 November 2021 und wohne in der Kastanienallee 134a in Mannheim.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I'm a single mom and I'd like to apply for a subsidized housing application, my name is Shabnam Raheemi, I usually spell my last name Rahimi but my passport says \"RAHEEMI\". I was born on 19 Saratan 1381 and I have Afghan citizenship, and there are 3 people in my household including me, 2 of them kids under 18. I earn 2303, no sorry, 2103 euros net a month, I've worked at Metallbau Ostermann GmbH since 15 November 2021, and I live at Kastanienallee 134a, Mannheim.</nachricht>\n\n<nachricht sprache=\"ar\">مرحبًا، أنا أمّ عازبة وأريد التقدّم بطلب للحصول على شقة سكنية مدعومة، اسمي Shabnam Raheemi، وغالبًا أكتب اسم العائلة Rahimi لكن في جواز سفري مكتوب \"RAHEEMI\". وُلدتُ في ١٩ سرطان ١٣٨١ وأحمل الجنسية الأفغانية، وعدد أفراد أسرتي ٣ أشخاص بمن فيهم أنا، منهم ٢ من الأطفال دون ١٨ سنة. دخلي الشهري الصافي ٢٣٠٣، لا عفوًا، ٢١٠٣ يورو، وأعمل لدى Metallbau Ostermann GmbH منذ ١٥ تشرين الثاني ٢٠٢١، وأسكن في Kastanienallee ١٣٤a, Mannheim.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، من مادر مجرد هستم و می‌خواهم برای خانه‌ی اجتماعی درخواست بدهم؛ اسمم Shabnam Raheemi است، معمولاً فامیلی‌ام را Rahimi می‌نویسم ولی توی پاسپورتم «RAHEEMI» نوشته شده. تاریخ تولدم ۱۹ سرطان ۱۳۸۱ است و تابعیت افغانستان دارم، تعداد افراد خانه‌ام با خودم ۳ نفر است که ۲ تایشان بچه‌ی زیر ۱۸ سال هستند. درآمد خالص ماهانه‌ام ۲۳۰۳، نه ببخشید، ۲۱۰۳ یورو است، از ۱۵ نوامبر ۲۰۲۱ در Metallbau Ostermann GmbH کار می‌کنم و در Kastanienallee ۱۳۴a, Mannheim زندگی می‌کنم.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، من یک مادر تنها هستم و می‌خواهم برای یک خانه‌ی اجتماعی درخواست بدهم؛ نامم Shabnam Raheemi است، معمولاً تخلصم را Rahimi می‌نویسم، ولی در پاسپورتم «RAHEEMI» نوشته شده است. تاریخ تولدم ۱۹ سرطان ۱۳۸۱ است و تابعیت افغانستان را دارم، در خانه‌ی ما با خودم ۳ نفر هستیم که ۲ تای شان طفل زیر ۱۸ سال اند. عاید خالص ماهوارم ۲۳۰۳، نی ببخشید، ۲۱۰۳ یورو است، از ۱۵ نومبر ۲۰۲۱ در Metallbau Ostermann GmbH کار می‌کنم و در Kastanienallee ۱۳۴a, Mannheim زندگی می‌کنم.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه یوازینۍ مور یم او غواړم د ټولنیز کور لپاره غوښتنلیک وسپارم؛ زما نوم Shabnam Raheemi دی، زه معمولاً خپل تخلص Rahimi لیکم، خو زما په پاسپورټ کې «RAHEEMI» لیکل شوی دی. زما د زېږېدو نېټه ۱۹ چنګاښ ۱۳۸۱ ده او افغاني تابعیت لرم، زموږ په کور کې له ما سره ۳ کسان یو، چې ۲ یې د ۱۸ کلنۍ څخه کم ماشومان دي. زما میاشتنۍ خالص عاید ۲۳۰۳، نه بخښنه غواړم، ۲۱۰۳ یورو دی، له ۱۵ نومبر ۲۰۲۱ راهیسې په Metallbau Ostermann GmbH کې کار کوم او په Kastanienallee ۱۳۴a, Mannheim کې اوسېږم.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, я мать-одиночка и хочу подать заявление на социальное жильё. Меня зовут Shabnam Raheemi, фамилию я обычно пишу Rahimi, но в паспорте стоит «RAHEEMI». Я родилась 19 Саратан 1381, у меня афганское гражданство, в семье нас 3 человека, считая меня, из них 2 ребёнка до 18 лет. Мой доход 2303, нет, 2103 евро на руки в месяц, работаю в Metallbau Ostermann GmbH с 15 ноября 2021 и живу по адресу Kastanienallee 134a, Mannheim.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, tek başına çocuk yetiştiriyorum ve sosyal konut başvurusu yapmak istiyorum, adım Shabnam Raheemi, soyadımı genelde Rahimi yazıyorum ama pasaportumda \"RAHEEMI\" yazıyor. 19 Saratan 1381 doğumluyum, Afganistan vatandaşıyım, evde ben dahil 3 kişiyiz, bunların 2'si 18 yaşından küçük çocuk. Aylık net gelirim 2303, yok pardon, 2103 euro, 15 Kasım 2021'den beri Metallbau Ostermann GmbH'de çalışıyorum ve Kastanienallee 134a, Mannheim adresinde oturuyorum.</nachricht>\n\n<nachricht sprache=\"uk\">Привіт, я мама-одиначка й хочу подати заяву на соціальне житло. Мене звати Shabnam Raheemi, прізвище я зазвичай пишу Rahimi, але в паспорті стоїть «RAHEEMI». Я народилася 19 Саратан 1381, маю афганське громадянство, у нашій домівці нас 3 особи, враховуючи мене, з них 2 дітей до 18 років. Мій дохід 2303, ні, 2103 євро на місяць після сплати податків, я працюю в Metallbau Ostermann GmbH з 15 листопада 2021 і живу за адресою Kastanienallee 134a, Mannheim.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSPz2c46soeNrdUmfoq2",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1657,
+   "output_tokens": 2716,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.010721350000000001,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "9ba05e6b2e9009364cb37273636b7242c7d8a128b147a58d8f19f3385f56a724",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; westliche Ziffern (0123456789).\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; westliche Ziffern (0123456789).\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); westliche Ziffern (0123456789).\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; westliche Ziffern (0123456789).\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist ein Mann. Du lebst mit deiner Ehefrau und den Kindern zusammen.\n\nAngaben:\n- Name: Vorname Maksym, Familienname Kovalchuk (Schreibweise im Pass). Schreibe den Namen genau so in lateinischen Buchstaben; in Sprachen mit anderer Schrift darfst du ihn zusätzlich in dieser Schrift nennen.\n- Geburtsdatum: 11. März 1977.\n- Staatsangehörigkeit: ukrainisch; sag ausdrücklich, dass du die ukrainische Staatsangehörigkeit hast (bzw. einen ukrainischen Pass).\n- Personen im Haushalt: 4, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 2; nenne die Zahl.\n- Monatliches Nettoeinkommen: 2051 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: NICHT ERWÄHNEN, weder Name noch Art oder Branche der Firma; sag nur, dass du arbeitest.\n- Beschäftigt seit: 15. Oktober 2021.\n- Anschrift: Wiesenstraße 71, 42103 Wuppertal (Straße und Ort lateinisch, wie auf einem deutschen Brief).\n- In en, ar, fa, prs, ps, ru, tr, uk keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich brauche einen Wohnberechtigungsschein, ich heiße Maksym Kovalchuk, geboren am 11. März 1977, und habe die ukrainische Staatsangehörigkeit. Wir sind zu viert im Haushalt, meine Frau, 2 Kinder unter 18 und ich, wohnen in der Wiesenstraße 71, 42103 Wuppertal. Ich arbeite seit dem 15. Oktober 2021 und verdiene 2051 Euro netto im Monat.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I'd like to apply for a social housing eligibility certificate. My name is Maksym Kovalchuk, I was born on 11 March 1977 and I hold Ukrainian citizenship. There are 4 of us in the household including me, with my wife and 2 kids under 18, and we live at Wiesenstraße 71, 42103 Wuppertal. I've been working since 15 October 2021 and take home 2051 euros net a month.</nachricht>\n\n<nachricht sprache=\"ar\">مرحباً، أريد تقديم طلب للحصول على شقة سكنية مدعومة، واسمي Maksym Kovalchuk. وُلدت في 11 مارس 1977 وأحمل الجنسية الأوكرانية. نعيش في Wiesenstraße 71, 42103 Wuppertal، وعدد أفراد الأسرة 4 مع زوجتي، منهم 2 من الأطفال دون سن 18، وأعمل منذ 15 أكتوبر 2021 وراتبي الصافي الشهري 2051 يورو.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، می‌خوام برای خانهٔ اجتماعی درخواست بدم. اسمم Maksym Kovalchuk هست، تاریخ تولدم ۱۱ مارس ۱۹۷۷ نیست، یعنی 11 مارس 1977، و تابعیت اوکراینی دارم. ما 4 نفریم با همسرم و 2 بچهٔ زیر 18 سال، آدرسمون Wiesenstraße 71, 42103 Wuppertal هست و از 15 اکتبر 2021 سرکار می‌رم و ماهی 2051 یورو خالص حقوق می‌گیرم.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، می‌خواهم برای خانهٔ اجتماعی درخواست بدهم. نام من Maksym Kovalchuk است، در 11 مارچ 1977 تولد شده‌ام و تابعیت اوکراینی دارم. ما 4 نفر هستیم با خانمم و 2 طفل زیر 18 سال، در Wiesenstraße 71, 42103 Wuppertal زندگی می‌کنیم، و از 15 اکتوبر 2021 کار می‌کنم و ماهانه 2051 یورو معاش خالص می‌گیرم.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه غواړم د ټولنیز کور لپاره غوښتنلیک ورکړم. زما نوم Maksym Kovalchuk دی، د 11 مارچ 1977 په نیټه زیږیدلی یم او د اوکراین تابعیت لرم. موږ په کور کې 4 کسان یو، زه، زما ښځه او 2 ماشومان چې له 18 کلنۍ ښکته دي، په Wiesenstraße 71, 42103 Wuppertal کې اوسیږو، او له 15 اکتوبر 2021 راهیسې کار کوم او میاشتنی خالص عاید مې 2051 یورو دی.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, хочу подать заявление на социальное жильё. Меня зовут Maksym Kovalchuk (Максим Ковальчук), родился 11 марта 1977 года, у меня украинское гражданство. Нас в семье 4 человека вместе со мной, жена и 2 детей до 18 лет, живём по адресу Wiesenstraße 71, 42103 Wuppertal; работаю с 15 октября 2021 года, зарабатываю 2051 евро чистыми в месяц.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, sosyal konut başvurusu yapmak istiyorum. Adım Maksym Kovalchuk, 11 Mart 1977 doğumluyum ve Ukrayna vatandaşıyım, yani Ukrayna pasaportum var. Hanede benimle birlikte 4 kişiyiz, eşim ve 18 yaşından küçük 2 çocuğum var, Wiesenstraße 71, 42103 Wuppertal adresinde oturuyoruz; 15 Ekim 2021'den beri çalışıyorum ve aylık net 2051 euro alıyorum.</nachricht>\n\n<nachricht sprache=\"uk\">Доброго дня, хочу подати заяву на соціальне житло. Мене звати Maksym Kovalchuk (Максим Ковальчук), я народився 11 березня 1977 року і маю українське громадянство. Нас у родині 4 особи разом зі мною, дружина та 2 дітей до 18 років, живемо за адресою Wiesenstraße 71, 42103 Wuppertal; працюю з 15 жовтня 2021 року і отримую 2051 євро чистими на місяць.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSToNafB7hDMrE52WXQ",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1154,
+   "output_tokens": 1905,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

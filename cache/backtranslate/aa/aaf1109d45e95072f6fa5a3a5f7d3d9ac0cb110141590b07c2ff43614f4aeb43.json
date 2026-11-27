@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01PLcWJ8yrfFiFJLD4DXV2aG",
+ "cost_usd": 0.001672,
+ "created_utc": "2026-11-27T00:02:16Z",
+ "key": "aaf1109d45e95072f6fa5a3a5f7d3d9ac0cb110141590b07c2ff43614f4aeb43",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 1000,
+   "messages": [
+    {
+     "content": "سلام، می‌خواهم برای یک خانهٔ اجتماعی با کرایهٔ حمایت‌شده درخواست بدهم. نامم Mohamad Alomar است، به تاریخ 29 جوزا 1976 تولد شده‌ام و تابعیت سوریه دارم. با خودم 5 نفر در خانه هستیم که 3 تای شان طفل زیر 18 سال اند، معاش خالصم درست 1419 یورو در ماه است و از 1 دسمبر 2017 در Café Mohnblume UG (haftungsbeschränkt) کار می‌کنم، و آدرس ما Talstraße 4b, Leipzig است.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich möchte mich um eine Sozialwohnung mit gefördertem Mietpreis bewerben. Mein Name ist Mohamad Alomar, ich bin am 29 Dschauza 1976 geboren und besitze die syrische Staatsangehörigkeit. Mit mir leben 5 Personen im Haushalt, 3 davon sind Kinder unter 18 Jahren. Mein Nettoeinkommen beträgt genau 1419 Euro im Monat, und ich arbeite seit dem 1 Dezember 2017 bei Café Mohnblume UG (haftungsbeschränkt). Unsere Adresse ist Talstraße 4b, Leipzig.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSh61ZE4jjiAdudy97i",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 462,
+   "output_tokens": 242,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

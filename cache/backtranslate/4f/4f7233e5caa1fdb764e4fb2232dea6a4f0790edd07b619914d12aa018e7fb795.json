@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004122,
+ "created_utc": "2026-11-26T21:55:28Z",
+ "key": "4f7233e5caa1fdb764e4fb2232dea6a4f0790edd07b619914d12aa018e7fb795",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "Hi, I need help applying for a social housing permit. My name is Mahmud Najjar, though I usually spell my first name \"Mahmoud\", but my passport says \"MAHMUD\". I was born on 24 July 1987 and I have Syrian citizenship, so I have a Syrian passport. My Nettoeinkommen is 1466 euros net, and that exact amount is on my Lohnabrechnung from my employer Kantine Mittagstisch Sommer GmbH. We live at Sonnenstraße 37, 48143 Münster, 4 people in the household including me, my wife and 2 children under 18.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich brauche Hilfe bei der Beantragung eines Wohnberechtigungsscheins. Mein Name ist Mahmud Najjar, obwohl ich meinen Vornamen normalerweise „Mahmoud“ schreibe, aber in meinem Reisepass steht „MAHMUD“. Ich wurde am 24. Juli 1987 geboren und habe die syrische Staatsbürgerschaft, daher habe ich einen syrischen Reisepass. Mein Nettoeinkommen beträgt 1466 Euro netto, und genau dieser Betrag steht auf meiner Lohnabrechnung von meinem Arbeitgeber Kantine Mittagstisch Sommer GmbH. Wir wohnen in der Sonnenstraße 37, 48143 Münster, 4 Personen im Haushalt, einschließlich mir, meiner Frau und 2 Kindern unter 18 Jahren.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSHTxbfehgdwrXpewjH6",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 426,
+   "output_tokens": 327,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 3.194
+}

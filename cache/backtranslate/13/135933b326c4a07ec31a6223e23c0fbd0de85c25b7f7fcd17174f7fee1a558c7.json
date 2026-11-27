@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004344,
+ "created_utc": "2026-11-26T21:50:06Z",
+ "key": "135933b326c4a07ec31a6223e23c0fbd0de85c25b7f7fcd17174f7fee1a558c7",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "Доброго дня! Мені потрібна допомога із заявою на отримання посвідчення на право проживання в соціальному житлі. Мене звати Mahmoud Najjar, але в паспорті написано «MAHMUD» Najjar, тож пишіть саме так. Я народився 24 липня 1987 року, маю сирійське громадянство, тобто сирійський паспорт. Нас у родині 4 особи, разом зі мною, з них 2 дітей до 18 років, і ми живемо разом з дружиною за адресою Sonnenstraße 37, 48143 Münster. Моє Nettoeinkommen становить 1466 євро нетто, саме ця сума вказана в моїй Lohnabrechnung, а працюю я в Kantine Mittagstisch Sommer GmbH.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Guten Tag! Ich brauche Hilfe bei dem Antrag auf einen Wohnberechtigungsschein für eine Sozialwohnung. Mein Name ist Mahmoud Najjar, aber im Pass steht „MAHMUD“ Najjar, schreiben Sie es also genau so. Ich wurde am 24. Juli 1987 geboren und habe die syrische Staatsangehörigkeit, das heißt einen syrischen Pass. Wir sind in der Familie 4 Personen, mich eingeschlossen, davon 2 Kinder unter 18 Jahren, und wir wohnen zusammen mit meiner Frau unter der Adresse Sonnenstraße 37, 48143 Münster. Mein Nettoeinkommen beträgt 1466 Euro netto, genau dieser Betrag steht auf meiner Lohnabrechnung, und ich arbeite bei der Kantine Mittagstisch Sommer GmbH.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSH4CyCCU6NqQif8epsT",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 497,
+   "output_tokens": 335,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 2.296
+}

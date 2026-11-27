@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004088,
+ "created_utc": "2026-11-26T21:50:15Z",
+ "key": "da42b9ed9dc802618f9f2b8582fe9c53d41304cbeb7b4ddc35a6e91d16e9c8b7",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "مرحباً، أريد تقديم طلب للحصول على شهادة استحقاق السكن. اسمي Shabnam Raheemi، وأحياناً أكتبه Rahimi، لكن في جواز سفري مكتوب RAHEEMI. تاريخ ميلادي ١٩ سرطان ١٣٨١، وأحمل الجنسية الأفغانية. أعيش مع طفلين دون سن الثامنة عشرة، فنحن ٣ أشخاص في المنزل وأنا أربيهما وحدي، ودخلي الشهري الصافي ٢٣٠٣، لا، ٢١٠٣ يورو. أعمل لدى Metallbau Ostermann GmbH منذ ١٥ نوفمبر ٢٠٢١، وعنواني Kastanienallee ١٣٤a, Mannheim.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Guten Tag, ich möchte einen Antrag auf einen Wohnberechtigungsschein stellen. Mein Name ist Shabnam Raheemi, manchmal schreibe ich ihn Rahimi, aber in meinem Reisepass steht RAHEEMI. Mein Geburtsdatum ist der 19 Saratan 1381, und ich besitze die afghanische Staatsangehörigkeit. Ich lebe mit zwei Kindern unter 18 Jahren zusammen, wir sind also 3 Personen im Haushalt und ich ziehe sie allein auf. Mein monatliches Nettoeinkommen beträgt 2303, nein, 2103 Euro. Ich arbeite seit dem 15. November 2021 bei Metallbau Ostermann GmbH, und meine Adresse lautet Kastanienallee 134a, Mannheim.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSH4uRXtzk2bw3mupWvE",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 524,
+   "output_tokens": 304,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 2.334
+}

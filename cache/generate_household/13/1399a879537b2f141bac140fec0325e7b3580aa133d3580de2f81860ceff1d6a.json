@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01HKseLqLxkBEMbs5pQB7NxA",
+ "cost_usd": 0.01278335,
+ "created_utc": "2026-11-26T23:56:06Z",
+ "key": "1399a879537b2f141bac140fec0325e7b3580aa133d3580de2f81860ceff1d6a",
+ "material": {
+  "kind": "generate_household",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 4000,
+   "messages": [
+    {
+     "content": "Schreibe für die Person unten neun Nachrichten mit denselben Angaben, je eine in jeder dieser Sprachen. Jede Nachricht klingt so, wie jemand schreibt, der diese Sprache spricht; übersetze nicht Satz für Satz.\n\nSprachen und Ziffern:\n- de: Deutsch; westliche Ziffern (0123456789).\n- en: Englisch; westliche Ziffern (0123456789).\n- ar: Arabisch: Hocharabisch (Fusha) im Alltagston, kein Dialekt; ostarabische Ziffern (٠١٢٣٤٥٦٧٨٩) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- fa: Farsi: iranisches Persisch, so wie man im Iran schreibt; persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- prs: Dari: afghanisches Persisch, so wie man in Afghanistan schreibt (Dari-Wortschatz und -Formen, kein iranisches Persisch); persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- ps: Paschtu, in Paschtu-Schrift mit den Paschtu-eigenen Buchstaben; persische Ziffern (۰۱۲۳۴۵۶۷۸۹) für alle Zahlen, auch Hausnummer und Postleitzahl.\n- ru: Russisch; westliche Ziffern (0123456789).\n- tr: Türkisch; westliche Ziffern (0123456789).\n- uk: Ukrainisch; westliche Ziffern (0123456789).\n\nDu bist eine Frau. Du lebst mit deinem Ehemann und den Kindern zusammen.\n\nAngaben:\n- Name: Vorname Nour, Familienname Khaleel; so steht es im Pass. Den Familiennamen schreibst du sonst meistens „Khalil“, im Pass steht aber „KHALEEL“. Nenne beide lateinischen Schreibweisen und sag ausdrücklich, dass im Pass „KHALEEL“ steht. Sag nicht, welche Schreibweise eingetragen werden soll.\n- Geburtsdatum: 1. Dezember 1983.\n- Staatsangehörigkeit: syrisch; sag ausdrücklich, dass du die syrische Staatsangehörigkeit hast (bzw. einen syrischen Pass).\n- Personen im Haushalt: 3, dich mitgezählt; nenne die Zahl.\n- Kinder unter 18 im Haushalt: 1; nenne die Zahl. Selbstkorrektur: nenne zuerst 2 und korrigiere dich sofort auf 1, so dass klar ist, dass 1 gilt (sinngemäß „2, nein, 1 Kinder“, nicht „2, nicht 1“).\n- Monatliches Nettoeinkommen: 1246 Euro netto, genauer Betrag ohne „ungefähr“.\n- Arbeitgeber: NICHT ERWÄHNEN, weder Name noch Art oder Branche der Firma; sag nur, dass du arbeitest.\n- Beschäftigt seit: 15. August 2022.\n- Anschrift: Am Mühlbach 36, 90402 Nürnberg (Straße und Ort lateinisch, wie auf einem deutschen Brief; in ar, fa, prs, ps stehen Hausnummer und Postleitzahl aber in den Ziffern dieser Sprache).\n- In en, ar, fa, prs, ps, ru, tr, uk keine deutschen Wörter außer den lateinischen Angaben (Name, Anschrift, Arbeitgeber).\n- In en, ar, fa, prs, ps, ru, tr, uk schreibst du die Wörter „Wohnberechtigungsschein“ und „WBS“ nicht.\n\nGib die neun Nachrichten in dieser Reihenfolge aus, jede zwischen <nachricht sprache=\"CODE\"> und </nachricht>: de, en, ar, fa, prs, ps, ru, tr, uk.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Du schreibst kurze, realistische Chat-Nachrichten für einen Test. In jeder Nachricht schreibt eine Person einem digitalen Assistenten, der ihr beim Antrag auf einen Wohnberechtigungsschein hilft (die Bescheinigung, mit der man eine geförderte Sozialwohnung mieten darf), und nennt dabei ihre Angaben.\n\nRegeln für jede Nachricht:\n1. Eine Nachricht in der verlangten Sprache, ein einziger Absatz, Ich-Form, Alltagston, wie schnell auf dem Handy getippt, 2 bis 3 Sätze.\n2. Nenne jede vorgegebene Angabe genau einmal und genau mit dem vorgegebenen Wert. Füge nichts hinzu: keine weiteren Zahlen (kein Alter, keine weiteren Beträge, keine Telefonnummern, keine Dauer), keine Namen anderer Personen, keine weiteren Daten.\n3. Was als NICHT ERWÄHNEN markiert ist, lässt du vollständig weg, auch nicht umschrieben oder angedeutet.\n4. Schreibe alle Zahlen mit Ziffern, und zwar im vorgegebenen Ziffernsystem; das gilt auch für Hausnummer, Postleitzahl und Jahreszahlen.\n5. Gregorianische Daten schreibst du als Tag, Monat als Wort in der Zielsprache und Jahr, nie rein numerisch.\n6. Der Name laut Pass, Straße und Ort der Anschrift und der Name des Arbeitgebers stehen in lateinischer Schrift, genau wie vorgegeben.\n7. Außer diesen lateinischen Angaben und ausdrücklich verlangten deutschen Wörtern schreibst du nur in der Zielsprache und ihrer Schrift. Den Antrag umschreibst du in der Zielsprache (etwa „Antrag für eine Sozialwohnung“).\n8. Die Person sagt dem Assistenten nicht, wie er das Formular ausfüllen soll; sie nennt nur ihre Angaben.\n9. Gib jede verlangte Nachricht zwischen <nachricht sprache=\"CODE\"> und </nachricht> aus, mit dem Sprachcode aus der Anfrage, und sonst nichts: keine Überschrift, keine Erklärung, keine Anmerkung.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "<nachricht sprache=\"de\">Hallo, ich bin Nour Khaleel, im Pass steht „KHALEEL“, sonst schreibe ich meinen Namen meistens „Khalil“. Ich bin am 1. Dezember 1983 geboren, habe die syrische Staatsangehörigkeit und wohne in der Am Mühlbach 36, 90402 Nürnberg, mit meinem Mann und den Kindern, also 3 Personen im Haushalt, davon 2, nein, 1 Kinder unter 18. Ich arbeite seit dem 15. August 2022 und verdiene 1246 Euro netto im Monat.</nachricht>\n\n<nachricht sprache=\"en\">Hi, I'm Nour Khaleel. In my passport it says \"KHALEEL\", but I usually write my surname as \"Khalil\". I was born on 1 December 1983 and I have Syrian citizenship. I live at Am Mühlbach 36, 90402 Nürnberg with my husband and our kids, so 3 people in the household, 2, no, 1 child under 18. I've been working since 15 August 2022 and I take home exactly 1246 euros a month.</nachricht>\n\n<nachricht sprache=\"ar\">مرحبًا، أنا نور Khaleel، وفي جواز سفري مكتوب \"KHALEEL\" لكنني أكتب اسم العائلة عادةً \"Khalil\". وُلدت في ١ كانون الأول ١٩٨٣ وأحمل الجنسية السورية، وأسكن مع زوجي وأولادي في Am Mühlbach ٣٦، ٩٠٤٠٢ Nürnberg، أي أن عدد أفراد الأسرة ٣ أشخاص، منهم ٢، لا، ١ طفل دون سن الثامنة عشرة. أعمل منذ ١٥ آب ٢٠٢٢ وراتبي الصافي ١٢٤٦ يورو في الشهر.</nachricht>\n\n<nachricht sprache=\"fa\">سلام، من نور Khaleel هستم؛ توی پاسپورتم «KHALEEL» نوشته شده ولی من معمولاً فامیلیم را «Khalil» می‌نویسم. من ۱ دسامبر ۱۹۸۳ به دنیا آمده‌ام و تابعیت سوریه دارم، و با شوهر و بچه‌هایم در Am Mühlbach ۳۶، ۹۰۴۰۲ Nürnberg زندگی می‌کنم؛ یعنی ۳ نفر در خانواده هستیم، ۲، نه، ۱ فرزند زیر ۱۸ سال. از ۱۵ اوت ۲۰۲۲ کار می‌کنم و ماهی ۱۲۴۶ یورو خالص درآمد دارم.</nachricht>\n\n<nachricht sprache=\"prs\">سلام، من نور Khaleel استم؛ در پاسپورتم «KHALEEL» نوشته شده، ولی من معمولاً تخلصم را «Khalil» می‌نویسم. من در ۱ دسمبر ۱۹۸۳ تولد شده‌ام و تابعیت سوریه دارم، و با شوهر و اولادهایم در Am Mühlbach ۳۶، ۹۰۴۰۲ Nürnberg زندگی می‌کنم، یعنی در خانواده ۳ نفر استیم، ۲، نه، ۱ طفل زیر ۱۸ سال. از ۱۵ اگست ۲۰۲۲ کار می‌کنم و ماهانه ۱۲۴۶ یورو عایدی خالص دارم.</nachricht>\n\n<nachricht sprache=\"ps\">سلام، زه نور Khaleel یم؛ زما په پاسپورټ کې «KHALEEL» لیکل شوی، خو زه معمولاً خپل تخلص «Khalil» لیکم. زه د ۱ دسمبر ۱۹۸۳ زېږېدلې یم او د سوریې تابعیت لرم، او له خپل مېړه او ماشومانو سره په Am Mühlbach ۳۶، ۹۰۴۰۲ Nürnberg کې اوسېږم، یعنې په کورنۍ کې ۳ کسان یو، ۲، نه، ۱ ماشوم له ۱۸ کلونو کم. زه د ۱۵ اګست ۲۰۲۲ راهیسې کار کوم او میاشتنی خالص عاید مې ۱۲۴۶ یورو دی.</nachricht>\n\n<nachricht sprache=\"ru\">Здравствуйте, я Nour Khaleel, в паспорте у меня написано «KHALEEL», а вообще фамилию я обычно пишу «Khalil». Я родилась 1 декабря 1983 года, у меня сирийское гражданство, живу по адресу Am Mühlbach 36, 90402 Nürnberg с мужем и детьми, всего в семье 3 человека, из них 2, нет, 1 ребёнок до 18 лет. Работаю с 15 августа 2022 года, получаю 1246 евро в месяц на руки.</nachricht>\n\n<nachricht sprache=\"tr\">Merhaba, ben Nour Khaleel. Pasaportumda \"KHALEEL\" yazıyor ama soyadımı genelde \"Khalil\" diye yazarım. 1 Aralık 1983 doğumluyum, Suriye vatandaşıyım ve eşimle çocuklarımla Am Mühlbach 36, 90402 Nürnberg adresinde yaşıyorum; hanede toplam 3 kişiyiz, 18 yaşından küçük 2, yok, 1 çocuk var. 15 Ağustos 2022'den beri çalışıyorum ve aylık net 1246 euro alıyorum.</nachricht>\n\n<nachricht sprache=\"uk\">Добрий день, я Nour Khaleel, у паспорті в мене написано «KHALEEL», а взагалі прізвище я зазвичай пишу «Khalil». Я народилася 1 грудня 1983 року, маю сирійське громадянство і живу за адресою Am Mühlbach 36, 90402 Nürnberg з чоловіком і дітьми, у домогосподарстві всього 3 особи, з них 2, ні, 1 дитина до 18 років. Працюю з 15 серпня 2022 року, отримую 1246 євро на місяць після сплати податків.</nachricht>",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSYD5xzYGea7uRX42Ya",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 847,
+   "inference_geo": "global",
+   "input_tokens": 1491,
+   "output_tokens": 2250,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}

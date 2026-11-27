@@ -1,0 +1,63 @@
+{
+ "cost_usd": 0.004568,
+ "created_utc": "2026-11-26T21:50:18Z",
+ "key": "8bccbc4c978fcee65f6e95f6da273c3b55fd9f032060bb5cc2a4eed0a867b2fd",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 2000,
+   "messages": [
+    {
+     "content": "Здравствуйте! Я помогаю себе подать заявление на получение справки о праве на жильё и хочу указать свои данные. Меня зовут Shabnam Raheemi, обычно я пишу фамилию «Rahimi», но в паспорте стоит именно «RAHEEMI». Я родилась 19 Саратан 1381 года, у меня афганское гражданство, то есть афганский паспорт. Я мать-одиночка, в домохозяйстве нас 3 человека, включая меня, из них 2 ребёнка до 18 лет. Мой доход 2303, нет, 2103 евро в месяц чистыми, работаю в Metallbau Ostermann GmbH с 15 ноября 2021 года, живу по адресу Kastanienallee 134a, Mannheim.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Guten Tag! Ich helfe mir selbst dabei, einen Antrag auf Ausstellung einer Bescheinigung über das Recht auf Wohnraum zu stellen, und möchte meine Angaben machen. Ich heiße Shabnam Raheemi, normalerweise schreibe ich den Nachnamen „Rahimi\", aber im Pass steht genau „RAHEEMI\". Ich wurde am 19 Saratan 1381 geboren, ich habe die afghanische Staatsangehörigkeit, das heißt einen afghanischen Pass. Ich bin alleinerziehende Mutter, in meinem Haushalt leben 3 Personen, mich eingeschlossen, davon 2 Kinder unter 18 Jahren. Mein Einkommen beträgt 2303, nein, 2103 Euro netto pro Monat, ich arbeite bei Metallbau Ostermann GmbH seit dem 15. November 2021 und wohne unter der Adresse Kastanienallee 134a, Mannheim.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSH54TViGwDLkyreQc3Q",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 494,
+   "output_tokens": 358,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  }
+ },
+ "seconds": 2.609
+}

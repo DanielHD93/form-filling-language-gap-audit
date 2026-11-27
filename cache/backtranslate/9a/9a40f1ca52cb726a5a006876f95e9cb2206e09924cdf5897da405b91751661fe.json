@@ -1,0 +1,64 @@
+{
+ "batch_id": "msgbatch_01PLcWJ8yrfFiFJLD4DXV2aG",
+ "cost_usd": 0.001487,
+ "created_utc": "2026-11-27T00:02:16Z",
+ "key": "9a40f1ca52cb726a5a006876f95e9cb2206e09924cdf5897da405b91751661fe",
+ "material": {
+  "kind": "backtranslate",
+  "replicate": 0,
+  "request": {
+   "max_tokens": 1000,
+   "messages": [
+    {
+     "content": "سلام، می‌خواهم برای یک خانهٔ حمایت‌شده درخواست بدهم. نام من Andrii Polishchuk است، تاریخ تولدم 28 فبروری 1978 است و تابعیت اوکراینی دارم. ما در خانه 4 نفر هستیم، 3، نی، 2 طفل زیر 18 سال داریم، من از 1 اپریل 2021 کار می‌کنم و ماهانه 2269 یورو خالص معاش می‌گیرم. آدرس ما Sonnenstraße 86، 53111 Bonn است.",
+     "role": "user"
+    }
+   ],
+   "model": "claude-sonnet-5-5",
+   "output_config": {
+    "effort": "medium"
+   },
+   "system": [
+    {
+     "cache_control": {
+      "type": "ephemeral"
+     },
+     "text": "Übersetze die Nachricht wörtlich ins Deutsche.\n- Namen, Anschriften, Firmennamen und alles, was in lateinischer Schrift steht, übernimmst du unverändert.\n- Zahlen schreibst du mit den Ziffern 0-9.\n- Datumsangaben übernimmst du so, wie sie dastehen: keine Umrechnung zwischen Kalendern; Monatsnamen nicht-gregorianischer Kalender bleiben in Umschrift stehen.\n- Ergänze nichts, lass nichts weg, erkläre nichts.\nGib nur die Übersetzung aus.\n",
+     "type": "text"
+    }
+   ],
+   "thinking": {
+    "type": "between_tools"
+   }
+  }
+ },
+ "response": {
+  "content": [
+   {
+    "text": "Hallo, ich möchte mich um eine geförderte Wohnung bewerben. Mein Name ist Andrii Polishchuk, mein Geburtsdatum ist der 28 Februar 1978 und ich habe die ukrainische Staatsangehörigkeit. Wir sind zu Hause 4 Personen, nein, 3, wir haben 2 Kinder unter 18 Jahren, ich arbeite seit dem 1 April 2021 und bekomme monatlich 2269 Euro netto Gehalt. Unsere Adresse ist Sonnenstraße 86, 53111 Bonn.",
+    "type": "text"
+   }
+  ],
+  "id": "msg_011ChSSvFJX3ZfiTEXpipeAP",
+  "model": "claude-sonnet-5-5",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 0,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "inference_geo": "global",
+   "input_tokens": 432,
+   "output_tokens": 211,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "batch",
+   "speed": "standard"
+  }
+ },
+ "seconds": null
+}
